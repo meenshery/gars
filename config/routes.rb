@@ -3,6 +3,14 @@ Rails.application.routes.draw do
 
   get "about", to: "welcome#about", as: :about
 
+  namespace :api, format: "json" do
+    namespace :v1 do
+      get "games/index"
+      get "games/upcoming"
+      get "games/recently_released"
+    end
+  end
+
   devise_for :users
 
   namespace :admin do
