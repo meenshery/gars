@@ -1,12 +1,17 @@
 require "csv"
 
 GAMES_CSV_PATH = Rails.root.join("db", "seeds", "games_db.csv")
+RELEASE_GAMES_CSV_PATH = Rails.root.join("db", "seeds", "release_games.csv")
 
 def seed
   reset_db
 
   create_admin
-  create_games
+  create_users
+  create_collections
+
+  create_games(GAMES_CSV_PATH)
+  create_games(RELEASE_GAMES_CSV_PATH)
 end
 
 
@@ -27,9 +32,35 @@ def create_admin
 end
 
 
-def create_games
+def create_users
+  i = 1
+
+  2.times do
+    User.create!(
+      username: "user_#{i}",
+      email: "user_#{i}@email.com",
+      password: "testtest",
+      role: "user"
+    )
+
+    i += 1
+  end
+end
+
+
+def create_collections
+  User.where(role: "user").each do |user|
+    user.collections.create!(
+      title: "Сохранённые",
+      collection_type: "saved"
+    )
+  end
+end
+
+
+def create_games(csv_path)
   CSV.foreach(
-    GAMES_CSV_PATH,
+    csv_path,
     headers: true,
     encoding: "bom|utf-8"
   ) do |row|
@@ -45,12 +76,15 @@ def create_game(row)
     slug: row["key"],
     title: row["title"],
     description: row["description"],
+    short_description: blank_to_nil(row["short_description"]),
     release_date: parse_date(row["release_date"]),
+    release_status: blank_to_nil(row["release_status"]) || "released",
+    release_window: blank_to_nil(row["release_window"]),
     age_rating: blank_to_nil(row["age_rating"]),
     playtime_min: parse_integer(row["playtime_min"]),
     playtime_max: parse_integer(row["playtime_max"]),
     difficulty: blank_to_nil(row["difficulty"]),
-    session_length: row["session_length"],
+    session_length: blank_to_nil(row["session_length"]),
     has_russian: parse_boolean(row["has_russian"]),
     cover_filename: blank_to_nil(row["cover_filename"])
   )
@@ -88,7 +122,7 @@ def create_game_platforms(game, value)
     GamePlatform.create!(
       game: game,
       platform: platform,
-      available: true
+      available: game.release_status == "released"
     )
   end
 end
@@ -126,7 +160,7 @@ def create_game_offer(game, row)
     row["primary_store"]
   )
 
-  return if store_name.nil?
+  return if store_name.nil? || row["current_price"].blank?
 
   store = Store.find_or_create_by!(
     name: store_name
@@ -204,6 +238,8 @@ end
 
 
 def parse_boolean(value)
+  return nil if value.blank?
+
   value
     .to_s
     .strip

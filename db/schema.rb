@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_27_093401) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_145243) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -176,7 +176,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_27_093401) do
     t.integer "playtime_max"
     t.integer "playtime_min"
     t.date "release_date"
+    t.string "release_status", default: "released", null: false
+    t.string "release_window"
     t.string "session_length"
+    t.text "short_description"
     t.string "slug"
     t.string "title"
     t.datetime "updated_at", null: false
