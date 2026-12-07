@@ -1,14 +1,29 @@
-<h1>Игры</h1>
+<% content_for :title, "Каталог игр — GARS" %>
 
-<div class="games-all">
-  <% @games.each do |game| %>
-    <article class="game-card">
-      <div class="game-card-content">
-        <h2><%= link_to game.title, game_path(game) %></h2>
+<main class="SO_Games">
+  <div class="W_CatalogHeader">
+    <%= render "application/main_header" %>
+  </div>
 
-        <p><%= game.description %></p>
-        <p class="game-info"><%= game.genres.map(&:name).join(", ") %></p>
-      </div>
-    </article>
-  <% end %>
-</div>
+  <section class="O_Games" aria-labelledby="games-title">
+    <h1 class="Q_VisuallyHidden" id="games-title">Каталог игр</h1>
+
+    <%= turbo_frame_tag "games_catalog" do %>
+      <% if @games.any? %>
+        <div class="C_GamesPreview">
+          <%= render partial: "game_preview", collection: @games, as: :game %>
+        </div>
+
+        <% if @limit < @total_games %>
+          <div class="W_CatalogActions">
+            <%= link_to "загрузить больше", games_path(limit: @limit + 22), class: "A_Button A_Button--catalog" %>
+          </div>
+        <% end %>
+      <% else %>
+        <p class="A_CatalogEmpty">Пока нет игр</p>
+      <% end %>
+    <% end %>
+  </section>
+
+  <%= render "application/footer" %>
+</main>

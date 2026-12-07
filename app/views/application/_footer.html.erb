@@ -1,0 +1,40 @@
+<footer class="C_Footer">
+  <div class="W_FooterNavigation">
+    <nav class="C_FooterLinks" aria-label="Разделы сайта">
+      <%= link_to "Каталог игр", games_path, class: "A_FooterLink" %>
+      <%= link_to "Коллекции", collections_path, class: "A_FooterLink" %>
+      <%= link_to "О проекте", about_path, class: "A_FooterLink" %>
+    </nav>
+  </div>
+
+  <p class="A_FooterNote">*Instagram и Threads принадлежат компании Meta, признанной экстремистской организацией, и её деятельность запрещена на территории РФ.</p>
+
+  <div class="C_FooterSocials">
+    <%= link_to "https://t.me/garsmedia", class: "W_LinkToSocialNetworks", target: "_blank", rel: "noopener noreferrer", aria: { label: "GARS в Telegram — @garsmedia" } do %>
+      <div class="M_SocialNetworkInfo">
+        <span class="A_SocialNetworkName">Telegram</span>
+        <span class="A_SocialNetworkHandle">@garsmedia</span>
+      </div>
+
+      <%= image_tag "icons/arrow_link.svg", class: "Q_ArrowLink", alt: "" %>
+    <% end %>
+
+    <%= link_to "https://www.threads.com/@gars_media?igshid=NTc4MTIwNjQ2YQ==", class: "W_LinkToSocialNetworks", target: "_blank", rel: "noopener noreferrer", aria: { label: "GARS в Threads — @gars_media" } do %>
+      <div class="M_SocialNetworkInfo">
+        <span class="A_SocialNetworkName">Threads</span>
+        <span class="A_SocialNetworkHandle">@gars_media</span>
+      </div>
+
+      <%= image_tag "icons/arrow_link.svg", class: "Q_ArrowLink", alt: "" %>
+    <% end %>
+
+    <%= link_to "https://www.instagram.com/gars_media?vrfl=cTk1Zm5qNWRlYXJx&utm_source=qr", class: "W_LinkToSocialNetworks", target: "_blank", rel: "noopener noreferrer", aria: { label: "GARS в Instagram — @gars_media" } do %>
+      <div class="M_SocialNetworkInfo">
+        <span class="A_SocialNetworkName">Instagram</span>
+        <span class="A_SocialNetworkHandle">@gars_media</span>
+      </div>
+
+      <%= image_tag "icons/arrow_link.svg", class: "Q_ArrowLink", alt: "" %>
+    <% end %>
+  </div>
+</footer>

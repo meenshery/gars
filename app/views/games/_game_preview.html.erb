@@ -1,0 +1,49 @@
+<% saved_record = game_saved_record(game) %>
+<% saves_count = game_saves_count(game) %>
+<% regular_cover = game.catalog_cover_path %>
+<% wide_cover = game.cover_wide.present? ? "games/games_covers_wide/#{game.cover_wide}" : regular_cover %>
+
+<article class="M_Post" id="game_<%= game.id %>" style="--favourites-icon: url('<%= image_path("icons/favourites.svg") %>'); --favourites-added-icon: url('<%= image_path("icons/favourites_added.svg") %>');">
+  <%= link_to game_path(game), class: "A_GameCoverLink", aria: { label: game.title }, data: { turbo_frame: "_top" } do %>
+    <% if regular_cover.present? %>
+      <%= image_tag regular_cover, class: "Q_GameCover Q_GameCover--regular", alt: "", loading: "lazy" %>
+      <%= image_tag wide_cover, class: "Q_GameCover Q_GameCover--wide", alt: "", loading: "lazy" %>
+    <% else %>
+      <div class="Q_GameCover Q_GameCover--empty" aria-hidden="true"></div>
+    <% end %>
+  <% end %>
+
+  <div class="W_PostNameAndData">
+    <h2 class="A_GameName"><%= link_to game.title, game_path(game), data: { turbo_frame: "_top" } %></h2>
+
+    <div class="W_PostData">
+      <% if game.release_date.present? %>
+        <time class="A_GameYear" datetime="<%= game.release_date.iso8601 %>"><%= game.release_date.year %></time>
+      <% else %>
+        <span class="A_GameYear"><%= game.release_window.presence || "Дата уточняется" %></span>
+      <% end %>
+
+      <% if user_signed_in? %>
+        <% if saved_record.present? %>
+          <%= button_to collection_game_path(saved_record), method: :delete, params: { from: "catalog", limit: @limit }, class: "M_likeButton", aria: { label: "Убрать #{game.title} из сохранённых", pressed: true } do %>
+            <%= image_tag "icons/favourites.svg", class: "Q_IconIntoButton Q_IconIntoButton--default", alt: "" %>
+            <%= image_tag "icons/favourites_added.svg", class: "Q_IconIntoButton Q_IconIntoButton--added", alt: "" %>
+            <span><%= saves_count %></span>
+          <% end %>
+        <% else %>
+          <%= button_to collection_games_path, params: { game_id: game.id, from: "catalog", limit: @limit }, class: "M_likeButton", aria: { label: "Сохранить #{game.title}", pressed: false } do %>
+            <%= image_tag "icons/favourites.svg", class: "Q_IconIntoButton Q_IconIntoButton--default", alt: "" %>
+            <%= image_tag "icons/favourites_added.svg", class: "Q_IconIntoButton Q_IconIntoButton--added", alt: "" %>
+            <span><%= saves_count %></span>
+          <% end %>
+        <% end %>
+      <% else %>
+        <%= link_to new_user_session_path, class: "M_likeButton", aria: { label: "Войти, чтобы сохранить #{game.title}" }, data: { turbo_frame: "_top" } do %>
+          <%= image_tag "icons/favourites.svg", class: "Q_IconIntoButton Q_IconIntoButton--default", alt: "" %>
+          <%= image_tag "icons/favourites_added.svg", class: "Q_IconIntoButton Q_IconIntoButton--added", alt: "" %>
+          <span><%= saves_count %></span>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</article>

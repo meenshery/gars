@@ -10,8 +10,8 @@ def seed
   create_users
   create_collections
 
-  create_games(GAMES_CSV_PATH)
-  create_games(RELEASE_GAMES_CSV_PATH)
+  create_games(GAMES_CSV_PATH, "games/games_covers")
+  create_games(RELEASE_GAMES_CSV_PATH, "games/games_releases")
 end
 
 
@@ -58,7 +58,7 @@ def create_collections
 end
 
 
-def create_games(csv_path)
+def create_games(csv_path, cover_directory)
   CSV.foreach(
     csv_path,
     headers: true,
@@ -66,12 +66,28 @@ def create_games(csv_path)
   ) do |row|
     next unless parse_boolean(row["ready_for_seed"])
 
-    create_game(row)
+    create_game(row, cover_directory)
   end
 end
 
 
-def create_game(row)
+def create_game(row, cover_directory)
+  cover_filename = blank_to_nil(row["cover_filename"])
+  cover_path = "#{cover_directory}/#{cover_filename}" if cover_filename.present?
+  existing_game = Game.find_by(slug: row["key"])
+
+  if existing_game.present?
+    existing_game.update!(
+      short_description: blank_to_nil(row["short_description"]),
+      release_date: parse_date(row["release_date"]),
+      release_status: blank_to_nil(row["release_status"]) || "released",
+      release_window: blank_to_nil(row["release_window"]),
+      cover_filename: cover_path
+    )
+
+    return
+  end
+
   game = Game.create!(
     slug: row["key"],
     title: row["title"],
@@ -86,7 +102,8 @@ def create_game(row)
     difficulty: blank_to_nil(row["difficulty"]),
     session_length: blank_to_nil(row["session_length"]),
     has_russian: parse_boolean(row["has_russian"]),
-    cover_filename: blank_to_nil(row["cover_filename"])
+    cover_filename: cover_path,
+    cover_wide: blank_to_nil(row["cover_wide"])
   )
 
   create_named_relations(game.modes, row["game_modes"], Mode)

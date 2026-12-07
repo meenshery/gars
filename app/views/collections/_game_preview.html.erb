@@ -1,0 +1,13 @@
+<% cover_path = game.catalog_cover_path %>
+
+<article class="M_CollectionPreview" id="<%= dom_id(game) %>">
+  <%= link_to game_path(game), class: "A_GameCoverLink", aria: { label: game.title } do %>
+    <% if cover_path.present? %>
+      <%= image_tag cover_path, class: "Q_GameCover", alt: "", loading: "lazy" %>
+    <% else %>
+      <div class="Q_GameCover Q_GameCover--empty" aria-hidden="true"></div>
+    <% end %>
+  <% end %>
+
+  <h2 class="A_GameName"><%= link_to game.title, game_path(game) %></h2>
+</article>

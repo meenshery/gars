@@ -164,8 +164,6 @@
 
 /* feedback form */
 
-/* feedback form */
-
 .M_FeedbackForm {
   width: 100%;
 }
@@ -290,4 +288,128 @@
   min-width: 0;
   overflow-wrap: anywhere;
   line-height: 1.4;
+}
+
+/* game card */
+
+.SO_Games .M_Post {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+/* save button */
+
+.M_likeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  cursor: pointer;
+}
+
+.M_likeButton .Q_IconIntoButton--added {
+  display: none;
+}
+
+.M_likeButton:focus-visible .Q_IconIntoButton--default,
+.M_likeButton:active .Q_IconIntoButton--default,
+.M_likeButton[aria-pressed="true"] .Q_IconIntoButton--default {
+  display: none;
+}
+
+.M_likeButton:focus-visible .Q_IconIntoButton--added,
+.M_likeButton:active .Q_IconIntoButton--added,
+.M_likeButton[aria-pressed="true"] .Q_IconIntoButton--added {
+  display: block;
+}
+
+.M_likeButton::before {
+  content: "";
+  display: none;
+  width: 20px;
+  height: 18px;
+  flex: 0 0 20px;
+  background-color: var(--color-button-hover);
+  -webkit-mask: var(--favourites-icon) center / contain no-repeat;
+  mask: var(--favourites-icon) center / contain no-repeat;
+}
+
+.M_likeButton[aria-pressed="true"]::before {
+  -webkit-mask-image: var(--favourites-added-icon);
+  mask-image: var(--favourites-added-icon);
+}
+
+.M_likeButton:hover .Q_IconIntoButton {
+  display: none;
+}
+
+.M_likeButton:hover::before {
+  display: block;
+}
+
+/* social network info */
+
+.M_SocialNetworkInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* profile */
+
+.M_ProfileIntro,
+.M_ProfileField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+/* collection card */
+
+.M_CollectionPreview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+/* game page */
+
+.M_GameMedia {
+  min-width: 0;
+}
+
+.M_GameTexts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  min-width: 0;
+}
+
+.M_GameTaxonomy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  margin: 0;
+}
+
+.M_GameTaxonomy > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* collection dropdown */
+
+.M_CollectionDropdown {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
 }

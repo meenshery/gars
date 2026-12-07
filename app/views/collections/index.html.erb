@@ -1,20 +1,20 @@
-<h1>Мои коллекции</h1>
+<% content_for :title, "Мои коллекции" %>
 
-<p><%= link_to "создать коллекцию", new_collection_path %></p>
+<main class="SO_Games SO_Collections">
+  <div class="W_CatalogHeader">
+    <%= render "application/main_header" %>
+  </div>
 
-<div class="collections-all">
-  <% @collections.each do |collection| %>
-    <article class="collection-card">
-      <h2><%= link_to collection.title, collection_path(collection) %></h2>
+  <section class="O_Games" aria-labelledby="collections-title">
+    <header class="W_CollectionsHeader">
+      <h1 class="A_CollectionsTitle" id="collections-title">Мои коллекции</h1>
+      <%= link_to "Создать коллекцию", new_collection_path, class: "A_CollectionCreateLink" %>
+    </header>
 
-      <% if collection.description.present? %>
-        <p><%= collection.description %></p>
-      <% end %>
+    <div class="C_GamesPreview">
+      <%= render partial: "collection_preview", collection: @collections, as: :collection %>
+    </div>
+  </section>
 
-      <p class="collection-info">Тип: <%= collection.collection_type %></p>
-      <p class="collection-info">Игр: <%= collection.games.count %></p>
-
-      <%= link_to "открыть", collection_path(collection) %>
-    </article>
-  <% end %>
-</div>
+  <%= render "application/footer" %>
+</main>

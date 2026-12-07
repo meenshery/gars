@@ -57,3 +57,41 @@
   overflow-x: clip;
   background: var(--color-background);
 }
+
+/* catalog */
+
+.SO_Games {
+  width: 100%;
+  min-height: 100svh;
+  font-family: var(--font-heading);
+  color: var(--color-text-primary);
+  background: var(--color-background-primary);
+}
+
+/* profile */
+
+.S_Profile {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100svh;
+  color: var(--color-text-primary);
+  background: var(--color-background);
+  font-family: var(--font-ui);
+}
+
+/* collections */
+
+.SO_Collections {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-ui);
+}
+
+/* game page */
+
+.SO_Game {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-ui);
+}

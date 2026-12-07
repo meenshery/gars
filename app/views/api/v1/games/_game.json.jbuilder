@@ -10,7 +10,7 @@ json.extract! game,
 
 if game.cover_filename.present?
   json.cover_url image_url(
-    "games/games_covers/#{game.cover_filename}",
+    game.cover_filename,
     host: request.base_url
   )
 else

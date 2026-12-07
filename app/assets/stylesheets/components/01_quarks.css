@@ -134,3 +134,120 @@
 .Q_GameCover--empty {
   background: var(--color-glass-surface);
 }
+
+/* header icon */
+
+.Q_ProfileIcon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: var(--profile-icon) center / contain no-repeat;
+  mask: var(--profile-icon) center / contain no-repeat;
+}
+
+/* catalog cover */
+
+.SO_Games .Q_GameCover {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.SO_Games .Q_GameCover--empty {
+  background: var(--color-background-card-default);
+}
+
+.SO_Games .M_likeButton .Q_IconIntoButton {
+  width: 20px;
+  height: 18px;
+}
+
+/* catalog cover variants */
+
+.SO_Games .Q_GameCover--wide {
+  display: none;
+}
+
+.C_GamesPreview > .M_Post:nth-child(8n + 7) .Q_GameCover--regular,
+.C_GamesPreview > .M_Post:nth-child(8n + 8) .Q_GameCover--regular {
+  display: none;
+}
+
+.C_GamesPreview > .M_Post:nth-child(8n + 7) .Q_GameCover--wide,
+.C_GamesPreview > .M_Post:nth-child(8n + 8) .Q_GameCover--wide {
+  display: block;
+}
+
+/* accessible heading */
+
+.Q_VisuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* footer arrow */
+
+.Q_ArrowLink {
+  display: block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* profile avatar */
+
+.Q_ProfileAvatar {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-20);
+  object-fit: cover;
+  background: var(--color-background-card-default);
+}
+
+/* game page */
+
+.Q_GameHeroCover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-20);
+  object-fit: cover;
+  background: var(--color-background-card-default);
+}
+
+.Q_CollectionDropdownArrow {
+  display: block;
+  width: 12px;
+  height: 6px;
+  flex-shrink: 0;
+}
+
+.M_CollectionDropdown[open] .Q_CollectionDropdownArrow {
+  transform: rotate(180deg);
+}
+
+/* collection status */
+
+.Q_CollectionCheck {
+  display: block;
+  width: 6px;
+  height: 10px;
+  flex: 0 0 6px;
+  margin-right: 3px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}

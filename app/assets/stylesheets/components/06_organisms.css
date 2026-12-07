@@ -178,3 +178,36 @@
   border-radius: 10px;
   background: rgba(60, 73, 79, 0.3);
 }
+
+/* catalog */
+
+.O_Games {
+  width: 100%;
+  padding: var(--space-60) var(--space-20) 200px;
+}
+
+.O_Games > turbo-frame {
+  display: block;
+}
+
+/* profile */
+
+.O_Profile {
+  flex: 1;
+  width: 100%;
+  padding: var(--space-60) var(--space-20) 200px;
+}
+
+/* collections */
+
+.SO_Collections .O_Games {
+  flex: 1;
+}
+
+/* game page */
+
+.O_GameContent {
+  flex: 1;
+  width: 100%;
+  padding: var(--space-60) var(--space-20) 200px;
+}

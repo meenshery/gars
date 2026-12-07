@@ -13,6 +13,8 @@ Rails.application.routes.draw do
 
   devise_for :users
 
+  resource :profile, only: :show
+
   namespace :admin do
     root "posts#index"
 

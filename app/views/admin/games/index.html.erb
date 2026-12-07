@@ -42,7 +42,7 @@
               <td>
                 <div class="M_GamePreview">
                   <% if game.cover_filename.present? %>
-                    <%= image_tag "games/games_covers/#{game.cover_filename}", class: "Q_GameCover", alt: "", width: 60, height: 60, loading: "lazy" %>
+                    <%= image_tag game.cover_filename, class: "Q_GameCover", alt: "", width: 60, height: 60, loading: "lazy" %>
                   <% else %>
                     <span class="Q_GameCover Q_GameCover--empty" aria-hidden="true"></span>
                   <% end %>

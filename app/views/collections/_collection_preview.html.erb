@@ -1,0 +1,12 @@
+<% cover_path = collection.collection_type == "saved" ? "profile/favourites_collection.webp" : "profile/other_collections.webp" %>
+
+<article class="M_CollectionPreview" id="<%= dom_id(collection) %>">
+  <%= link_to collection_path(collection), class: "A_GameCoverLink", aria: { label: collection.title } do %>
+    <%= image_tag cover_path, class: "Q_GameCover", alt: "", loading: "lazy" %>
+  <% end %>
+
+  <div class="W_PostNameAndData">
+    <h2 class="A_GameName"><%= link_to collection.title, collection_path(collection) %></h2>
+    <p class="A_CollectionCount">Игр: <%= collection.collection_games.size %></p>
+  </div>
+</article>

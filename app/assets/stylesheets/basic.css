@@ -1,4 +1,37 @@
 :root {
+
+  --color-text-primary: #f3f2fb;
+  --color-text-secondary: #848089;
+  --color-text-accent-hover: #533cf8;
+  --color-text-accent-active: #cb43fd;
+
+  --color-button-primary: #2d10ff;
+  --color-button-secondary: #3a2f8c;
+  --color-button-hover: #533cf8;
+  --color-button-active: #cb43fd;
+  --color-button-focus: #2d10ff;
+
+  --color-background-primary: var(--color-background);
+  --color-background-card-default: #1f1e2a;
+
+  --font-heading: "Nagel", Arial, Helvetica, sans-serif;
+  --font-ui: "TT Norms Pro", Arial, Helvetica, sans-serif;
+
+  --font-size-h5: 20px;
+  --line-height-h5: 24px;
+  --font-size-body: 16px;
+  --line-height-body: 20px;
+  --font-size-caption: 14px;
+  --line-height-caption: 18px;
+
+  --space-12: 12px;
+  --space-20: 20px;
+  --space-60: 60px;
+  --space-120: 120px;
+
+  --radius-8: 8px;
+  --radius-20: 20px;
+
   /* colors */
 
   --color-white: #ffffff;
@@ -79,18 +112,37 @@
 
   --space-2: 8px;
 
-  /* typography */
+/* typography */
 
-  --font-size-banner: clamp(72px, 7.6vw, 115px);
-  --line-height-banner: clamp(68px, 6.95vw, 105px);
+  --font-heading: "Nagel", Arial, Helvetica, sans-serif;
+  --font-ui: "TT Norms Pro", Arial, Helvetica, sans-serif;
 
-  --font-size-h1: clamp(26px, 2.1vw, 32px);
-  --font-size-h2: clamp(21px, 1.6vw, 24px);
-  --font-size-h3: clamp(18px, 1.32vw, 20px);
-  --font-size-text: clamp(14px, 1.06vw, 16px);
-  --font-size-adds: clamp(12px, 0.93vw, 14px);
-  --font-size-special: clamp(42px, 3.84vw, 58px);
-  --font-size-legal: clamp(7px, 0.53vw, 8px);
+  --font-size-h1: 72px;
+  --line-height-h1: 82px;
+
+  --font-size-h2: 64px;
+  --line-height-h2: 72px;
+
+  --font-size-h3: 48px;
+  --line-height-h3: 54px;
+
+  --font-size-h4: 32px;
+  --line-height-h4: 36px;
+
+  --font-size-h5: 20px;
+  --line-height-h5: 24px;
+
+  --font-size-text: 16px;
+  --line-height-text: 18px;
+
+  --font-size-adds: 14px;
+  --line-height-adds: 18px;
+
+  --font-size-body: var(--font-size-text);
+  --line-height-body: var(--line-height-text);
+
+  --font-size-caption: var(--font-size-adds);
+  --line-height-caption: var(--line-height-adds);
 
   /* page layout */
 
@@ -107,43 +159,49 @@
   --shadow-glass:
     inset 0 1px 0 var(--color-glass-highlight),
     0 7px 18px var(--color-shadow);
-}
+  }
 
-html {
-  width: 100%;
-  min-height: 100%;
-  background: var(--color-background);
-}
+  html {
+    width: 100%;
+    min-height: 100%;
+    background: var(--color-background);
+  }
 
-body {
-  width: 100%;
-  min-height: 100%;
-  font-family: "Nagel", Arial, Helvetica, sans-serif;
-  color: var(--color-white);
-  background: var(--color-background);
-}
+  body {
+    width: 100%;
+    min-height: 100%;
+    font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
+    letter-spacing: 0;
+    color: var(--color-white);
+    background: var(--color-background);
+  }
 
-h1 {
-  font-size: var(--font-size-h1);
-  line-height: normal;
-}
+  h1 {
+    font: 400 var(--font-size-h1)/var(--line-height-h1) var(--font-heading);
+  }
 
-h2 {
-  font-size: var(--font-size-h2);
-  line-height: normal;
-}
+  h2 {
+    font: 400 var(--font-size-h2)/var(--line-height-h2) var(--font-heading);
+  }
 
-h3 {
-  font-size: var(--font-size-h3);
-  line-height: normal;
-}
+  h3 {
+    font: 400 var(--font-size-h3)/var(--line-height-h3) var(--font-ui);
+  }
 
-p {
-  font-size: var(--font-size-text);
-  line-height: normal;
-}
+  h4 {
+    font: 400 var(--font-size-h4)/var(--line-height-h4) var(--font-ui);
+  }
 
-::selection {
-  color: var(--color-white);
-  background: #3200c8;
-}
+  h5,
+  h6 {
+    font: 400 var(--font-size-h5)/var(--line-height-h5) var(--font-ui);
+  }
+
+  p {
+    font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
+  }
+
+  ::selection {
+    color: var(--color-white);
+    background: #3A2F8C;
+  }

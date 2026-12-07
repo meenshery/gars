@@ -79,54 +79,41 @@
 
 /* footer */
 
-.W_MainFooter {
-  width: min(922px, calc(100% - 80px));
-  height: 242px;
-  padding: 30px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: 71px 71px;
-  column-gap: 40px;
-  row-gap: 40px;
-  align-items: start;
-  box-sizing: border-box;
-  border: 1px solid rgba(88, 114, 127, 0.8);
-  border-radius: 20px;
-  background: var(--glass);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-}
+/* footer navigation */
 
-.W_MainFooter .A_LogoLink {
-  grid-column: 1;
-  grid-row: 1;
+.W_FooterNavigation {
   display: flex;
-  width: 100%;
-  height: 71px;
-  align-items: flex-start;
-  justify-content: flex-start;
-}
-
-.W_MediaPlace--footer {
-  grid-column: 1;
-  grid-row: 2;
-  display: flex;
-  height: 71px;
+  flex: 1 1 600px;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: flex-start;
-  gap: 12px;
+  justify-content: space-between;
+  gap: var(--space-20);
+  min-width: 0;
+  max-width: 799px;
+  min-height: 100px;
 }
 
-.W_FeedbackPlace {
-  grid-column: 2;
-  grid-row: 2;
+/* social network card */
+
+.W_LinkToSocialNetworks {
   display: flex;
-  height: 71px;
   flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
-  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100px;
+  min-width: 100px;
+  height: 100px;
+  padding: 6px;
+  border-radius: var(--radius-8);
+  background: var(--color-button-hover);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+.W_LinkToSocialNetworks:hover,
+.W_LinkToSocialNetworks:focus-visible {
+  outline: 1px solid var(--color-text-primary);
+  outline-offset: 2px;
 }
 
 /* login header */
@@ -233,4 +220,112 @@
 
 .W_PostEditorActions .A_Button--form {
   width: auto;
+}
+
+/* navigation */
+
+.W_Navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+  margin-left: auto;
+  padding: var(--space-12) var(--space-20);
+  border-radius: var(--radius-20);
+  background: var(--color-background-card-default);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+/* catalog header */
+
+.W_CatalogHeader {
+  width: 100%;
+  padding: var(--space-20) var(--space-20) 0;
+}
+
+/* game name and metadata */
+
+.W_PostNameAndData {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.W_PostData {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12) var(--space-20);
+  margin-top: auto;
+}
+
+.W_PostData form {
+  display: inline-flex;
+}
+
+/* load more */
+
+.W_CatalogActions {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-60);
+}
+
+/* profile */
+
+.W_ProfileHeader {
+  width: 100%;
+  padding: var(--space-20) var(--space-20) 0;
+}
+
+.W_ProfileInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-60);
+  min-width: 0;
+}
+
+.W_ProfileActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-20);
+  margin-top: auto;
+}
+
+.W_ProfileActions > form {
+  display: flex;
+  margin: 0;
+}
+
+/* collections heading */
+
+.W_CollectionsHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-20);
+  width: 100%;
+  max-width: 1396px;
+  margin: 0 auto var(--space-60);
+}
+
+/* game page */
+
+.W_GameInfoPart {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+
+.W_GameActions {
+  margin-top: auto;
 }

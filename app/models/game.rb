@@ -43,10 +43,19 @@ class Game < ApplicationRecord
   validates :slug, uniqueness: true
   validates :release_status, inclusion: { in: RELEASE_STATUSES }
 
+  scope :catalog, -> { where.not(cover_wide: [nil, ""]) }
+
   scope :upcoming, -> { where(release_status: "upcoming") }
   scope :released, -> { where(release_status: "released") }
 
   scope :recently_released, -> {
     released.where(release_date: (Date.current - 29)..Date.current)
   }
+
+  def catalog_cover_path
+    return if cover_filename.blank?
+    return cover_filename if cover_wide.blank?
+
+    "games/games_covers/#{File.basename(cover_filename)}"
+  end
 end

@@ -1,0 +1,38 @@
+<% content_for :title, "Аккаунт — GARS" %>
+
+<main class="S_Profile">
+  <div class="W_ProfileHeader">
+    <%= render "application/main_header" %>
+  </div>
+
+  <section class="O_Profile" aria-labelledby="profile-title">
+    <div class="C_Profile">
+      <%= image_tag "profile/avatar_default.webp", class: "Q_ProfileAvatar", alt: "Стандартный аватар", width: 420, height: 420 %>
+
+      <div class="W_ProfileInfo">
+        <header class="M_ProfileIntro">
+          <h1 class="A_ProfileTitle" id="profile-title"><%= current_user.username.presence || "Пользователь" %></h1>
+        </header>
+
+        <dl class="C_ProfileDetails">
+          <div class="M_ProfileField">
+            <dt class="A_ProfileLabel">Почта</dt>
+            <dd class="A_ProfileValue"><%= current_user.email %></dd>
+          </div>
+        </dl>
+
+        <div class="W_ProfileActions">
+          <%= link_to "Мои коллекции", collections_path, class: "A_Button A_Button--profile" %>
+
+          <% if current_user.admin? %>
+            <%= link_to "Админка", admin_root_path, class: "A_Button A_Button--profile" %>
+          <% end %>
+
+          <%= button_to "Выйти из аккаунта", destroy_user_session_path, method: :delete, class: "A_Button A_Button--profile" %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%= render "application/footer" %>
+</main>

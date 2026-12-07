@@ -1,5 +1,16 @@
-<header class="M_Header">
+<% account_destination = user_signed_in? ? profile_path : new_user_session_path %>
+
+<header class="M_Header C_Header">
   <%= link_to root_path, class: "A_LogoLink", aria: { label: "На главную" } do %>
     <%= image_tag "branding/logo.svg", class: "A_Logo", alt: "GARS" %>
   <% end %>
+
+  <nav class="W_Navbar" aria-label="Основная навигация">
+    <%= link_to "Главная", root_path, class: "A_NavLink", aria: { current: ("page" if current_page?(root_path)) } %>
+    <%= link_to "Игры", games_path, class: "A_NavLink", aria: { current: ("page" if controller_name == "games") } %>
+
+    <%= link_to account_destination, class: "A_ProfileLink", aria: { label: "Аккаунт" } do %>
+      <span class="Q_ProfileIcon" style="--profile-icon: url('<%= image_path("icons/user.svg") %>');" aria-hidden="true"></span>
+    <% end %>
+  </nav>
 </header>

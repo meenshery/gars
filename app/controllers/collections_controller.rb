@@ -3,10 +3,17 @@ class CollectionsController < ApplicationController
   before_action :set_collection, only: %i[show edit update destroy]
 
   def index
+    current_user.collections.find_or_create_by!(collection_type: "saved") do |collection|
+      collection.title = "Сохранённые"
+    end
+
     @collections = current_user.collections
+      .preload(:collection_games)
+      .order(:created_at, :id)
   end
 
   def show
+    @games = @collection.games.order(:title)
   end
 
   def new
