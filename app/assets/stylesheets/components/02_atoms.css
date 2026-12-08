@@ -98,13 +98,8 @@
   }
 
   .A_FooterLink[href]:hover {
-    color: var(--color-button-active);
+    color: var(--color-text-accent-hover);
     text-decoration: none;
-  }
-
-  .A_FooterLink[aria-disabled="true"] {
-  color: var(--color-text-secondary);
-  cursor: not-allowed;
   }
 
   .A_FooterLink:focus-visible {

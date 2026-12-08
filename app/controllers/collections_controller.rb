@@ -3,9 +3,7 @@ class CollectionsController < ApplicationController
   before_action :set_collection, only: %i[show edit update destroy]
 
   def index
-    current_user.collections.find_or_create_by!(collection_type: "saved") do |collection|
-      collection.title = "Сохранённые"
-    end
+    current_user.saved_collection
 
     @collections = current_user.collections
       .preload(:collection_games)
@@ -26,6 +24,8 @@ class CollectionsController < ApplicationController
 
   def create
     @collection = current_user.collections.new(collection_params)
+    @collection.collection_type = "custom"
+
     authorize! :create, @collection
 
     respond_to do |format|
@@ -52,6 +52,17 @@ class CollectionsController < ApplicationController
   end
 
   def destroy
+    if @collection.saved?
+      message = "Базовую коллекцию нельзя удалить"
+
+      respond_to do |format|
+        format.html { redirect_to @collection, alert: message, status: :see_other }
+        format.json { render json: { error: message }, status: :unprocessable_content }
+      end
+
+      return
+    end
+
     @collection.destroy!
 
     respond_to do |format|
@@ -68,6 +79,6 @@ class CollectionsController < ApplicationController
   end
 
   def collection_params
-    params.expect(collection: [:title, :description, :collection_type])
+    params.expect(collection: [:title, :description])
   end
 end

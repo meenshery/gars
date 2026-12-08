@@ -211,3 +211,7 @@
   width: 100%;
   padding: var(--space-60) var(--space-20) 200px;
 }
+
+.SO_Collections .O_PostEditor {
+  margin-inline: auto;
+}

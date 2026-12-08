@@ -14,16 +14,6 @@
   --color-background-primary: var(--color-background);
   --color-background-card-default: #1f1e2a;
 
-  --font-heading: "Nagel", Arial, Helvetica, sans-serif;
-  --font-ui: "TT Norms Pro", Arial, Helvetica, sans-serif;
-
-  --font-size-h5: 20px;
-  --line-height-h5: 24px;
-  --font-size-body: 16px;
-  --line-height-body: 20px;
-  --font-size-caption: 14px;
-  --line-height-caption: 18px;
-
   --space-12: 12px;
   --space-20: 20px;
   --space-60: 60px;

@@ -7,9 +7,7 @@ class CollectionGamesController < ApplicationController
     if params[:collection_id].present?
       collection = current_user.collections.find(params[:collection_id])
     else
-      collection = current_user.collections.find_or_create_by!(collection_type: "saved") do |item|
-        item.title = "Сохранённые"
-      end
+      collection = current_user.saved_collection
     end
 
     collection_game = CollectionGame.find_or_initialize_by(

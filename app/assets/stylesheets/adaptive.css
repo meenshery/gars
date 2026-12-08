@@ -1,3 +1,66 @@
+@media (max-width: 1100px) {
+  /* catalog and collections */
+
+  .C_GamesPreview {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px 16px;
+  }
+
+  .C_GamesPreview > .M_Post:nth-child(8n + 7),
+  .C_GamesPreview > .M_Post:nth-child(8n + 8) {
+    grid-column: auto;
+  }
+
+  .C_GamesPreview > .M_Post:nth-child(8n + 7) .A_GameCoverLink,
+  .C_GamesPreview > .M_Post:nth-child(8n + 8) .A_GameCoverLink {
+    aspect-ratio: 212 / 250;
+  }
+
+  .C_GamesPreview > .M_Post:nth-child(8n + 7) .Q_GameCover--regular,
+  .C_GamesPreview > .M_Post:nth-child(8n + 8) .Q_GameCover--regular {
+    display: block;
+  }
+
+  .C_GamesPreview > .M_Post:nth-child(8n + 7) .Q_GameCover--wide,
+  .C_GamesPreview > .M_Post:nth-child(8n + 8) .Q_GameCover--wide {
+    display: none;
+  }
+
+  .C_GamesPreview > .M_Post:nth-child(8n + 7) .A_GameName,
+  .C_GamesPreview > .M_Post:nth-child(8n + 8) .A_GameName {
+    min-height: 48px;
+  }
+
+  .C_GamesPreview > .M_Post:nth-child(8n + 7) .W_PostData,
+  .C_GamesPreview > .M_Post:nth-child(8n + 8) .W_PostData {
+    justify-content: space-between;
+  }
+
+  /* shared footer */
+
+  .C_Footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 350px);
+    align-items: start;
+  }
+
+  .W_FooterNavigation {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+
+  .C_FooterSocials {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .W_LinkToSocialNetworks {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
 @media (max-width: 900px) {
   /* splash */
 
@@ -170,11 +233,13 @@
   /* about: hero */
 
   .S_About .O_AboutHero {
-    height: 700px;
+    height: auto;
     min-height: 700px;
   }
 
   .S_About .W_AboutHeroContent {
+    height: auto;
+    min-height: inherit;
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -307,57 +372,7 @@
     line-height: 24px;
   }
 
-  /* about: footer */
-
-  .S_About .C_MainFooter {
-    padding: 48px 20px 0;
-  }
-
-  .S_About .W_MainFooter {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 40px;
-    width: 100%;
-    height: auto;
-    padding: 24px;
-    border: 0;
-    border-radius: 24px;
-    background: #10121b;
-  }
-
-  .S_About .W_MainFooter .A_LogoLink {
-    width: fit-content;
-    height: auto;
-    flex: 0 0 auto;
-  }
-
-  .S_About .W_MainFooter .A_Logo {
-    width: 92px;
-    height: 24px;
-    object-fit: contain;
-  }
-
-  .S_About .W_MediaPlace--footer {
-    gap: 12px;
-    width: 100%;
-    height: auto;
-  }
-
-  .S_About .W_MainFooter .A_FooterLabel {
-    font-family: "Inter", Arial, Helvetica, sans-serif;
-    font-size: 13px;
-    line-height: 16px;
-  }
-
-  .S_About .W_MainFooter .M_Socials {
-    gap: 24px;
-  }
-
-  .S_About .W_MainFooter .A_SocialLink {
-    width: 34px;
-    height: 34px;
-  }
+  /* feedback */
 
   .S_About .W_FeedbackPlace {
     gap: 8px;
@@ -392,7 +407,7 @@
     border-radius: 10px;
   }
 
-  .S_About .A_ButtonInField--feedback img {
+  .S_About .M_Input--feedback .A_ButtonInField--feedback img {
     width: 6px;
     height: 12px;
     transform: none;
@@ -421,5 +436,214 @@
   .W_AdminSidebarActions > .A_Button--menu,
   .W_AdminSidebarActions form {
     width: auto;
+  }
+
+  /* catalog and collections */
+
+  .C_GamesPreview {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .O_Games,
+  .O_GameContent,
+  .O_Profile {
+    padding-block: 40px 80px;
+  }
+
+  .W_CollectionsHeader {
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .W_CatalogActions {
+    margin-top: 40px;
+  }
+
+  /* game and account */
+
+  .C_GameInfo,
+  .C_Profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .C_GameInfo {
+    max-width: 720px;
+  }
+
+  .C_Profile {
+    max-width: 560px;
+  }
+
+  .Q_ProfileAvatar {
+    max-width: 240px;
+  }
+
+  .W_GameInfoPart,
+  .W_ProfileInfo {
+    gap: 24px;
+  }
+
+  .C_CollectionMenu {
+    position: static;
+    width: 100%;
+    max-width: none;
+    max-height: min(320px, 45svh);
+    margin-top: 8px;
+  }
+
+  .M_CollectionDropdown {
+    width: min(100%, 320px);
+  }
+
+  .M_CollectionDropdown > .A_SecondaryButton {
+    width: 100%;
+  }
+
+  .A_CollectionOption {
+    min-height: 44px;
+  }
+
+  /* sign in and notices */
+
+  .A_FlashMessage {
+    width: max-content;
+    max-width: calc(100% - 32px);
+    overflow-wrap: anywhere;
+  }
+
+  .W_LoginHeader .A_Heading--h1,
+  .W_AdminContent .A_Heading--h1 {
+    font-size: clamp(32px, 8vw, 48px);
+    line-height: 1.125;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 600px) {
+  /* header and footer */
+
+  .W_CatalogHeader,
+  .W_ProfileHeader {
+    padding: 16px 16px 0;
+  }
+
+  .C_Header,
+  .W_Navbar {
+    gap: 8px;
+  }
+
+  .C_Header .A_Logo,
+  .S_About .M_Header .A_Logo {
+    width: 88px;
+    height: auto;
+  }
+
+  .W_Navbar {
+    padding: 0 12px;
+  }
+
+  .W_Navbar .A_NavLink,
+  .W_Navbar .A_ProfileLink {
+    min-height: 44px;
+  }
+
+  .W_Navbar .A_ProfileLink {
+    min-width: 32px;
+  }
+
+  .C_Footer {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 16px;
+  }
+
+  .C_FooterSocials {
+    width: 100%;
+    max-width: 350px;
+    gap: 8px;
+  }
+
+  /* public pages */
+
+  .O_Games,
+  .O_GameContent,
+  .O_Profile {
+    padding: 32px 16px 64px;
+  }
+
+  .C_GamesPreview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+
+  .SO_Games .W_PostData {
+    gap: 4px 8px;
+  }
+
+  .SO_Games .M_likeButton {
+    min-height: 36px;
+  }
+
+  .W_CollectionsHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .W_ProfileActions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .W_ProfileActions > form,
+  .W_ProfileActions .A_Button--profile {
+    width: 100%;
+  }
+
+  /* sign in and admin */
+
+  .S_Login {
+    padding: 88px 16px 32px;
+  }
+
+  .M_LoginNavigation,
+  .M_AdminHeader {
+    padding: 16px;
+  }
+
+  .O_LoginForm {
+    min-width: 0;
+    padding: 20px;
+  }
+
+  .O_LoginForm,
+  .W_FormFields {
+    gap: 20px;
+  }
+
+  .W_AdminWorkspace {
+    gap: 24px;
+    padding: 16px 16px 40px;
+  }
+
+  .W_AdminFilters {
+    gap: 12px;
+  }
+
+  .W_AdminFilters .M_Input--search {
+    min-width: 0;
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+
+  .O_AdminTable {
+    padding: 12px;
+  }
+
+  .S_Admin .M_FormErrors .A_Heading--h2 {
+    font-size: var(--font-size-h4);
+    line-height: var(--line-height-h4);
+    overflow-wrap: anywhere;
   }
 }

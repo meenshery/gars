@@ -25,7 +25,6 @@
     <div class="W_CatalogActions">
       <div class="W_ProfileActions">
         <%= link_to "Изменить коллекцию", edit_collection_path(@collection), class: "A_Button A_Button--profile" %>
-        <%= button_to "Удалить коллекцию", collection_path(@collection), method: :delete, class: "A_Button A_Button--profile", form: { data: { turbo_confirm: "Удалить коллекцию и все сохранения игр в ней?" } } %>
       </div>
     </div>
   </section>

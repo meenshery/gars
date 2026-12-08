@@ -18,9 +18,7 @@ class GamesController < ApplicationController
 
     return unless user_signed_in?
 
-    current_user.collections.find_or_create_by!(collection_type: "saved") do |collection|
-      collection.title = "Сохранённые"
-    end
+    current_user.saved_collection
 
     @collections = current_user.collections.order(:created_at, :id)
     @collection_games = CollectionGame

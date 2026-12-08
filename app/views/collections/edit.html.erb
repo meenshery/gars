@@ -1,12 +1,26 @@
-<% content_for :title, "Editing collection" %>
+<% content_for :title, "Редактирование коллекции — GARS" %>
 
-<h1>Editing collection</h1>
+<main class="SO_Games SO_Collections">
+  <div class="W_CatalogHeader">
+    <%= render "application/main_header" %>
+  </div>
 
-<%= render "form", collection: @collection %>
+  <section class="O_Games" aria-labelledby="collection-form-title">
+    <div class="O_PostEditor">
+      <h1 class="A_CollectionsTitle" id="collection-form-title">Редактирование коллекции</h1>
 
-<br>
+      <%= render "form", collection: @collection %>
 
-<div>
-  <%= link_to "Show this collection", @collection %> |
-  <%= link_to "Back to collections", collections_path %>
-</div>
+      <% unless @collection.collection_type == "saved" %>
+        <%= button_to collection_path(@collection),
+              method: :delete,
+              class: "A_Button A_Button--secondary",
+              form: { data: { turbo_confirm: "Удалить коллекцию «#{@collection.title}»?" } } do %>
+          <span class="A_Text--error">Удалить коллекцию</span>
+        <% end %>
+      <% end %>
+    </div>
+  </section>
+
+  <%= render "application/footer" %>
+</main>

@@ -1,32 +1,31 @@
-<%= form_with(model: collection) do |form| %>
+<% submit_label = collection.persisted? ? "Сохранить" : "Создать коллекцию" %>
+<% cancel_path = collection.persisted? ? collection_path(collection) : collections_path %>
+
+<%= form_with model: collection, class: "W_FormFields" do |form| %>
   <% if collection.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(collection.errors.count, "error") %> prohibited this collection from being saved:</h2>
+    <div class="M_FormErrors" role="alert">
+      <h2 class="A_Heading A_Heading--h5">Проверь поля</h2>
 
       <ul>
         <% collection.errors.each do |error| %>
-          <li><%= error.full_message %></li>
+          <li class="A_Text A_Text--error"><%= error.full_message %></li>
         <% end %>
       </ul>
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :title, style: "display: block" %>
-    <%= form.text_field :title %>
+  <div class="M_FormField">
+    <%= form.label :title, "Название", class: "A_Text" %>
+    <%= form.text_field :title, class: "A_Input A_Input--editor", required: true %>
   </div>
 
-  <div>
-    <%= form.label :description, style: "display: block" %>
-    <%= form.textarea :description %>
+  <div class="M_FormField">
+    <%= form.label :description, "Описание", class: "A_Text" %>
+    <%= form.text_area :description, class: "A_Input A_Input--editor", rows: 4 %>
   </div>
 
-  <div>
-    <%= form.label :collection_type, style: "display: block" %>
-    <%= form.text_field :collection_type %>
-  </div>
-
-  <div>
-    <%= form.submit %>
+  <div class="W_PostEditorActions">
+    <%= form.button submit_label, type: :submit, class: "A_Button A_Button--catalog" %>
+    <%= link_to "Отмена", cancel_path, class: "A_Button A_Button--secondary" %>
   </div>
 <% end %>

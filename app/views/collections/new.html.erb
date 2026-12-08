@@ -1,11 +1,17 @@
-<% content_for :title, "New collection" %>
+<% content_for :title, "Новая коллекция — GARS" %>
 
-<h1>New collection</h1>
+<main class="SO_Games SO_Collections">
+  <div class="W_CatalogHeader">
+    <%= render "application/main_header" %>
+  </div>
 
-<%= render "form", collection: @collection %>
+  <section class="O_Games" aria-labelledby="collection-form-title">
+    <div class="O_PostEditor">
+      <h1 class="A_CollectionsTitle" id="collection-form-title">Новая коллекция</h1>
 
-<br>
+      <%= render "form", collection: @collection %>
+    </div>
+  </section>
 
-<div>
-  <%= link_to "Back to collections", collections_path %>
-</div>
+  <%= render "application/footer" %>
+</main>

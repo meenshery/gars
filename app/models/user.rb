@@ -11,7 +11,15 @@ class User < ApplicationRecord
            foreign_key: :created_by_user_id,
            dependent: :nullify
 
+  validates :username, presence: true, uniqueness: true
+
   def admin?
     role == "admin"
+  end
+
+  def saved_collection
+    collections.find_or_create_by!(collection_type: "saved") do |collection|
+      collection.title = "Сохранённые"
+    end
   end
 end
