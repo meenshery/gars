@@ -1,8 +1,14 @@
 <% account_destination = user_signed_in? ? profile_path : new_user_session_path %>
 
 <header class="M_Header C_Header">
-  <%= link_to root_path, class: "A_LogoLink", aria: { label: "На главную" } do %>
-    <%= image_tag "branding/logo.svg", class: "A_Logo", alt: "GARS" %>
+  <% if local_assigns[:back] %>
+    <%= link_to about_path, class: "A_BackLink", data: { controller: "back", action: "click->back#go" }, aria: { label: "Назад" } do %>
+      <%= image_tag "icons/arrow-back.svg", alt: "" %>
+    <% end %>
+  <% else %>
+    <%= link_to root_path, class: "A_LogoLink", aria: { label: "На главную" } do %>
+      <%= image_tag "branding/logo.svg", class: "A_Logo", alt: "GARS" %>
+    <% end %>
   <% end %>
 
   <nav class="W_Navbar" aria-label="Основная навигация">

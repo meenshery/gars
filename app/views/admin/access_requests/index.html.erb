@@ -1,0 +1,50 @@
+<% content_for :title, "Заявки на доступ — GARS admin" %>
+
+<main class="O_AdminAccessRequests">
+  <header class="W_AdminPageHeader">
+    <h1 class="A_Heading A_Heading--h1">Заявки на доступ</h1>
+    <p class="A_Text A_Text--adds A_Text--muted">
+      Всего: <%= @access_requests.size %>
+    </p>
+  </header>
+
+  <section class="O_AdminTable">
+    <% if @access_requests.any? %>
+      <table class="C_AdminListTable">
+        <thead>
+          <tr>
+            <th>email</th>
+            <th>дата заявки</th>
+            <th>приглашение</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @access_requests.each do |access_request| %>
+            <tr>
+              <td><%= access_request.email %></td>
+              <td>
+                <%= access_request.created_at.strftime("%d.%m.%Y %H:%M") %>
+              </td>
+              <td>
+                <% if access_request.invite && access_request.invite.token.blank? %>
+                  Зарегистрировался
+                <% else %>
+                  <%= button_to(
+                    access_request.invite ? "Отправить повторно" : "Пригласить",
+                    admin_invites_path,
+                    method: :post,
+                    params: { access_request_id: access_request.id },
+                    class: "A_Button"
+                  ) %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="A_Text">Заявок пока нет</p>
+    <% end %>
+  </section>
+</main>

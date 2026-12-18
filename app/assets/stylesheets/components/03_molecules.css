@@ -141,13 +141,44 @@
   user-select: none;
 }
 
-/* articles background */
+/* splash */
 
-.M_ArticlesOfTheWeekBackground {
-  position: relative;
+.M_SplashReel {
   width: 100%;
   height: 100%;
+  min-width: 0;
+  min-height: 0;
   overflow: hidden;
+}
+
+.M_Input--splash {
+  height: 52px;
+  padding: var(--space-12) var(--space-20);
+  gap: var(--space-12);
+  border: 0;
+  border-radius: calc(var(--radius-20) * 2);
+  background: var(--color-button-secondary);
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.M_Input--splash::before {
+  display: none;
+}
+
+.S_Splash .M_Socials {
+  gap: 14px;
+}
+
+.S_Splash .M_ConsentCheckbox {
+  gap: var(--space-12);
+  width: 100%;
+}
+
+.S_Splash .M_SubscriptionSuccess {
+  min-height: var(--space-120);
+  justify-content: center;
+  gap: var(--space-12);
 }
 
 /* subscription success */
@@ -185,16 +216,33 @@
 /* login navigation */
 
 .M_LoginNavigation {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
   width: 100%;
-  padding: var(--page-padding-y) var(--page-padding-x);
+  padding: var(--space-20);
+}
+
+.O_LoginForm .M_Input {
+  height: 52px;
+  padding: var(--space-12) var(--space-20);
+  border: 0;
+  border-radius: calc(var(--radius-20) * 2);
+  background: var(--color-button-secondary);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.O_LoginForm .M_Input::before {
+  display: none;
+}
+
+.O_LoginForm .M_Input:focus-within {
+  outline: 1px solid var(--color-button-hover);
+}
+
+.O_LoginForm .M_ConsentCheckbox {
+  align-self: center;
+  gap: var(--space-12);
+  text-align: left;
 }
 
 /* form field */

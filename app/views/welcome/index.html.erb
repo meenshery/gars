@@ -1,48 +1,97 @@
-<main class="S_Splash" data-controller="ambient-background" style="--splash-texture: url('<%= asset_path("splash/splash-texture.webp") %>');">
-  <div class="O_AmbientBackground" data-ambient-background-target="layer" aria-hidden="true"></div>
-
+<main class="S_Splash">
   <section class="O_SplashContent">
     <%= render "application/splash_header" %>
 
     <div class="W_SplashIntro">
-      <h1 class="A_Heading A_Heading--special">GARS поможет глубже<br> погрузиться в&nbsp;мир игр</h1>
-      <%= link_to "подробнее о нас", about_path, class: "A_Button" %>
+      <%= render "welcome/splash_go",
+                 visible: session[:access_request_submitted] || user_signed_in? %>
+
+      <h1 class="A_Heading A_Heading--h2">
+        GARS поможет глубже погрузиться в мир игр
+      </h1>
     </div>
 
-    <div class="W_SplashBottom">
-      <p class="A_Text">(делаем <span class="A_TextAccent">супер-пупер</span> новости недели в наших соцсетях или по почте)</p>
+    <div class="W_SplashActions">
+      <div class="W_MediaPlace">
+        <div class="M_Socials">
+          <%= link_to "https://t.me/garsmedia",
+                      class: "A_SocialLink",
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                      aria: { label: "GARS в Telegram" } do %>
+            <%= image_tag "icons/telegram.svg",
+                          class: "A_SocialIcon",
+                          alt: "",
+                          draggable: false %>
+          <% end %>
 
-      <div class="W_SplashActions">
-        <div class="W_MediaPlace">
-          <div class="M_Socials">
-            <%= link_to "https://t.me/garsmedia", class: "A_SocialLink", target: "_blank", rel: "noopener noreferrer", aria: { label: "GARS в Telegram" } do %>
-              <%= image_tag "icons/telegram.svg", class: "A_SocialIcon", alt: "", aria: { hidden: true }, draggable: false %>
-            <% end %>
+          <%= link_to "https://www.threads.com/@gars_media?igshid=NTc4MTIwNjQ2YQ==",
+                      class: "A_SocialLink",
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                      aria: { label: "GARS в Threads" } do %>
+            <%= image_tag "icons/threads.svg",
+                          class: "A_SocialIcon",
+                          alt: "",
+                          draggable: false %>
+          <% end %>
 
-            <%= link_to "https://www.threads.com/@gars_media?igshid=NTc4MTIwNjQ2YQ==", class: "A_SocialLink", target: "_blank", rel: "noopener noreferrer", aria: { label: "GARS в Threads" } do %>
-              <%= image_tag "icons/threads.svg", class: "A_SocialIcon", alt: "", aria: { hidden: true }, draggable: false %>
-            <% end %>
-
-            <%= link_to "https://www.instagram.com/gars_media?vrfl=cTk1Zm5qNWRlYXJx&utm_source=qr", class: "A_SocialLink", target: "_blank", rel: "noopener noreferrer", aria: { label: "GARS в Instagram" } do %>
-              <%= image_tag "icons/instagram.svg", class: "A_SocialIcon", alt: "", aria: { hidden: true }, draggable: false %>
-            <% end %>
-          </div>
-
-          <p class="A_Text A_Text--legal">* На сайте содержится ссылка на продукт компании Meta Platforms, Inc., деятельность которой признана экстремистской и запрещена на территории РФ</p>
+          <%= link_to "https://www.instagram.com/gars_media?vrfl=cTk1Zm5qNWRlYXJx&utm_source=qr",
+                      class: "A_SocialLink",
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                      aria: { label: "GARS в Instagram" } do %>
+            <%= image_tag "icons/instagram.svg",
+                          class: "A_SocialIcon",
+                          alt: "",
+                          draggable: false %>
+          <% end %>
         </div>
 
-        <%= render "subscriptions/form", subscription: Subscription.new %>
+        <p class="A_Text A_Text--legal">
+          * На сайте содержится ссылка на продукт компании Meta,
+          деятельность которой признана экстремистской
+          и запрещена на территории РФ
+        </p>
       </div>
+
+      <% if session[:access_request_submitted] %>
+        <%= render "access_requests/success" %>
+      <% else %>
+        <%= render "access_requests/form",
+                   access_request: @access_request || AccessRequest.new %>
+      <% end %>
     </div>
   </section>
 
-  <section class="O_BestFromRedaction" aria-label="Лучшее от редакции">
-    <div class="M_ArticlesOfTheWeekBackground">
-      <div class="C_ArticlesOfTheWeek" aria-hidden="true">
-        <%= image_tag "splash/article-cover_02.webp", class: "Q_ArticleCover", alt: "", draggable: false %>
-        <%= image_tag "splash/article-cover_01.webp", class: "Q_ArticleCover", alt: "", draggable: false %>
-        <%= image_tag "splash/article-cover_04.webp", class: "Q_ArticleCover", alt: "", draggable: false %>
-        <%= image_tag "splash/article-cover_03.webp", class: "Q_ArticleCover", alt: "", draggable: false %>
+  <section class="O_SplashCovers" aria-hidden="true">
+    <div class="M_SplashReel">
+      <div class="C_SplashReelTrack C_SplashReelTrack--first">
+        <% 2.times do %>
+          <div class="C_SplashReelSet">
+            <% (1..5).each do |number| %>
+              <%= image_tag "splash/splash-cover-#{format('%02d', number)}.webp",
+                            class: "Q_SplashCover",
+                            alt: "",
+                            draggable: false %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="M_SplashReel">
+      <div class="C_SplashReelTrack C_SplashReelTrack--second">
+        <% 2.times do %>
+          <div class="C_SplashReelSet">
+            <% (6..10).each do |number| %>
+              <%= image_tag "splash/splash-cover-#{format('%02d', number)}.webp",
+                            class: "Q_SplashCover",
+                            alt: "",
+                            draggable: false %>
+            <% end %>
+          </div>
+        <% end %>
       </div>
     </div>
   </section>

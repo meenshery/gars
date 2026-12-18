@@ -62,173 +62,33 @@
 }
 
 @media (max-width: 900px) {
-  /* splash */
+/* splash */
 
-  .S_Splash {
-    display: block;
-    height: auto;
-    min-height: 100svh;
-    overflow: hidden;
-  }
+.S_Splash {
+  display: block;
+  height: auto;
+  min-height: 100svh;
+}
 
-  .S_Splash .O_SplashContent {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    height: auto;
-    min-height: max(884px, 100svh);
-    padding: 32px 24px;
-  }
+.S_Splash .O_SplashContent {
+  min-height: 100svh;
+  height: auto;
+  gap: var(--space-60);
+  padding: var(--space-20);
+}
 
-  .S_Splash .M_SplashHeader {
-    flex: 0 0 auto;
-  }
+.S_Splash .O_SplashCovers {
+  display: none;
+}
 
-  .S_Splash .M_SplashHeader .A_Logo {
-    width: 115px;
-    height: 30px;
-  }
+.S_Splash .W_SplashActions {
+  grid-template-columns: 1fr;
+}
 
-  .S_Splash .W_SplashIntro {
-    align-self: stretch;
-    gap: 28px;
-    max-width: none;
-    margin-top: 72px;
-  }
-
-  .S_Splash .W_SplashIntro .A_Heading--special {
-    max-width: 342px;
-    font-size: clamp(36px, 11.03vw, 43px);
-    line-height: clamp(39px, 11.54vw, 45px);
-  }
-
-  .S_Splash .W_SplashIntro .A_Heading--special br {
-    display: none;
-  }
-
-  .S_Splash .W_SplashIntro > .A_Button {
-    width: fit-content;
-    height: 44px;
-    font-size: 16px;
-    line-height: 24px;
-  }
-
-  .S_Splash .W_SplashBottom {
-    gap: 24px;
-    margin-top: auto;
-    padding-top: 48px;
-  }
-
-  .S_Splash .W_SplashBottom > .A_Text {
-    font-size: 15px;
-    line-height: 18px;
-  }
-
-  .S_Splash .W_SplashActions {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .S_Splash #new_subscription {
-    order: -1;
-  }
-
-  .S_Splash .W_SubscriptionArea {
-    gap: 0;
-  }
-
-  .S_Splash .W_SubscriptionArea .M_Input {
-    height: 54px;
-    min-height: 54px;
-    padding: 5px 5px 5px 10px;
-  }
-
-  .S_Splash .A_EmailInput {
-    padding: 0;
-    font-size: 15px;
-    line-height: 18px;
-  }
-
-  .S_Splash .W_SubscriptionArea .A_ButtonInField {
-    width: 30px;
-    height: 30px;
-    flex: 0 0 30px;
-    border-radius: 10px;
-  }
-
-  .S_Splash .W_SubscriptionArea .A_ButtonInField img {
-    width: 6px;
-    height: 12px;
-    transform: none;
-  }
-
-  .S_Splash .C_ConsentList {
-    gap: 20px;
-    margin-top: 20px;
-  }
-
-  .S_Splash .M_ConsentCheckbox {
-    gap: 10px;
-    width: 100%;
-  }
-
-  .S_Splash .M_ConsentCheckbox .A_Text {
-    flex: 1;
-    min-width: 0;
-    font-family: "Inter", Arial, Helvetica, sans-serif;
-    font-size: 13px;
-    line-height: 16px;
-  }
-
-  .S_Splash .A_CheckboxInput {
-    width: 20px;
-    height: 20px;
-    flex: 0 0 20px;
-  }
-
-  .S_Splash #subscription_error .A_Text {
-    margin-top: 12px;
-    font-size: 13px;
-    line-height: 16px;
-  }
-
-  .S_Splash .W_MediaPlace {
-    gap: 24px;
-  }
-
-  .S_Splash .M_Socials {
-    gap: 16px;
-  }
-
-  .S_Splash .A_SocialLink {
-    width: 40px;
-    height: 40px;
-  }
-
-  .S_Splash .A_Text--legal {
-    font-family: "Inter", Arial, Helvetica, sans-serif;
-    font-size: 13px;
-    line-height: 16px;
-  }
-
-  .S_Splash .M_SubscriptionSuccess {
-    gap: 8px;
-  }
-
-  .S_Splash .M_SubscriptionSuccess .A_Heading--h2 {
-    font-size: 15px;
-    line-height: 18px;
-  }
-
-  .S_Splash .M_SubscriptionSuccess > .A_Text {
-    font-size: 16px;
-    line-height: 1.3;
-  }
-
-  .S_Splash .O_BestFromRedaction {
-    display: none;
-  }
+.S_Splash .A_Heading--h2 {
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-h4);
+}
 
   /* about: hero */
 

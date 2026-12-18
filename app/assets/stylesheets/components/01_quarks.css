@@ -1,12 +1,20 @@
-/* article cover */
+/* splash cover */
 
-.Q_ArticleCover {
+.Q_SplashCover {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 692 / 375;
+  aspect-ratio: 1 / 1;
   flex-shrink: 0;
   object-fit: cover;
+  border-radius: var(--radius-20);
+}
+
+.A_ButtonInField--splash .Q_SplashSubmitIcon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  transform: none;
 }
 
 /* about video */

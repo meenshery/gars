@@ -1,0 +1,6 @@
+<%= turbo_stream.replace "new_access_request",
+                         partial: "access_requests/success" %>
+
+<%= turbo_stream.replace "splash_go",
+                         partial: "welcome/splash_go",
+                         locals: { visible: true } %>

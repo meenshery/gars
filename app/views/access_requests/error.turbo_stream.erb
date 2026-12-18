@@ -1,0 +1,5 @@
+<%= turbo_stream.update "access_request_error" do %>
+  <p class="A_Text A_Text--adds A_Text--error">
+    <%= @access_request.errors.first.message %>
+  </p>
+<% end %>

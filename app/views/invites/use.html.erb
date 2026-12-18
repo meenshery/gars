@@ -1,0 +1,47 @@
+<% content_for :title, "Регистрация — GARS" %>
+
+<main class="S_Login">
+  <div class="M_LoginNavigation">
+    <%= render "application/main_header", back: true %>
+  </div>
+
+  <div class="W_LoginContent">
+    <%= form_with model: @user, url: create_user_path, method: :post, class: "O_LoginForm", data: { controller: "registration", action: "input->registration#update change->registration#update" } do |form| %>
+      <%= hidden_field_tag :token, @invite.token %>
+
+      <div class="W_LoginHeader">
+        <h1 class="A_Heading A_Heading--h4">Регистрация</h1>
+        <p class="A_Text">
+          Добавляйте в избранное, оставляйте реакции<br>
+          и делитесь с другими пользователями!
+        </p>
+        <p class="A_Text A_Text--secondary"><%= @invite.email %></p>
+      </div>
+
+      <% if @user.errors.any? %>
+        <div class="A_Text A_Text--error" role="alert">
+          <% @user.errors.full_messages.each do |message| %>
+            <p><%= message %></p>
+          <% end %>
+        </div>
+      <% end %>
+
+      <div class="M_Input">
+        <%= form.text_field :username, class: "A_Input", placeholder: "Никнейм", autocomplete: "username", aria: { label: "Никнейм" }, required: true, pattern: "[^@]+" %>
+      </div>
+
+      <div class="M_Input">
+        <%= form.password_field :password, class: "A_Input", placeholder: "Пароль", autocomplete: "new-password", aria: { label: "Пароль" }, minlength: User.password_length.min, maxlength: User.password_length.max, required: true %>
+      </div>
+
+      <%= form.submit "Зарегистрироваться", class: "A_Button A_Button--form", data: { registration_target: "submit" } %>
+
+      <label class="M_ConsentCheckbox">
+        <%= check_box_tag :personal_data_consent, "1", params[:personal_data_consent] == "1", class: "A_CheckboxInput A_CheckboxInput--data", required: true %>
+        <span class="A_Text A_Text--adds">Я согласен(а) на обработку персональных данных</span>
+      </label>
+    <% end %>
+  </div>
+
+  <%= render "application/footer" %>
+</main>

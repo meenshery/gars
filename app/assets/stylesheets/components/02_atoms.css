@@ -843,3 +843,147 @@
   outline: 2px solid var(--color-text-accent-active);
   outline-offset: 2px;
 }
+
+/* splash */
+
+.S_Splash .A_Logo {
+  width: 132px;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+.A_Button.A_Button--splash {
+  width: fit-content;
+  height: auto;
+  padding: var(--space-12) var(--space-20);
+  gap: var(--space-2);
+  border-radius: var(--radius-20);
+  background: var(--color-button-primary);
+  color: var(--color-text-primary);
+  font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
+  cursor: pointer;
+}
+
+.A_Button.A_Button--splash:hover {
+  background: var(--color-button-hover);
+  transform: none;
+}
+
+.A_Button.A_Button--splash:active {
+  background: var(--color-button-active);
+  transform: none;
+}
+
+.S_Splash .A_SocialLink {
+  width: 32px;
+  height: 32px;
+}
+
+.S_Splash .A_Text--legal {
+  color: var(--color-text-secondary);
+}
+
+.S_Splash .A_EmailInput {
+  padding: 0;
+}
+
+.S_Splash .A_EmailInput::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.A_ButtonInField--splash {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.S_Splash .A_CheckboxInput {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  border: 1px solid var(--color-text-secondary);
+  border-radius: 2px;
+}
+
+.S_Splash .A_CheckboxInput:checked {
+  border-color: var(--color-button-primary);
+  background: var(--color-button-primary);
+}
+
+.A_Text--secondary {
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.O_LoginForm .A_Input {
+  padding: 0;
+  font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
+  color: var(--color-text-primary);
+}
+
+.O_LoginForm .A_Input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.O_LoginForm .A_Button--form {
+  height: auto;
+  padding: var(--space-12) var(--space-20);
+  border-radius: var(--radius-20);
+  background: var(--color-button-primary);
+  color: var(--color-text-primary);
+  font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
+}
+
+.O_LoginForm .A_Button--form:hover:not(:disabled) {
+  background: var(--color-button-hover);
+}
+
+.O_LoginForm .A_Button--form:active:not(:disabled) {
+  background: var(--color-button-active);
+}
+
+.O_LoginForm .A_Button--form:disabled {
+  background: var(--color-button-loading);
+  cursor: default;
+  transform: none;
+}
+
+.O_LoginForm .A_CheckboxInput {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  border-radius: 2px;
+  appearance: auto;
+  -webkit-appearance: auto;
+  accent-color: var(--color-button-primary);
+}
+
+.A_BackLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--color-background-card-default);
+}
+
+.A_BackLink img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  transition: transform var(--duration-base) ease;
+}
+
+.A_BackLink:hover img {
+  transform: translateX(-3px);
+}
+
+.A_BackLink:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 3px;
+}

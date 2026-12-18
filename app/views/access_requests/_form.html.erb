@@ -1,0 +1,59 @@
+<%= form_with model: access_request,
+              id: "new_access_request",
+              class: "W_SubscriptionArea",
+              data: {
+                controller: "subscription",
+                action: "input->subscription#validate change->subscription#validate turbo:submit-start->subscription#submitStart turbo:submit-end->subscription#submitEnd"
+              } do |form| %>
+
+  <div class="M_Input M_Input--splash"
+       data-subscription-target="inputShell">
+
+    <%= form.email_field :email,
+                         class: "A_EmailInput",
+                         placeholder: "example@email.ru",
+                         autocomplete: "email",
+                         aria: { label: "Email для приглашения" },
+                         required: true,
+                         data: { subscription_target: "email" } %>
+
+    <%= button_tag type: "submit",
+                   class: "A_ButtonInField A_ButtonInField--splash",
+                   aria: { label: "Отправить заявку" },
+                   disabled: true,
+                   data: { subscription_target: "button" } do %>
+      <%= image_tag "icons/arrow.svg",
+              class: "Q_SplashSubmitIcon",
+              alt: "",
+              draggable: false %>
+    <% end %>
+  </div>
+
+  <div class="C_ConsentList">
+    <label class="M_ConsentCheckbox">
+      <%= form.check_box :personal_data_consent,
+                         class: "A_CheckboxInput A_CheckboxInput--data",
+                         required: true,
+                         data: { subscription_target: "personalDataConsent" } %>
+
+      <span class="A_Text A_Text--adds">
+        Я согласен(а) на обработку персональных данных
+      </span>
+    </label>
+
+    <label class="M_ConsentCheckbox">
+      <%= form.check_box :notifications_consent,
+                         class: "A_CheckboxInput A_CheckboxInput--notifications" %>
+
+      <span class="A_Text A_Text--adds">
+        Я согласен(а) на получение рекламы
+      </span>
+    </label>
+  </div>
+
+  <div id="access_request_error" aria-live="polite"><% if access_request.errors.any? %>
+    <p class="A_Text A_Text--adds A_Text--error">
+      <%= access_request.errors.first.message %>
+    </p>
+  <% end %></div>
+<% end %>

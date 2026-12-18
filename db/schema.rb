@@ -10,7 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_174134) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_232218) do
+  create_table "access_requests", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "email", null: false
+    t.boolean "notifications_consent", default: false, null: false
+    t.boolean "personal_data_consent", default: false, null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_access_requests_on_email", unique: true
+  end
+
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -192,6 +201,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_174134) do
     t.text "description"
     t.string "name"
     t.datetime "updated_at", null: false
+  end
+
+  create_table "invites", force: :cascade do |t|
+    t.integer "access_request_id", null: false
+    t.datetime "created_at", null: false
+    t.integer "invitee_id"
+    t.integer "inviter_id", null: false
+    t.string "token"
+    t.datetime "updated_at", null: false
+    t.index ["access_request_id"], name: "index_invites_on_access_request_id", unique: true
+    t.index ["invitee_id"], name: "index_invites_on_invitee_id", unique: true
+    t.index ["inviter_id"], name: "index_invites_on_inviter_id"
+    t.index ["token"], name: "index_invites_on_token", unique: true
   end
 
   create_table "modes", force: :cascade do |t|
@@ -390,6 +412,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_174134) do
   add_foreign_key "game_relations", "users", column: "created_by_user_id"
   add_foreign_key "game_tags", "games"
   add_foreign_key "game_tags", "tags"
+  add_foreign_key "invites", "access_requests"
+  add_foreign_key "invites", "users", column: "invitee_id"
+  add_foreign_key "invites", "users", column: "inviter_id"
   add_foreign_key "offers", "games"
   add_foreign_key "offers", "stores"
   add_foreign_key "posts", "users"

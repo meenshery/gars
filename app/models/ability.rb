@@ -3,6 +3,7 @@ class Ability
 
   def initialize(user)
     can :read, Game
+    can [:use, :create_user], Invite
 
     return unless user.present?
 
@@ -13,5 +14,7 @@ class Ability
     can :access, :admin
     can :manage, Post
     can :read, Subscription
+    can :read, AccessRequest
+    can :create, Invite
   end
 end

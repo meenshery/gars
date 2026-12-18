@@ -1,76 +1,50 @@
-<% content_for :title, "Вход в аккаунт — GARS" %>
+<% content_for :title, "Вход в профиль — GARS" %>
 
-<main class="S_Login" data-controller="ambient-background">
-  <div class="O_AmbientBackground"
-       data-ambient-background-target="layer"
-       aria-hidden="true"></div>
+<main class="S_Login">
+  <div class="M_LoginNavigation">
+    <%= render "application/main_header", back: true %>
+  </div>
 
-  <header class="M_LoginNavigation">
-    <%= link_to root_path, class: "A_LogoLink", aria: { label: "GARS — на главную" } do %>
-      <%= image_tag "branding/logo.svg", class: "A_Logo", alt: "GARS" %>
+  <div class="W_LoginContent">
+    <%= form_for resource,
+        as: resource_name,
+        url: session_path(resource_name),
+        html: { class: "O_LoginForm" } do |form| %>
+
+      <div class="W_LoginHeader">
+        <h1 class="A_Heading A_Heading--h4">
+          Вход в профиль
+        </h1>
+
+        <p class="A_Text">
+          Добавляйте в избранное, оставляйте реакции<br>
+          и делитесь с другими пользователями!
+        </p>
+      </div>
+
+      <div class="M_Input">
+        <%= form.text_field :login,
+            class: "A_Input",
+            placeholder: "Почта или никнейм",
+            autocomplete: "username",
+            aria: { label: "Почта или никнейм" },
+            required: true %>
+      </div>
+
+      <div class="M_Input">
+        <%= form.password_field :password,
+            class: "A_Input",
+            placeholder: "Пароль",
+            autocomplete: "current-password",
+            aria: { label: "Пароль" },
+            required: true %>
+      </div>
+
+      <%= form.submit "Войти",
+          class: "A_Button A_Button--form" %>
+
     <% end %>
+  </div>
 
-    <%= link_to "на сайт", root_path, class: "A_Button A_Button--secondary" %>
-  </header>
-
-  <%= form_for resource,
-      as: resource_name,
-      url: session_path(resource_name),
-      html: {
-        class: "O_LoginForm",
-        "aria-labelledby": "login-title"
-      } do |form| %>
-
-    <div class="W_LoginHeader">
-      <h1 class="A_Heading A_Heading--h1" id="login-title">
-        Вход в аккаунт
-      </h1>
-
-      <p class="A_Text A_Text--adds A_Text--muted">
-        Войдите, чтобы управлять контентом<br>
-        медиа-сервиса
-      </p>
-    </div>
-
-    <div class="W_FormFields">
-      <div class="M_FormField">
-        <%= form.label :email, "Email", class: "A_Text" %>
-
-        <div class="M_Input">
-          <%= form.email_field :email,
-              class: "A_Input",
-              placeholder: "youremail@example.ru",
-              autocomplete: "email",
-              required: true %>
-        </div>
-      </div>
-
-      <div class="M_FormField">
-        <%= form.label :password, "Пароль", class: "A_Text" %>
-
-        <div class="M_Input">
-          <%= form.password_field :password,
-              class: "A_Input",
-              placeholder: "password",
-              autocomplete: "current-password",
-              required: true %>
-        </div>
-      </div>
-    </div>
-
-    <div class="W_LoginCheckbox">
-      <% if devise_mapping.rememberable? %>
-        <%= form.label :remember_me, class: "M_ConsentCheckbox" do %>
-          <%= form.check_box :remember_me,
-              class: "A_CheckboxInput A_CheckboxInput--data" %>
-
-          <span class="A_Text A_Text--adds">Запомнить меня</span>
-        <% end %>
-      <% end %>
-    </div>
-
-    <div class="W_LoginButtons">
-      <%= form.submit "войти в аккаунт", class: "A_Button A_Button--form" %>
-    </div>
-  <% end %>
+  <%= render "application/footer" %>
 </main>

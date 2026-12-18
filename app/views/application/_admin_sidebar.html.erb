@@ -20,6 +20,13 @@
       <%= image_tag "icons/users.svg", class: "Q_IconIntoButton", alt: "" %>
       <span>Подписки</span>
     <% end %>
+
+    <%= link_to admin_access_requests_path,
+    class: "A_Button A_Button--menu",
+    aria: { current: ("page" if controller_path == "admin/access_requests") } do %>
+    <%= image_tag "icons/users.svg", class: "Q_IconIntoButton", alt: "" %>
+    <span>Заявки на доступ</span>
+<% end %>
   </nav>
 
   <div class="W_AdminSidebarActions">

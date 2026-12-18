@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  access_request: one
+  inviter: one
+  invitee: one
+  token: MyString
+
+two:
+  access_request: two
+  inviter: two
+  invitee: two
+  token: MyString

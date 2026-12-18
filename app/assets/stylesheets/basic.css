@@ -10,6 +10,7 @@
   --color-button-hover: #533cf8;
   --color-button-active: #cb43fd;
   --color-button-focus: #2d10ff;
+  --color-button-loading: #47446a;
 
   --color-background-primary: var(--color-background);
   --color-background-card-default: #1f1e2a;
