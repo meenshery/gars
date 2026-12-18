@@ -1,0 +1,19 @@
+<details class="M_CatalogFilter <%= "is-selected" if selected_ids.any? %>" data-catalog-filters-target="filter" data-action="toggle->catalog-filters#toggle">
+  <summary class="A_CatalogFilterButton">
+    <span data-filter-title="<%= title %>"><%= selected_ids.any? ? "#{title} (#{selected_ids.size})" : title %></span>
+    <%= image_tag "icons/arrow-unwrap.svg", class: "Q_CatalogFilterArrow", alt: "" %>
+  </summary>
+
+  <div class="C_CatalogFilterMenu">
+    <div class="W_CatalogFilterOptions">
+      <% items.each do |item| %>
+        <label class="M_CatalogFilterOption">
+          <%= check_box_tag "#{param_name}[]", item.id, selected_ids.include?(item.id.to_s), id: "#{param_name}_#{item.id}", class: "A_CatalogFilterCheckbox", data: { action: "change->catalog-filters#update" } %>
+          <span class="A_CatalogFilterOption"><%= item.name %></span>
+        </label>
+      <% end %>
+    </div>
+
+    <button type="submit" class="A_CatalogFilterApply">Применить</button>
+  </div>
+</details>

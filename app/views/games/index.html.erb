@@ -8,19 +8,27 @@
   <section class="O_Games" aria-labelledby="games-title">
     <h1 class="Q_VisuallyHidden" id="games-title">Каталог игр</h1>
 
-    <%= turbo_frame_tag "games_catalog" do %>
-      <% if @games.any? %>
-        <div class="C_GamesPreview">
-          <%= render partial: "game_preview", collection: @games, as: :game %>
-        </div>
+    <%= turbo_frame_tag "games_catalog", class: "W_CatalogContent", data: { turbo_action: "advance" } do %>
+      <%= render "games/catalog_search" %>
 
-        <% if @limit < @total_games %>
-          <div class="W_CatalogActions">
-            <%= link_to "загрузить больше", games_path(limit: @limit + 22), class: "A_Button A_Button--catalog" %>
+      <% if @promo_games.any? %>
+        <%= render "games/catalog_promo" %>
+      <% end %>
+
+      <%= turbo_frame_tag "games_results", data: { turbo_action: "advance" } do %>
+        <% if @games.any? %>
+          <div class="C_GamesPreview">
+            <%= render partial: "game_preview", collection: @games, as: :game %>
           </div>
+
+          <% if @limit < @total_games %>
+            <div class="W_CatalogActions">
+              <%= link_to "загрузить больше", games_path(@catalog_filters.merge(limit: @limit + 22)), class: "A_Button A_Button--catalog" %>
+            </div>
+          <% end %>
+        <% else %>
+          <p class="A_CatalogEmpty">Пока нет игр</p>
         <% end %>
-      <% else %>
-        <p class="A_CatalogEmpty">Пока нет игр</p>
       <% end %>
     <% end %>
   </section>

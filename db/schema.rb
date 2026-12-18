@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_17_232218) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_140403) do
   create_table "access_requests", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email", null: false
@@ -188,11 +188,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_232218) do
     t.date "release_date"
     t.string "release_status", default: "released", null: false
     t.string "release_window"
+    t.json "screenshots", default: [], null: false
     t.string "session_length"
     t.text "short_description"
     t.string "slug"
     t.string "title"
     t.datetime "updated_at", null: false
+    t.string "video_filename"
     t.index ["slug"], name: "index_games_on_slug", unique: true
   end
 

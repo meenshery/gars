@@ -7,20 +7,18 @@ def seed
   reset_db
 
   create_admin
-  create_users
-  create_collections
 
   create_games(GAMES_CSV_PATH, "games/games_covers")
   create_games(RELEASE_GAMES_CSV_PATH, "games/games_releases")
-end
 
+  load Rails.root.join("db/seeds/catalog_tag_categories.rb")
+end
 
 def reset_db
   Rake::Task["db:drop"].invoke
   Rake::Task["db:create"].invoke
   Rake::Task["db:migrate"].invoke
 end
-
 
 def create_admin
   User.create!(
@@ -31,45 +29,13 @@ def create_admin
   )
 end
 
-
-def create_users
-  i = 1
-
-  2.times do
-    User.create!(
-      username: "user_#{i}",
-      email: "user_#{i}@email.com",
-      password: "testtest",
-      role: "user"
-    )
-
-    i += 1
-  end
-end
-
-
-def create_collections
-  User.where(role: "user").each do |user|
-    user.collections.create!(
-      title: "Сохранённые",
-      collection_type: "saved"
-    )
-  end
-end
-
-
 def create_games(csv_path, cover_directory)
-  CSV.foreach(
-    csv_path,
-    headers: true,
-    encoding: "bom|utf-8"
-  ) do |row|
+  CSV.foreach(csv_path, headers: true, encoding: "bom|utf-8") do |row|
     next unless parse_boolean(row["ready_for_seed"])
 
     create_game(row, cover_directory)
   end
 end
-
 
 def create_game(row, cover_directory)
   cover_filename = blank_to_nil(row["cover_filename"])
@@ -103,7 +69,9 @@ def create_game(row, cover_directory)
     session_length: blank_to_nil(row["session_length"]),
     has_russian: parse_boolean(row["has_russian"]),
     cover_filename: cover_path,
-    cover_wide: blank_to_nil(row["cover_wide"])
+    cover_wide: blank_to_nil(row["cover_wide"]),
+    screenshots: split_values(row["screenshots"]),
+    video_filename: blank_to_nil(row["video"])
   )
 
   create_named_relations(game.modes, row["game_modes"], Mode)
@@ -118,23 +86,17 @@ def create_game(row, cover_directory)
   create_game_offer(game, row)
 end
 
-
 def create_named_relations(collection, value, model)
   split_values(value).each do |name|
-    record = model.find_or_create_by!(
-      name: name
-    )
+    record = model.find_or_create_by!(name: name)
 
     collection << record
   end
 end
 
-
 def create_game_platforms(game, value)
   split_values(value).each do |name|
-    platform = Platform.find_or_create_by!(
-      name: name
-    )
+    platform = Platform.find_or_create_by!(name: name)
 
     GamePlatform.create!(
       game: game,
@@ -144,15 +106,12 @@ def create_game_platforms(game, value)
   end
 end
 
-
 def create_game_series(game, series_title, series_order)
   title = blank_to_nil(series_title)
 
   return if title.nil?
 
-  series = Series.find_or_create_by!(
-    title: title
-  )
+  series = Series.find_or_create_by!(title: title)
 
   SeriesGame.create!(
     game: game,
@@ -160,7 +119,6 @@ def create_game_series(game, series_title, series_order)
     order_number: parse_integer(series_order)
   )
 end
-
 
 def create_game_dlcs(game, value)
   split_values(value, separator: ";").each do |title|
@@ -171,17 +129,12 @@ def create_game_dlcs(game, value)
   end
 end
 
-
 def create_game_offer(game, row)
-  store_name = blank_to_nil(
-    row["primary_store"]
-  )
+  store_name = blank_to_nil(row["primary_store"])
 
   return if store_name.nil? || row["current_price"].blank?
 
-  store = Store.find_or_create_by!(
-    name: store_name
-  )
+  store = Store.find_or_create_by!(name: store_name)
 
   offer = Offer.create!(
     game: game,
@@ -194,12 +147,8 @@ def create_game_offer(game, row)
     checked_at: parse_datetime(row["price_checked_at"])
   )
 
-  create_price_history(
-    offer,
-    row["price_history"]
-  )
+  create_price_history(offer, row["price_history"])
 end
-
 
 def create_price_history(offer, value)
   split_values(value, separator: ";").each do |entry|
@@ -213,11 +162,9 @@ def create_price_history(offer, value)
   end
 end
 
-
 def available_in_russia?(region)
   region.to_s.strip != "NOT_RU"
 end
-
 
 def split_values(value, separator: ",")
   return [] if value.blank?
@@ -229,13 +176,11 @@ def split_values(value, separator: ",")
     .uniq
 end
 
-
 def blank_to_nil(value)
   return nil if value.blank?
 
   value.strip
 end
-
 
 def parse_integer(value)
   return nil if value.blank?
@@ -243,26 +188,17 @@ def parse_integer(value)
   value.to_i
 end
 
-
 def normalize_decimal(value)
   return nil if value.blank?
 
-  value
-    .to_s
-    .strip
-    .tr(",", ".")
+  value.to_s.strip.tr(",", ".")
 end
-
 
 def parse_boolean(value)
   return nil if value.blank?
 
-  value
-    .to_s
-    .strip
-    .casecmp?("yes")
+  value.to_s.strip.casecmp?("yes")
 end
-
 
 def parse_date(value)
   return nil if value.blank?
@@ -270,12 +206,10 @@ def parse_date(value)
   Date.parse(value)
 end
 
-
 def parse_datetime(value)
   return nil if value.blank?
 
   Time.zone.parse(value)
 end
-
 
 seed

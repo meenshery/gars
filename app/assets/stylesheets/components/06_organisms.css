@@ -208,3 +208,26 @@
 .SO_Collections .O_PostEditor {
   margin-inline: auto;
 }
+
+/* game page */
+
+.O_GameContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 200px;
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-60) var(--space-20) 200px;
+}
+
+.O_GameRecommendations {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-60);
+  width: 100%;
+  max-width: 1392px;
+  min-width: 0;
+  margin: 0 auto;
+}

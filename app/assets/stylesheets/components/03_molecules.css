@@ -349,10 +349,33 @@
 
 /* save button */
 
+/* game card */
+
+.SO_Games .M_Post {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.M_Post .A_GameCoverLink {
+  background: var(--color-background-card-default);
+}
+
+.M_Post:hover .Q_GameCover {
+  opacity: 0.78;
+}
+
+/* save button */
+
 .M_likeButton {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-12);
+  gap: var(--space-2);
   padding: 0;
   color: var(--color-text-primary);
   font-family: var(--font-heading);
@@ -361,44 +384,13 @@
   cursor: pointer;
 }
 
-.M_likeButton .Q_IconIntoButton--added {
-  display: none;
-}
-
-.M_likeButton:focus-visible .Q_IconIntoButton--default,
-.M_likeButton:active .Q_IconIntoButton--default,
-.M_likeButton[aria-pressed="true"] .Q_IconIntoButton--default {
-  display: none;
-}
-
-.M_likeButton:focus-visible .Q_IconIntoButton--added,
-.M_likeButton:active .Q_IconIntoButton--added,
-.M_likeButton[aria-pressed="true"] .Q_IconIntoButton--added {
-  display: block;
-}
-
-.M_likeButton::before {
-  content: "";
-  display: none;
-  width: 20px;
-  height: 18px;
-  flex: 0 0 20px;
+.M_likeButton:hover .Q_LikeIcon {
   background-color: var(--color-button-hover);
-  -webkit-mask: var(--favourites-icon) center / contain no-repeat;
-  mask: var(--favourites-icon) center / contain no-repeat;
 }
 
-.M_likeButton[aria-pressed="true"]::before {
-  -webkit-mask-image: var(--favourites-added-icon);
-  mask-image: var(--favourites-added-icon);
-}
-
-.M_likeButton:hover .Q_IconIntoButton {
-  display: none;
-}
-
-.M_likeButton:hover::before {
-  display: block;
+.M_likeButton:focus-visible {
+  outline: 2px solid var(--color-button-hover);
+  outline-offset: 4px;
 }
 
 /* social network info */
@@ -430,8 +422,18 @@
 
 /* game page */
 
+/* game page */
+
 .M_GameMedia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  align-self: start;
+  gap: var(--space-2);
   min-width: 0;
+}
+
+.M_GameMedia--empty {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .M_GameTexts {
@@ -442,16 +444,12 @@
 }
 
 .M_GameTaxonomy {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-20);
   margin: 0;
-}
-
-.M_GameTaxonomy > div {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  padding-left: var(--space-20);
+  list-style: disc;
+  color: var(--color-text-primary);
+  font: 400 var(--font-size-h5)/var(--line-height-h5) var(--font-ui);
+  overflow-wrap: anywhere;
 }
 
 /* collection dropdown */
@@ -460,4 +458,89 @@
   position: relative;
   width: fit-content;
   max-width: 100%;
+}
+
+/* catalog search field */
+
+.M_CatalogSearch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  width: 100%;
+  height: 52px;
+  padding: 0 var(--space-20);
+  border: 1px solid transparent;
+  border-radius: 40px;
+  background: var(--color-button-secondary);
+}
+
+.M_CatalogSearch:focus-within {
+  border-color: var(--color-button-active);
+}
+
+/* catalog promo card */
+
+.M_CatalogPromoCard {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-20);
+  background: var(--color-background-card-default);
+}
+
+.M_CatalogPromoCard.is-active {
+  flex-grow: 5.38;
+}
+
+.M_CatalogPromoCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(3, 2, 11, 0.25);
+  pointer-events: none;
+}
+
+.M_CatalogPromoCard.is-active::after {
+  background: linear-gradient(180deg, transparent 35%, rgba(3, 2, 11, 0.85) 100%);
+}
+
+.M_CatalogPromoCard.is-active .A_PromoTitle {
+  opacity: 1;
+}
+
+.M_CatalogPromoCard:hover .Q_PromoCover,
+.M_CatalogPromoCard:hover .Q_PromoVideo {
+  filter: brightness(0.8);
+}
+
+/* catalog filter */
+
+.M_CatalogFilter {
+  position: relative;
+  width: fit-content;
+}
+
+.M_CatalogFilter[open] {
+  z-index: 20;
+}
+
+.M_CatalogFilterOption {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.M_CatalogFilter:not([open]) .C_CatalogFilterMenu {
+  display: none;
+}
+
+/* game description */
+
+.M_GameDescription {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
 }

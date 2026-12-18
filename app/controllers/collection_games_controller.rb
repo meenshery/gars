@@ -10,24 +10,12 @@ class CollectionGamesController < ApplicationController
       collection = current_user.saved_collection
     end
 
-    collection_game = CollectionGame.find_or_initialize_by(
-      collection: collection,
-      game: @game
-    )
-
+    collection_game = CollectionGame.find_or_initialize_by(collection: collection, game: @game)
     collection_game.added_at ||= Time.current
     collection_game.save!
 
-    if params[:from] == "catalog"
-      @limit = params[:limit]
-
-      respond_to do |format|
-        format.turbo_stream { render :show }
-
-        format.html do
-          redirect_to games_path(limit: @limit), status: :see_other
-        end
-      end
+    if %w[catalog recommendations game].include?(params[:from])
+      respond_to_save
     else
       redirect_to game_path(@game), notice: "Игра добавлена в коллекцию", status: :see_other
     end
@@ -40,20 +28,33 @@ class CollectionGamesController < ApplicationController
 
     collection_game.destroy!
 
-    if params[:from] == "catalog"
-      @limit = params[:limit]
-
-      respond_to do |format|
-        format.turbo_stream { render :show }
-
-        format.html do
-          redirect_to games_path(limit: @limit), status: :see_other
-        end
-      end
-    elsif params[:from] == "game"
-      redirect_to game_path(@game), notice: "Игра удалена из коллекции", status: :see_other
+    if %w[catalog recommendations game].include?(params[:from])
+      respond_to_save
     else
       redirect_to collection_path(collection), notice: "Игра удалена из коллекции", status: :see_other
+    end
+  end
+
+  private
+
+  def respond_to_save
+    case params[:from]
+    when "catalog"
+      filters = params.permit(:q, genre_ids: [], mode_ids: [], platform_ids: []).to_h.symbolize_keys.compact_blank
+      @save_params = filters.merge(from: "catalog", limit: params[:limit])
+      return_path = games_path(filters.merge(limit: params[:limit]))
+    when "recommendations"
+      source_game = Game.find_by(id: params[:source_game_id]) || @game
+      @save_params = { from: "recommendations", source_game_id: source_game.id }
+      return_path = game_path(source_game)
+    else
+      @save_params = { from: "game" }
+      return_path = game_path(@game)
+    end
+
+    respond_to do |format|
+      format.turbo_stream { render :show }
+      format.html { redirect_to return_path, status: :see_other }
     end
   end
 end

@@ -132,8 +132,6 @@
     rotate(-18deg);
 }
 
-/* splash articles */
-
 /* splash covers */
 
 .C_SplashReelTrack {
@@ -145,7 +143,8 @@
 }
 
 .C_SplashReelTrack--second {
-  animation-delay: -24s;
+  animation-direction: reverse;
+  animation-delay: -6s;
 }
 
 @keyframes splash-reel-down {
@@ -294,4 +293,49 @@
 .M_Input--splash:hover .A_ButtonInField--splash:not(:disabled),
 .M_Input--splash:focus-within .A_ButtonInField--splash:not(:disabled) {
   transform: translateX(3px);
+}
+
+/* catalog animations */
+
+.M_CatalogPromoCard {
+  transition: flex-grow var(--duration-slow) ease;
+}
+
+.A_PromoTitle {
+  transition: opacity var(--duration-base) ease;
+}
+
+.Q_PromoCover {
+  transition: filter 100ms ease-out;
+}
+
+.Q_PromoVideo {
+  transition: filter 100ms ease-out, opacity var(--duration-base) ease;
+}
+
+.M_Post .Q_GameCover,
+.Q_SearchIcon {
+  transition: opacity 100ms ease-out;
+}
+
+.Q_LikeIcon {
+  transition: none;
+}
+
+.A_PromoDot::before {
+  transition: background-color 100ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .M_CatalogPromoCard,
+  .Q_PromoCover,
+  .Q_PromoVideo,
+  .A_PromoTitle,
+  .M_Post .Q_GameCover,
+  .Q_SearchIcon,
+  .Q_LikeIcon,
+  .A_Select--catalog,
+  .A_PromoDot::before {
+    transition: none;
+  }
 }

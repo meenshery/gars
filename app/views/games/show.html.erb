@@ -1,79 +1,67 @@
 <% content_for :title, "#{@game.title} — GARS" %>
-<% cover_path = @game.cover_wide.present? ? "games/games_covers_wide/#{@game.cover_wide}" : @game.catalog_cover_path %>
 
 <main class="SO_Games SO_Game">
   <div class="W_CatalogHeader">
-    <%= render "application/main_header" %>
+    <%= render "application/main_header", back: true %>
   </div>
 
   <section class="O_GameContent" aria-labelledby="game-title">
     <div class="C_GameInfo">
-      <div class="M_GameMedia">
-        <% if cover_path.present? %>
-          <%= image_tag cover_path, class: "Q_GameHeroCover", alt: "Обложка игры #{@game.title}", width: 1600, height: 900 %>
-        <% else %>
-          <div class="Q_GameHeroCover Q_GameHeroCover--empty" aria-hidden="true"></div>
-        <% end %>
-      </div>
+      <%= render "games/game_gallery", game: @game %>
 
       <div class="W_GameInfoPart">
         <div class="M_GameTexts">
           <h1 class="A_GameTitle" id="game-title"><%= @game.title %></h1>
 
           <% if @game.description.present? %>
-            <p class="A_GameDescription"><%= @game.description %></p>
+            <div class="M_GameDescription" data-controller="game-description">
+              <p class="A_GameDescription" id="game-description" data-game-description-target="text"><%= @game.description %></p>
+
+              <button type="button" class="A_GameDescriptionToggle" aria-expanded="false" aria-controls="game-description" hidden data-game-description-target="button" data-action="game-description#toggle">
+                <span data-game-description-target="label">Развернуть</span>
+                <span class="Q_GameDescriptionArrow" style="--description-arrow: url('<%= image_path("icons/arrow-unwrap.svg") %>');" aria-hidden="true"></span>
+              </button>
+            </div>
           <% end %>
 
-          <dl class="M_GameTaxonomy">
+          <ul class="M_GameTaxonomy">
             <% if @game.genres.any? %>
-              <div>
-                <dt class="A_GameDetailLabel">Жанры</dt>
-                <dd class="A_GameDetailValue"><%= @game.genres.map(&:name).join(", ") %></dd>
-              </div>
+              <li><%= @game.genres.map(&:name).join(" · ") %></li>
             <% end %>
 
             <% if @game.tags.any? %>
-              <div>
-                <dt class="A_GameDetailLabel">Теги</dt>
-                <dd class="A_GameDetailValue"><%= @game.tags.map(&:name).join(", ") %></dd>
-              </div>
+              <li><%= @game.tags.map(&:name).join(" · ") %></li>
             <% end %>
-          </dl>
+
+            <% if @game.platforms.any? %>
+              <li><%= @game.platforms.map(&:name).join(" · ") %></li>
+            <% end %>
+          </ul>
         </div>
 
         <div class="W_GameActions">
-          <% if user_signed_in? %>
-            <details class="M_CollectionDropdown" data-controller="collection-dropdown" data-action="click@window->collection-dropdown#closeOutside keydown.esc@window->collection-dropdown#close turbo:before-cache@document->collection-dropdown#reset">
-              <summary class="A_SecondaryButton">
-                <span>Добавить в коллекцию</span>
-                <%= image_tag "icons/arrow-unwrap.svg", class: "Q_CollectionDropdownArrow", alt: "" %>
-              </summary>
-
-              <div class="C_CollectionMenu">
-                <% @collections.each do |collection| %>
-                  <% collection_game = @collection_games[collection.id] %>
-
-                  <% if collection_game.present? %>
-                    <%= button_to collection_game_path(collection_game), method: :delete, params: { from: "game" }, class: "A_CollectionOption A_CollectionOption--selected", title: "Убрать из коллекции", aria: { label: "Убрать #{@game.title} из коллекции «#{collection.title}»", pressed: true } do %>
-                      <span><%= collection.title %></span>
-                      <span class="Q_CollectionCheck" aria-hidden="true"></span>
-                    <% end %>
-                  <% else %>
-                    <%= button_to collection_games_path, params: { game_id: @game.id, collection_id: collection.id, from: "game" }, class: "A_CollectionOption", title: "Добавить в коллекцию", aria: { label: "Добавить #{@game.title} в коллекцию «#{collection.title}»", pressed: false } do %>
-                      <span><%= collection.title %></span>
-                    <% end %>
-                  <% end %>
-                <% end %>
-
-                <%= link_to "Создать коллекцию", new_collection_path, class: "A_CollectionMenuLink" %>
-              </div>
-            </details>
-          <% else %>
-            <%= link_to "Добавить в коллекцию", new_user_session_path, class: "A_SecondaryButton" %>
+          <%= link_to games_path, class: "A_Button A_Button--game" do %>
+            <span>Смотреть весь каталог</span>
+            <%= image_tag "icons/arrow_link.svg", class: "Q_GameCatalogArrow", alt: "" %>
           <% end %>
+
+          <%= render "games/save_button", game: @game, save_params: { from: "game" } %>
         </div>
       </div>
     </div>
+
+    <% if @recommended_games.any? %>
+      <section class="O_GameRecommendations" aria-labelledby="recommendations-title">
+        <div class="W_GameRecommendationsHeader">
+          <h2 class="A_Heading A_Heading--h3" id="recommendations-title">Рекомендуем похожее</h2>
+          <p class="A_Text">Эти игры похожи на <%= @game.title %> по жанрам и тегам</p>
+        </div>
+
+        <div class="C_GameRecommendations" tabindex="0" aria-label="Похожие игры" data-controller="horizontal-scroll" data-action="wheel->horizontal-scroll#scroll:!passive pointerdown->horizontal-scroll#start pointermove@window->horizontal-scroll#move pointerup@window->horizontal-scroll#end pointercancel@window->horizontal-scroll#end click->horizontal-scroll#click:capture dragstart->horizontal-scroll#preventDrag">
+          <%= render partial: "games/game_preview", collection: @recommended_games, as: :game, locals: { source_game_id: @game.id } %>
+        </div>
+      </section>
+    <% end %>
   </section>
 
   <%= render "application/footer" %>

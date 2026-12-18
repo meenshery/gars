@@ -1,1 +1,1 @@
-<%= turbo_stream.replace "game_#{@game.id}", partial: "games/game_preview", locals: { game: @game } %>
+<%= turbo_stream.replace "game_save_#{@game.id}", partial: "games/save_button", locals: { game: @game, save_params: @save_params } %>

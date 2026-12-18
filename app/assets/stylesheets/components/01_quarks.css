@@ -154,6 +154,15 @@
   mask: var(--profile-icon) center / contain no-repeat;
 }
 
+.Q_BackIcon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: var(--back-icon) center / contain no-repeat;
+  mask: var(--back-icon) center / contain no-repeat;
+}
+
 /* catalog cover */
 
 .SO_Games .Q_GameCover {
@@ -258,4 +267,121 @@
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg);
+}
+
+/* catalog icons */
+
+.Q_SearchIcon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  opacity: 0.6;
+}
+
+.Q_FilterIcon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.Q_LikeIcon {
+  display: block;
+  width: 20px;
+  height: 18px;
+  flex: 0 0 20px;
+  background-color: var(--color-text-primary);
+  mask: var(--favourites-icon) center / contain no-repeat;
+}
+
+/* catalog promo media */
+
+.Q_PromoCover,
+.Q_PromoVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.Q_PromoVideo {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.Q_PromoVideo.is-playing {
+  opacity: 1;
+}
+
+/* catalog filter arrow */
+
+.Q_CatalogFilterArrow {
+  width: 12px;
+  height: 6px;
+  flex: 0 0 12px;
+  object-fit: contain;
+}
+
+.M_CatalogFilter[open] .Q_CatalogFilterArrow {
+  transform: rotate(180deg);
+}
+
+/* game gallery */
+
+.Q_GameHeroVideo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--color-background-card-default);
+}
+
+.Q_GameScreen,
+.Q_GameScreenVideo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.Q_GameScreenVideo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.Q_GameScreenVideo.is-ready {
+  opacity: 1;
+}
+
+.Q_GameTrailerPlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 12px solid var(--color-text-primary);
+  transform: translate(-50%, -50%);
+}
+
+.Q_GameCatalogArrow {
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* game description arrow */
+
+.Q_GameDescriptionArrow {
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  background-color: currentColor;
+  -webkit-mask: var(--description-arrow) center / contain no-repeat;
+  mask: var(--description-arrow) center / contain no-repeat;
 }

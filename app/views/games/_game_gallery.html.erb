@@ -1,0 +1,38 @@
+<% gallery_paths = game.gallery_paths %>
+
+<% if gallery_paths.any? %>
+  <div class="M_GameMedia" data-controller="game-gallery" data-action="turbo:before-cache@document->game-gallery#reset">
+    <div class="W_GameGalleryMain">
+      <%= image_tag gallery_paths.first, class: "Q_GameHeroCover", alt: "Обложка игры #{game.title}", data: { game_gallery_target: "image" } %>
+
+      <button type="button" class="A_GameTrailer" hidden aria-label="Воспроизвести трейлер" data-game-gallery-target="trailer" data-action="game-gallery#togglePlayback">
+        <video class="Q_GameHeroVideo" muted loop playsinline preload="none" data-game-gallery-target="video" data-action="play->game-gallery#updatePlayback pause->game-gallery#updatePlayback"></video>
+        <span class="Q_GameTrailerPlay" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="W_GameGalleryThumbs">
+      <div class="C_GameScreens">
+        <% gallery_paths.each_with_index do |path, index| %>
+          <% label = index.zero? ? "Обложка игры #{game.title}" : "Скриншот #{index} игры #{game.title}" %>
+
+          <button type="button" class="A_GameScreen" aria-label="<%= label %>" aria-pressed="<%= index.zero? %>" data-game-gallery-target="thumbnail" data-action="game-gallery#select" data-type="image" data-src="<%= image_path(path) %>" data-alt="<%= label %>">
+            <%= image_tag path, class: "Q_GameScreen", alt: "", loading: "lazy" %>
+          </button>
+
+          <% if index.zero? && game.video_filename.present? %>
+            <button type="button" class="A_GameScreen" aria-label="Смотреть трейлер" aria-pressed="false" data-game-gallery-target="thumbnail" data-action="game-gallery#select" data-type="video" data-src="<%= asset_path(game.video_filename) %>">
+              <%= image_tag path, class: "Q_GameScreen", alt: "" %>
+              <video class="Q_GameScreenVideo" src="<%= asset_path(game.video_filename) %>#t=0.1" muted playsinline preload="metadata" aria-hidden="true" data-game-gallery-target="preview" data-action="loadeddata->game-gallery#showThumbnail"></video>
+              <span class="Q_GameTrailerPlay" aria-hidden="true"></span>
+            </button>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% else %>
+  <div class="M_GameMedia M_GameMedia--empty">
+    <div class="Q_GameHeroCover Q_GameHeroCover--empty" aria-hidden="true"></div>
+  </div>
+<% end %>

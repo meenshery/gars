@@ -1,0 +1,26 @@
+<%= form_with url: games_path, method: :get, class: "C_CatalogSearch", data: { controller: "catalog-filters", action: "click@window->catalog-filters#closeOutside keydown.esc@window->catalog-filters#close submit->catalog-filters#submit turbo:before-cache@document->catalog-filters#reset" } do |form| %>
+  <div class="M_CatalogSearch">
+    <%= form.button type: :submit, class: "A_CatalogSearchButton", aria: { label: "Найти игру" } do %>
+      <%= image_tag "icons/search.svg", class: "Q_SearchIcon", alt: "" %>
+    <% end %>
+
+    <%= form.search_field :q, value: @catalog_filters[:q], class: "A_CatalogSearchInput", placeholder: "Поиск по играм", autocomplete: "off", aria: { label: "Поиск по названию игры" } %>
+  </div>
+
+  <div class="W_CatalogFilters">
+    <button type="button" class="A_CatalogFilterButton" disabled>
+      <%= image_tag "icons/filter.svg", class: "Q_FilterIcon", alt: "" %>
+      Все фильтры
+    </button>
+
+    <%= render "games/catalog_filter", title: "Жанр", param_name: "genre_ids", items: @genres, selected_ids: @catalog_filters.fetch(:genre_ids, []) %>
+
+    <%= render "games/catalog_filter", title: "Формат", param_name: "mode_ids", items: @modes, selected_ids: @catalog_filters.fetch(:mode_ids, []) %>
+
+    <%= render "games/catalog_filter", title: "Платформа", param_name: "platform_ids", items: @platforms, selected_ids: @catalog_filters.fetch(:platform_ids, []) %>
+
+    <% if @catalog_filters.any? %>
+      <%= link_to "Сбросить", games_path, class: "A_CatalogReset" %>
+    <% end %>
+  </div>
+<% end %>

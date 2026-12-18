@@ -5,14 +5,12 @@ json.extract! game,
   :description,
   :short_description,
   :release_date,
-  :release_status,
   :release_window
 
+json.release_status game.effective_release_status
+
 if game.cover_filename.present?
-  json.cover_url image_url(
-    game.cover_filename,
-    host: request.base_url
-  )
+  json.cover_url image_url(game.cover_filename, host: request.base_url)
 else
   json.cover_url nil
 end

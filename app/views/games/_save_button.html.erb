@@ -1,0 +1,23 @@
+<% saved_record = game_saved_record(game) %>
+<% saves_count = game_saves_count(game) %>
+
+<div class="W_GameSave" id="game_save_<%= game.id %>" style="--favourites-icon: url('<%= image_path("icons/favourites.svg") %>');">
+  <% if user_signed_in? %>
+    <% if saved_record.present? %>
+      <%= button_to collection_game_path(saved_record), method: :delete, params: save_params, class: "M_likeButton", aria: { label: "Убрать #{game.title} из сохранённых", pressed: true } do %>
+        <span class="Q_LikeIcon" aria-hidden="true"></span>
+        <span><%= saves_count %></span>
+      <% end %>
+    <% else %>
+      <%= button_to collection_games_path, params: save_params.merge(game_id: game.id), class: "M_likeButton", aria: { label: "Сохранить #{game.title}", pressed: false } do %>
+        <span class="Q_LikeIcon" aria-hidden="true"></span>
+        <span><%= saves_count %></span>
+      <% end %>
+    <% end %>
+  <% else %>
+    <%= link_to new_user_session_path, class: "M_likeButton", aria: { label: "Войти, чтобы сохранить #{game.title}" }, data: { turbo_frame: "_top" } do %>
+      <span class="Q_LikeIcon" aria-hidden="true"></span>
+      <span><%= saves_count %></span>
+    <% end %>
+  <% end %>
+</div>

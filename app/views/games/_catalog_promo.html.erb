@@ -1,0 +1,23 @@
+<div class="W_CatalogPromo" data-controller="catalog-promo" data-action="turbo:before-cache@document->catalog-promo#stop">
+  <div class="C_CatalogPromo">
+    <% @promo_games.each_with_index do |game, index| %>
+      <article class="M_CatalogPromoCard <%= "is-active" if index.zero? %>" data-catalog-promo-target="card">
+        <%= image_tag "games/games_covers_wide/#{game.cover_wide}", class: "Q_PromoCover", alt: "" %>
+
+        <video class="Q_PromoVideo" muted loop playsinline preload="none" aria-hidden="true" data-src="<%= asset_path(game.video_filename) %>" data-catalog-promo-target="video" data-action="playing->catalog-promo#showVideo pause->catalog-promo#hideVideo error->catalog-promo#hideVideo"></video>
+
+        <h2 class="A_PromoTitle"><%= game.title %></h2>
+
+        <%= link_to "", game_path(game), class: "A_PromoAction", hidden: !index.zero?, aria: { label: "Открыть #{game.title}" }, data: { turbo_frame: "_top" } %>
+
+        <%= button_tag "", type: :button, class: "A_PromoAction", hidden: index.zero?, aria: { label: "Развернуть #{game.title}" }, data: { action: "catalog-promo#select", catalog_promo_index_param: index } %>
+      </article>
+    <% end %>
+  </div>
+
+  <div class="W_CatalogPromoDots">
+    <% @promo_games.each_with_index do |game, index| %>
+      <%= button_tag "", type: :button, class: "A_PromoDot #{"is-active" if index.zero?}", aria: { label: game.title, pressed: index.zero? }, data: { catalog_promo_target: "dot", action: "catalog-promo#select", catalog_promo_index_param: index } %>
+    <% end %>
+  </div>
+</div>
