@@ -251,11 +251,6 @@
   aspect-ratio: 686 / 250;
 }
 
-.C_GamesPreview > .M_Post:nth-child(8n + 7) .A_GameName,
-.C_GamesPreview > .M_Post:nth-child(8n + 8) .A_GameName {
-  min-height: var(--line-height-h5);
-}
-
 .C_GamesPreview > .M_Post:nth-child(8n + 7) .W_PostData,
 .C_GamesPreview > .M_Post:nth-child(8n + 8) .W_PostData {
   justify-content: flex-start;

@@ -40,7 +40,7 @@ class CollectionGamesController < ApplicationController
   def respond_to_save
     case params[:from]
     when "catalog"
-      filters = params.permit(:q, genre_ids: [], mode_ids: [], platform_ids: []).to_h.symbolize_keys.compact_blank
+      filters = params.permit(:q, genre_ids: [], style_ids: [], platform_ids: [],  atmosphere_ids: [], mode_ids: []).to_h.symbolize_keys.compact_blank
       @save_params = filters.merge(from: "catalog", limit: params[:limit])
       return_path = games_path(filters.merge(limit: params[:limit]))
     when "recommendations"

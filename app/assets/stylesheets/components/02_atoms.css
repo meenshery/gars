@@ -579,14 +579,15 @@
   border-radius: var(--radius-20);
   }
 
-  .A_GameName {
-  min-height: 48px;
-  font-family: var(--font-heading);
-  font-size: var(--font-size-h5);
+.A_GameName {
+  min-height: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-text);
   font-weight: 400;
-  line-height: var(--line-height-h5);
+  line-height: var(--line-height-text);
   overflow-wrap: anywhere;
-  }
+}
 
   .A_GameName a:hover {
   color: var(--color-text-accent-hover);
@@ -596,14 +597,28 @@
   color: var(--color-text-accent-active);
   }
 
-  .A_GameYear {
+ .A_GameYear {
   min-width: 0;
   color: var(--color-text-primary);
-  font-family: var(--font-heading);
-  font-size: var(--font-size-caption);
-  line-height: var(--line-height-caption);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-text);
+  font-weight: 400;
+  line-height: var(--line-height-text);
   overflow-wrap: anywhere;
-  }
+}
+
+  .C_GamesPreview .M_Post .A_GameName,
+.C_GamesPreview .M_Post .A_GameYear {
+  color: var(--color-white);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-text);
+  font-weight: 400;
+  line-height: var(--line-height-text);
+}
+
+.C_GamesPreview .M_Post .A_GameName {
+  min-height: 0;
+}
 
   /* catalog actions */
 
@@ -1243,9 +1258,9 @@
 
 .W_GameSave .Q_LikeIcon {
   display: block;
-  width: 20px;
-  height: 18px;
-  flex: 0 0 20px;
+  width: 18px;
+  height: 14.313px;
+  flex: 0 0 18px;
   background-color: var(--color-text-primary);
   -webkit-mask: var(--favourites-icon) center / contain no-repeat;
   mask: var(--favourites-icon) center / contain no-repeat;

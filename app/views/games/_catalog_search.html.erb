@@ -8,16 +8,15 @@
   </div>
 
   <div class="W_CatalogFilters">
-    <button type="button" class="A_CatalogFilterButton" disabled>
-      <%= image_tag "icons/filter.svg", class: "Q_FilterIcon", alt: "" %>
-      Все фильтры
-    </button>
-
     <%= render "games/catalog_filter", title: "Жанр", param_name: "genre_ids", items: @genres, selected_ids: @catalog_filters.fetch(:genre_ids, []) %>
 
-    <%= render "games/catalog_filter", title: "Формат", param_name: "mode_ids", items: @modes, selected_ids: @catalog_filters.fetch(:mode_ids, []) %>
+    <%= render "games/catalog_filter", title: "Стиль", param_name: "style_ids", items: @styles, selected_ids: @catalog_filters.fetch(:style_ids, []) %>
 
     <%= render "games/catalog_filter", title: "Платформа", param_name: "platform_ids", items: @platforms, selected_ids: @catalog_filters.fetch(:platform_ids, []) %>
+
+    <%= render "games/catalog_filter", title: "Атмосфера", param_name: "atmosphere_ids", items: @atmospheres, selected_ids: @catalog_filters.fetch(:atmosphere_ids, []) %>
+
+    <%= render "games/catalog_filter", title: "Режим", param_name: "mode_ids", items: @modes, selected_ids: @catalog_filters.fetch(:mode_ids, []) %>
 
     <% if @catalog_filters.any? %>
       <%= link_to "Сбросить", games_path, class: "A_CatalogReset" %>
