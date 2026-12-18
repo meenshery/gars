@@ -286,10 +286,11 @@
 
 .Q_LikeIcon {
   display: block;
-  width: 20px;
+  width: 18px;
   height: 18px;
-  flex: 0 0 20px;
+  flex: 0 0 18px;
   background-color: var(--color-text-primary);
+  -webkit-mask: var(--favourites-icon) center / contain no-repeat;
   mask: var(--favourites-icon) center / contain no-repeat;
 }
 

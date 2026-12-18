@@ -97,6 +97,10 @@
   line-height: var(--line-height-h5);
   }
 
+  .A_FooterLink--secondary {
+  color: var(--color-text-secondary);
+  }
+
   .A_FooterLink[href]:hover {
     color: var(--color-text-accent-hover);
     text-decoration: none;
@@ -605,19 +609,6 @@
   font-weight: 400;
   line-height: var(--line-height-text);
   overflow-wrap: anywhere;
-}
-
-  .C_GamesPreview .M_Post .A_GameName,
-.C_GamesPreview .M_Post .A_GameYear {
-  color: var(--color-white);
-  font-family: var(--font-ui);
-  font-size: var(--font-size-text);
-  font-weight: 400;
-  line-height: var(--line-height-text);
-}
-
-.C_GamesPreview .M_Post .A_GameName {
-  min-height: 0;
 }
 
   /* catalog actions */

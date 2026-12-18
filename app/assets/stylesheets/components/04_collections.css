@@ -253,7 +253,8 @@
 
 .C_GamesPreview > .M_Post:nth-child(8n + 7) .W_PostData,
 .C_GamesPreview > .M_Post:nth-child(8n + 8) .W_PostData {
-  justify-content: flex-start;
+  width: calc((100% - 2 * var(--space-20)) / 3);
+  justify-content: space-between;
 }
 
 /* profile */

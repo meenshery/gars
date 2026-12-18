@@ -5,6 +5,26 @@
       <%= link_to "Коллекции", collections_path, class: "A_FooterLink" %>
       <%= link_to "О проекте", about_path, class: "A_FooterLink" %>
     </nav>
+
+    <nav class="C_FooterLinks" aria-label="Правовые документы">
+      <%= link_to "Политика конфиденциальности",
+        "/policy/GARS_Privacy_Policy_RU.pdf",
+        class: "A_FooterLink A_FooterLink--secondary",
+        download: "GARS_Privacy_Policy_RU.pdf",
+        data: { turbo: false } %>
+
+      <%= link_to "Согласие на обработку данных",
+        "/policy/GARS_Personal_Data_Consent_RU.pdf",
+        class: "A_FooterLink A_FooterLink--secondary",
+        download: "GARS_Personal_Data_Consent_RU.pdf",
+        data: { turbo: false } %>
+
+      <%= link_to "Cookies",
+        "/policy/GARS_Cookie_Policy_RU.pdf",
+        class: "A_FooterLink A_FooterLink--secondary",
+        download: "GARS_Cookie_Policy_RU.pdf",
+        data: { turbo: false } %>
+    </nav>
   </div>
 
   <p class="A_FooterNote">*Instagram и Threads принадлежат компании Meta, признанной экстремистской организацией, и её деятельность запрещена на территории РФ.</p>

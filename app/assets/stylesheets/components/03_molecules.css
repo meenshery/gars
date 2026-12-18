@@ -340,15 +340,6 @@
 
 /* game card */
 
-.SO_Games .M_Post {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-12);
-  min-width: 0;
-}
-
-/* save button */
-
 /* game card */
 
 .SO_Games .M_Post {
@@ -356,7 +347,7 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  gap: var(--space-12);
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -385,16 +376,13 @@
   cursor: pointer;
 }
 
-.C_GamesPreview .M_Post .M_likeButton {
-  color: var(--color-white);
-  font-family: var(--font-ui);
-  font-size: var(--font-size-text);
-  font-weight: 400;
-  line-height: var(--line-height-text);
+.W_GameSave .M_likeButton:hover .Q_LikeIcon {
+  background-color: var(--color-text-accent-hover);
 }
 
-.M_likeButton:hover .Q_LikeIcon {
-  background-color: var(--color-button-hover);
+.W_GameSave .M_likeButton:active .Q_LikeIcon,
+.W_GameSave .M_likeButton[aria-pressed="true"] .Q_LikeIcon {
+  background-color: var(--color-text-accent-active);
 }
 
 .M_likeButton:focus-visible {
