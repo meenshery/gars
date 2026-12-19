@@ -461,3 +461,14 @@
   width: 16px;
   height: 16px;
 }
+
+.Q_FieldSubmitIcon {
+  display: block;
+  width: 24px;
+  height: 24px;
+
+  background-color: currentColor;
+
+  -webkit-mask: var(--field-submit-icon) center / contain no-repeat;
+  mask: var(--field-submit-icon) center / contain no-repeat;
+}

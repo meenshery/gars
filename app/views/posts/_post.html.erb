@@ -20,9 +20,7 @@
         <time class="A_PostDate"
           datetime="<%= post.published_at.iso8601 %>">
 
-          <%= post.published_at
-            .in_time_zone(Post::PUBLICATION_ZONE)
-            .strftime("%d.%m.%Y") %>
+          <%= media_post_time(post.published_at) %>
         </time>
       <% end %>
     </div>

@@ -53,16 +53,8 @@
         height: 20 %>
     </button>
 
-    <%= form.button type: :submit,
-      class: "A_CommentAction",
-      aria: { label: "Отправить комментарий" },
-      title: "Отправить комментарий" do %>
-
-      <%= image_tag "icons/submit.svg",
-        alt: "",
-        width: 20,
-        height: 20 %>
-    <% end %>
+    <%= render "application/field_submit",
+      label: "Отправить комментарий" %>
   </div>
 
   <div class="M_CommentImagePreview"

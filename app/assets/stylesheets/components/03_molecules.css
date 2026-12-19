@@ -316,7 +316,8 @@
   background: var(--color-background-card-default);
 }
 
-.M_Post:hover .Q_GameCover {
+.M_Post:hover .Q_GameCover,
+.C_GameSelectionWithHeader .M_GamePreview:hover .Q_GameCover {
   opacity: 0.78;
 }
 
@@ -528,10 +529,6 @@
   background: var(--color-button-secondary);
 }
 
-.M_CommentInput [type="submit"] {
-  display: none;
-}
-
 .M_MediaComment {
   display: flex;
   align-items: flex-start;
@@ -657,12 +654,13 @@
   overflow-wrap: anywhere;
 }
 
-.C_GameSelectionWithHeader .M_GamePreview:hover {
-  color: var(--color-text-accent-hover);
-}
-
 .C_GameSelectionWithHeader .M_GamePreview:focus-visible {
   outline: 2px solid var(--color-text-accent-active);
   outline-offset: -2px;
   border-radius: var(--radius-8);
+}
+
+.M_CommentInput:has(.A_CommentInput:placeholder-shown) .A_FieldSubmit,
+.M_CatalogSearch:has(input:placeholder-shown) .A_FieldSubmit {
+  display: none;
 }

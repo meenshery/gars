@@ -314,6 +314,7 @@
 }
 
 .M_Post .Q_GameCover,
+.C_GameSelectionWithHeader .M_GamePreview .Q_GameCover,
 .Q_SearchIcon {
   transition: opacity 100ms ease-out;
 }
@@ -332,6 +333,7 @@
   .Q_PromoVideo,
   .A_PromoTitle,
   .M_Post .Q_GameCover,
+  .C_GameSelectionWithHeader .M_GamePreview .Q_GameCover,
   .Q_SearchIcon,
   .Q_LikeIcon,
   .A_Select--catalog,

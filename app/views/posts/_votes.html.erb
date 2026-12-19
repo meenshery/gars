@@ -1,0 +1,51 @@
+<% reaction = post.post_reactions.find { |record| record.user_id == current_user&.id } %>
+<% score = post.likes_count - post.dislikes_count %>
+
+<div class="W_PostVotes"
+  id="<%= dom_id(post, :votes) %>">
+
+  <% [
+    [1, "upvote", "Повысить рейтинг"],
+    [-1, "downvote", "Понизить рейтинг"]
+  ].each do |value, icon, label| %>
+
+    <% selected = reaction&.value == value %>
+
+    <% if user_signed_in? %>
+      <%= button_to post_reaction_path(post),
+        method: selected ? :delete : :post,
+        params: return_params.merge(value: value),
+        class: "A_MediaReaction",
+        form: { data: { turbo: true } },
+        aria: { label: label, pressed: selected },
+        title: label do %>
+
+        <%= image_tag "icons/#{icon}.svg",
+          class: "Q_MediaReactionIcon",
+          alt: "",
+          width: 15,
+          height: 15 %>
+      <% end %>
+    <% else %>
+      <%= link_to new_user_session_path,
+        class: "A_MediaReaction",
+        aria: { label: label },
+        title: label do %>
+
+        <%= image_tag "icons/#{icon}.svg",
+          class: "Q_MediaReactionIcon",
+          alt: "",
+          width: 15,
+          height: 15 %>
+      <% end %>
+    <% end %>
+
+    <% if value == 1 %>
+      <span class="A_PostVoteScore"
+        title="Рейтинг поста"
+        aria-live="polite">
+        <%= score %>
+      </span>
+    <% end %>
+  <% end %>
+</div>

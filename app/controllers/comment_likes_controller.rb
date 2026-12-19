@@ -23,8 +23,7 @@ class CommentLikesController < ApplicationController
 
     reaction.update!(value: value.to_i)
 
-    redirect_to media_return_path(@post, open_comments: true),
-      status: :see_other
+    respond_with_votes
   end
 
   def destroy
@@ -32,12 +31,10 @@ class CommentLikesController < ApplicationController
 
     if reaction
       authorize! :destroy, reaction
-
       reaction.destroy!
     end
 
-    redirect_to media_return_path(@post, open_comments: true),
-      status: :see_other
+    respond_with_votes
   end
 
   private
@@ -45,5 +42,32 @@ class CommentLikesController < ApplicationController
   def set_comment
     @post = Post.published.find(params[:post_id])
     @comment = @post.comments.find(params[:comment_id])
+  end
+
+  def respond_with_votes
+    return_params = params.permit(
+      :from,
+      :q,
+      :category,
+      :open_post
+    ).to_h
+
+    respond_to do |format|
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace(
+          helpers.dom_id(@comment, :votes),
+          partial: "comments/votes",
+          locals: {
+            comment: @comment,
+            return_params: return_params
+          }
+        )
+      end
+
+      format.html do
+        redirect_to media_return_path(@post, open_comments: true),
+          status: :see_other
+      end
+    end
   end
 end

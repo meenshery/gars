@@ -614,10 +614,14 @@
 }
 
 .C_MainScreenContent > .A_Heading {
-  position: relative;
+  position: absolute;
+  top: 50%;
+  left: 50%;
   z-index: 1;
   width: 100%;
   max-width: 1100px;
+  margin: 0;
+  transform: translate(-50%, -50%);
   text-align: center;
 }
 

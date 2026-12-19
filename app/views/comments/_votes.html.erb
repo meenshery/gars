@@ -1,0 +1,64 @@
+<% reaction = comment.comment_likes.find { |record| record.user_id == current_user&.id } %>
+<% score = comment.likes_count - comment.dislikes_count %>
+
+<div class="W_ReactionsToPost"
+  id="<%= dom_id(comment, :votes) %>">
+
+  <div class="W_PostVotes">
+    <% [
+      [1, "upvote", "Повысить рейтинг"],
+      [-1, "downvote", "Понизить рейтинг"]
+    ].each do |value, icon, label| %>
+
+      <% selected = reaction&.value == value %>
+
+      <% if user_signed_in? %>
+        <%= button_to post_comment_like_path(comment.post_id, comment),
+          method: selected ? :delete : :post,
+          params: return_params.merge(value: value),
+          class: "A_MediaReaction",
+          form: { data: { turbo: true } },
+          aria: { label: label, pressed: selected },
+          title: label do %>
+
+          <%= image_tag "icons/#{icon}.svg",
+            class: "Q_MediaReactionIcon",
+            alt: "",
+            width: 15,
+            height: 15 %>
+        <% end %>
+      <% else %>
+        <%= link_to new_user_session_path,
+          class: "A_MediaReaction",
+          aria: { label: label },
+          title: label do %>
+
+          <%= image_tag "icons/#{icon}.svg",
+            class: "Q_MediaReactionIcon",
+            alt: "",
+            width: 15,
+            height: 15 %>
+        <% end %>
+      <% end %>
+
+      <% if value == 1 %>
+        <span class="A_PostVoteScore"
+          title="Рейтинг комментария"
+          aria-live="polite">
+          <%= score %>
+        </span>
+      <% end %>
+    <% end %>
+  </div>
+
+  <% if user_signed_in? && can?(:destroy, comment) %>
+    <%= button_to "Удалить",
+      post_comment_path(comment.post_id, comment),
+      method: :delete,
+      params: return_params,
+      class: "A_CommentDelete",
+      form: {
+        data: { turbo_confirm: "Удалить комментарий?" }
+      } %>
+  <% end %>
+</div>

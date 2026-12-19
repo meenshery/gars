@@ -235,8 +235,25 @@
 
 .W_CatalogHeader,
 .W_ProfileHeader {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  flex-shrink: 0;
   width: 100%;
   padding: var(--space-20) var(--space-20) 0;
+}
+
+.S_Main > .W_CatalogHeader {
+  position: fixed;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+
+.S_Main > .W_CatalogHeader .A_LogoLink,
+.S_Main > .W_CatalogHeader .A_BackLink,
+.S_Main > .W_CatalogHeader .W_Navbar {
+  pointer-events: auto;
 }
 
 .W_PostNameAndData {

@@ -1,4 +1,3 @@
-<% reaction = comment.comment_likes.find { |record| record.user_id == current_user&.id } %>
 <% return_params = media_context_params(feed) %>
 
 <article class="M_MediaComment" id="<%= dom_id(comment) %>">
@@ -17,9 +16,7 @@
       <time class="A_PostDate"
         datetime="<%= comment.created_at.iso8601 %>">
 
-        <%= comment.created_at
-          .in_time_zone(Post::PUBLICATION_ZONE)
-          .strftime("%d.%m.%Y") %>
+        <%= media_post_time(comment.created_at) %>
       </time>
     </div>
 
@@ -36,57 +33,8 @@
         loading: "lazy" %>
     <% end %>
 
-    <div class="W_ReactionsToPost">
-      <% [
-        [1, "upvote", "Нравится", comment.likes_count],
-        [-1, "downvote", "Не нравится", comment.dislikes_count]
-      ].each do |value, icon, label, count| %>
-
-        <% selected = reaction&.value == value %>
-
-        <% if user_signed_in? %>
-          <%= button_to post_comment_like_path(comment.post_id, comment),
-            method: selected ? :delete : :post,
-            params: return_params.merge(value: value),
-            class: "A_MediaReaction",
-            aria: { label: label, pressed: selected },
-            title: label do %>
-
-            <%= image_tag "icons/#{icon}.svg",
-              class: "Q_MediaReactionIcon",
-              alt: "",
-              width: 15,
-              height: 15 %>
-
-            <span><%= count %></span>
-          <% end %>
-        <% else %>
-          <%= link_to new_user_session_path,
-            class: "A_MediaReaction",
-            aria: { label: label },
-            title: label do %>
-
-            <%= image_tag "icons/#{icon}.svg",
-              class: "Q_MediaReactionIcon",
-              alt: "",
-              width: 15,
-              height: 15 %>
-
-            <span><%= count %></span>
-          <% end %>
-        <% end %>
-      <% end %>
-
-      <% if user_signed_in? && can?(:destroy, comment) %>
-        <%= button_to "Удалить",
-          post_comment_path(comment.post_id, comment),
-          method: :delete,
-          params: return_params,
-          class: "A_CommentDelete",
-          form: {
-            data: { turbo_confirm: "Удалить комментарий?" }
-          } %>
-      <% end %>
-    </div>
+    <%= render "comments/votes",
+      comment: comment,
+      return_params: return_params %>
   </div>
 </article>

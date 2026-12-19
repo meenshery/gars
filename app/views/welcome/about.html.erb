@@ -6,11 +6,13 @@
   data-main-page-covers-value="<%= @main_cover_paths.map { |path| image_path(path) }.to_json %>"
   data-action="turbo:before-cache@document->main-page#clearStickers visibilitychange@document->main-page#visibilityChanged">
 
+  <div class="W_CatalogHeader">
+    <%= render "application/main_header" %>
+  </div>
+
   <section class="C_MainScreenContent"
     data-main-page-target="hero"
     data-action="pointermove->main-page#move pointerleave->main-page#resetPointer">
-
-    <%= render "application/main_header" %>
 
     <h1 class="A_Heading A_Heading--h1">
       Расскажи, что любишь.<br>

@@ -1,53 +1,11 @@
-<% reaction = post.post_reactions.find { |record| record.user_id == current_user&.id } %>
 <% return_params = media_context_params(feed) %>
 <% return_params = return_params.merge(open_post: comments_open ? post.id : "") if feed %>
 <% comments_count = @comment_counts&.fetch(post.id, 0) || post.comments.count %>
-<% score = post.likes_count - post.dislikes_count %>
 
 <div class="W_ReactionsToPost">
-  <div class="W_PostVotes">
-    <% [
-      [1, "upvote", "Повысить рейтинг"],
-      [-1, "downvote", "Понизить рейтинг"]
-    ].each do |value, icon, label| %>
-
-      <% selected = reaction&.value == value %>
-
-      <% if user_signed_in? %>
-        <%= button_to post_reaction_path(post),
-          method: selected ? :delete : :post,
-          params: return_params.merge(value: value),
-          class: "A_MediaReaction",
-          aria: { label: label, pressed: selected },
-          title: label do %>
-
-          <%= image_tag "icons/#{icon}.svg",
-            class: "Q_MediaReactionIcon",
-            alt: "",
-            width: 15,
-            height: 15 %>
-        <% end %>
-      <% else %>
-        <%= link_to new_user_session_path,
-          class: "A_MediaReaction",
-          aria: { label: label },
-          title: label do %>
-
-          <%= image_tag "icons/#{icon}.svg",
-            class: "Q_MediaReactionIcon",
-            alt: "",
-            width: 15,
-            height: 15 %>
-        <% end %>
-      <% end %>
-
-      <% if value == 1 %>
-        <span class="A_PostVoteScore" title="Рейтинг поста">
-          <%= score %>
-        </span>
-      <% end %>
-    <% end %>
-  </div>
+  <%= render "posts/votes",
+    post: post,
+    return_params: return_params %>
 
   <% if feed %>
     <% filters = media_feed_params.except(:open_post) %>

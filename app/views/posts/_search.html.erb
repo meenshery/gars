@@ -10,6 +10,8 @@
         placeholder: "Искать среди постов",
         autocomplete: "off",
         aria: { label: "Поиск среди постов" } %>
+
+    <%= render "application/field_submit", label: "Найти пост" %>
   </div>
 
   <% if @category.present? %>

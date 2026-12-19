@@ -12,12 +12,40 @@ module PostsHelper
     end
   end
 
-  def media_avatar_source(user)
-    return url_for(user.avatar_image) if user.avatar_image.attached?
+  def media_avatar_source(user, size: 96)
+    avatar = user.avatar_image
+
+    if avatar.attached?
+      return url_for(avatar) unless avatar.variable?
+
+      return url_for(
+        avatar.variant(
+          resize_to_fill: [size, size],
+          format: :webp
+        )
+      )
+    end
 
     image_path(user.avatar.presence || "profile/avatar_default.webp")
   rescue Propshaft::MissingAssetError
     image_path("profile/avatar_default.webp")
+  end
+
+  def media_post_time(time)
+    now = Time.current.in_time_zone(Post::PUBLICATION_ZONE)
+    published_at = time.in_time_zone(Post::PUBLICATION_ZONE)
+    elapsed = now - published_at
+
+    if elapsed.negative? || published_at.to_date < now.to_date - 1
+      return published_at.strftime("%d.%m")
+    end
+
+    return "только что" if elapsed < 1.minute
+    return "1 день назад" if elapsed >= 1.day
+
+    distance = time_ago_in_words(published_at, locale: :ru)
+
+    "#{distance.sub(/минута\z/, "минуту")} назад"
   end
 
   def post_image_sources(post)

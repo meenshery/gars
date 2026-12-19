@@ -4,7 +4,14 @@
       <%= image_tag "icons/search.svg", class: "Q_SearchIcon", alt: "" %>
     <% end %>
 
-    <%= form.search_field :q, value: @catalog_filters[:q], class: "A_CatalogSearchInput", placeholder: "Поиск по играм", autocomplete: "off", aria: { label: "Поиск по названию игры" } %>
+    <%= form.search_field :q,
+        value: @catalog_filters[:q],
+        class: "A_CatalogSearchInput",
+        placeholder: "Поиск по играм",
+        autocomplete: "off",
+        aria: { label: "Поиск по названию игры" } %>
+
+    <%= render "application/field_submit", label: "Найти игру" %>
   </div>
 
   <div class="W_CatalogFilters">
