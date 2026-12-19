@@ -1,24 +1,5 @@
-# README
+# GARS
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+GARS — медиа-сервис для поиска и выбора видеоигр!
 
-Things you may want to cover:
-
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+Проект объединяет игровой каталог, подбор по атмосфере и особенностям игрового процесса, информацию об играх и вариантах их покупки, а особое внимание уделяется поиску игр по индивидуальным предпочтениям пользователя
