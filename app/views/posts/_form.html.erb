@@ -1,41 +1,91 @@
 <% schedule_enabled = post.schedule_field_value.present? && !post.already_published? %>
+<% schedule_date, schedule_time = post.schedule_field_value.to_s.split("T", 2) %>
 <% submit_label = post.persisted? ? "Сохранить" : "Опубликовать" %>
 
 <dialog class="O_PostComposer"
-        aria-labelledby="post-composer-title"
-        data-media-composer-target="dialog"
-        data-action="cancel->media-composer#cancel click->media-composer#backdrop"
-        <%= "open" if auto_open %>>
+  aria-labelledby="post-composer-title"
+  data-media-composer-target="dialog"
+  data-action="cancel->media-composer#cancel click->media-composer#backdrop"
+  <%= "open" if auto_open %>>
 
   <%= form_with model: post,
-      class: "C_PostComposer",
-      html: { multipart: true },
-      data: { media_composer_target: "form", action: "submit->media-composer#submit" } do |form| %>
+    class: "C_PostComposer",
+    html: { multipart: true },
+    data: {
+      media_composer_target: "form",
+      action: "submit->media-composer#submit"
+    } do |form| %>
 
     <header class="W_ComposerHeader">
       <%= link_to "Отмена",
-          cancel_path,
-          class: "A_ComposerCancel",
-          data: { action: "click->media-composer#cancelLink" } %>
+        cancel_path,
+        class: "A_ComposerCancel",
+        data: { action: "click->media-composer#cancelLink" } %>
 
       <h2 class="A_Heading A_Heading--h5" id="post-composer-title">
         <%= post.persisted? ? "Редактировать пост" : "Новый пост" %>
       </h2>
 
       <% unless post.already_published? %>
-        <details class="M_CatalogFilter M_MediaMenu M_ComposerSettings"
-                 data-controller="media-menu"
-                 data-media-composer-target="settings"
-                 data-action="click@window->media-menu#outside keydown.esc@window->media-menu#escape turbo:before-cache@document->media-menu#close">
+        <details class="M_ComposerSettings"
+          data-controller="media-menu"
+          data-media-composer-target="settings"
+          data-action="click@window->media-menu#outside keydown.esc@window->media-menu#escape turbo:before-cache@document->media-menu#close">
 
-          <summary class="A_ComposerSettings" aria-label="Настройки публикации">
-            <%= image_tag "icons/settings.svg", class: "Q_ComposerSettingsIcon", alt: "" %>
+          <summary class="A_ComposerSettings A_ComposerSettingsButton"
+            aria-label="Настройки публикации">
+
+            <%= image_tag "icons/settings.svg",
+              class: "Q_ComposerSettingsIcon",
+              alt: "",
+              width: 18,
+              height: 18 %>
           </summary>
 
-          <div class="C_CatalogFilterMenu C_MediaMenu">
-            <button type="button" class="A_CatalogFilterOption A_MediaMenuOption" data-action="media-composer#enableSchedule">
-              Запланировать пост
-            </button>
+          <div class="C_ComposerSchedule"
+            data-media-composer-target="schedulePanel">
+
+            <label class="M_ComposerScheduleToggle">
+              <span>Запланировать</span>
+
+              <input type="checkbox"
+                <%= "checked" if schedule_enabled %>
+                data-media-composer-target="scheduleToggle"
+                data-action="change->media-composer#setSchedule">
+            </label>
+
+            <label class="M_ComposerScheduleField">
+              <span>Дата</span>
+
+              <input type="date"
+                class="A_ComposerScheduleInput"
+                value="<%= schedule_date %>"
+                <%= "disabled" unless schedule_enabled %>
+                data-media-composer-target="scheduleDate"
+                data-action="input->media-composer#setSchedule">
+            </label>
+
+            <label class="M_ComposerScheduleField">
+              <span>Время (МСК)</span>
+
+              <input type="time"
+                class="A_ComposerScheduleInput"
+                value="<%= schedule_time %>"
+                step="60"
+                <%= "disabled" unless schedule_enabled %>
+                data-media-composer-target="scheduleTime"
+                data-action="input->media-composer#setSchedule">
+            </label>
+
+            <%= form.hidden_field :scheduled_at,
+              value: post.schedule_field_value,
+              data: { media_composer_target: "scheduleInput" } %>
+
+            <p class="A_Text A_Text--error"
+              data-media-composer-target="scheduleMessage"
+              role="alert"
+              hidden>
+            </p>
           </div>
         </details>
       <% end %>
@@ -52,48 +102,53 @@
     <% end %>
 
     <div class="W_ComposerContent">
-      <%= image_tag media_avatar_source(current_user), class: "A_UserIcon A_UserIcon--large", alt: "", width: 40, height: 40 %>
+      <%= image_tag media_avatar_source(current_user),
+        class: "A_UserIcon A_UserIcon--large",
+        alt: "",
+        width: 40,
+        height: 40 %>
 
       <div class="W_ComposerFields">
         <div class="W_ComposerUserAndTopic">
           <span class="A_Text"><%= current_user.username %></span>
           <span class="A_PostDate" aria-hidden="true">&gt;</span>
 
-          <div class="M_PostTopic"
-               data-media-composer-target="topic"
-               data-action="focusout->media-composer#topicFocusOut">
+          <div class="M_PostTopic M_ComposerTopicPicker"
+            data-media-composer-target="topic"
+            data-action="focusout->media-composer#topicFocusOut">
 
             <%= form.text_field :category,
-                class: "A_PostTopicInput",
-                placeholder: "Выберите тему",
-                autocomplete: "off",
-                required: true,
-                role: "combobox",
-                aria: {
-                  label: "Тема поста",
-                  expanded: false,
-                  controls: "post-topic-options",
-                  autocomplete: "list"
-                },
-                data: {
-                  media_composer_target: "category",
-                  action: "focus->media-composer#filterTopics input->media-composer#filterTopics keydown->media-composer#topicKeydown"
-                } %>
+              class: "A_PostTopicInput",
+              placeholder: "Выберите тему",
+              autocomplete: "off",
+              required: true,
+              role: "combobox",
+              aria: {
+                label: "Тема поста",
+                expanded: false,
+                controls: "post-topic-options",
+                autocomplete: "list"
+              },
+              data: {
+                media_composer_target: "category",
+                action: "focus->media-composer#filterTopics input->media-composer#filterTopics keydown->media-composer#topicKeydown"
+              } %>
 
-            <div class="C_CatalogFilterMenu C_MediaMenu C_TopicOptions"
-                 id="post-topic-options"
-                 role="listbox"
-                 data-media-composer-target="topicMenu"
-                 hidden>
+            <div class="C_ComposerTopicList"
+              id="post-topic-options"
+              role="listbox"
+              data-media-composer-target="topicMenu"
+              hidden>
 
               <% Post::CATEGORIES.each do |category| %>
                 <button type="button"
-                        class="A_CatalogFilterOption A_MediaMenuOption"
-                        role="option"
-                        aria-selected="false"
-                        value="<%= category %>"
-                        data-media-composer-target="topicOption"
-                        data-action="media-composer#chooseTopic">
+                  class="A_ComposerTopicOption"
+                  role="option"
+                  aria-selected="false"
+                  value="<%= category %>"
+                  data-media-composer-target="topicOption"
+                  data-action="click->media-composer#chooseTopic keydown->media-composer#topicOptionKeydown">
+
                   <%= category %>
                 </button>
               <% end %>
@@ -102,31 +157,35 @@
         </div>
 
         <%= form.text_area :body,
-            class: "A_PostComposerInput",
-            placeholder: "Поделитесь мыслями...",
-            aria: { label: "Текст публикации" },
-            rows: 1,
-            required: true %>
+          class: "A_PostComposerInput",
+          placeholder: "Поделитесь мыслями...",
+          aria: { label: "Текст публикации" },
+          rows: 1,
+          required: true %>
 
         <div class="W_ComposerAttachments">
           <%= form.file_field :images,
-              multiple: true,
-              accept: "image/jpeg,image/png,image/webp",
-              include_hidden: false,
-              class: "Q_VisuallyHidden",
-              tabindex: -1,
-              aria: { label: "Изображения публикации" },
-              data: {
-                media_composer_target: "files",
-                action: "change->media-composer#filesChanged"
-              } %>
+            multiple: true,
+            accept: "image/jpeg,image/png,image/webp",
+            include_hidden: false,
+            class: "Q_VisuallyHidden",
+            tabindex: -1,
+            aria: { label: "Изображения публикации" },
+            data: {
+              media_composer_target: "files",
+              action: "change->media-composer#filesChanged"
+            } %>
 
           <button type="button"
-                  class="A_MediaReaction"
-                  title="Добавить изображения"
-                  aria-label="Добавить изображения"
-                  data-action="media-composer#selectFiles">
-            <span class="Q_MediaIconPlaceholder Q_MediaIconPlaceholder--large" aria-hidden="true"></span>
+            class="A_PostImageButton"
+            title="Добавить изображения"
+            aria-label="Добавить изображения"
+            data-action="media-composer#selectFiles">
+
+            <%= image_tag "icons/add-image.svg",
+              alt: "",
+              width: 20,
+              height: 20 %>
           </button>
 
           <% if post.images.attachments.any?(&:persisted?) %>
@@ -137,10 +196,11 @@
 
                   <label class="A_PostImageDeleteLabel">
                     <%= check_box_tag "post[remove_image_ids][]",
-                        image.id,
-                        false,
-                        id: "remove_post_image_#{image.id}",
-                        data: { media_composer_target: "existingImage" } %>
+                      image.id,
+                      false,
+                      id: "remove_post_image_#{image.id}",
+                      data: { media_composer_target: "existingImage" } %>
+
                     Удалить
                   </label>
                 </div>
@@ -148,39 +208,25 @@
             </div>
           <% end %>
 
-          <div class="C_PostUploadPreviews" data-media-composer-target="filePreview"></div>
-
-          <p class="A_Text A_Text--error" role="status" data-media-composer-target="fileMessage"></p>
-        </div>
-
-        <% unless post.already_published? %>
-          <div class="M_PostSchedule" data-media-composer-target="schedulePanel" <%= "hidden" unless schedule_enabled %>>
-            <%= form.label :scheduled_at, "Дата и время публикации (МСК)", class: "A_Text" %>
-
-            <%= form.datetime_local_field :scheduled_at,
-                class: "A_MediaMenuInput",
-                value: post.schedule_field_value,
-                step: 60,
-                required: schedule_enabled,
-                disabled: !schedule_enabled,
-                data: { media_composer_target: "scheduleInput" } %>
-
-            <button type="button" class="A_CommentDelete" data-action="media-composer#disableSchedule">
-              Отменить планирование
-            </button>
+          <div class="C_PostUploadPreviews"
+            data-media-composer-target="filePreview">
           </div>
-        <% end %>
+
+          <p class="A_Text A_Text--error"
+            role="status"
+            data-media-composer-target="fileMessage"></p>
+        </div>
       </div>
     </div>
 
     <div class="W_ComposerActions">
       <%= form.button schedule_enabled ? "Запланировать" : submit_label,
-          type: :submit,
-          class: "A_Button A_Button--media",
-          data: {
-            media_composer_target: "submitButton",
-            default_label: submit_label
-          } %>
+        type: :submit,
+        class: "A_Button A_Button--media",
+        data: {
+          media_composer_target: "submitButton",
+          default_label: submit_label
+        } %>
     </div>
   <% end %>
 </dialog>

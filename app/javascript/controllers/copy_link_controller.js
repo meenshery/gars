@@ -9,17 +9,22 @@ export default class extends Controller {
   }
 
   async copy() {
+    clearTimeout(this.timeout)
+
     try {
       await navigator.clipboard.writeText(this.urlValue)
 
-      this.messageTarget.textContent = "Ссылка скопирована в буфер обмена"
+      this.messageTarget.textContent =
+        "Ссылка скопирована!"
     } catch {
-      this.messageTarget.textContent = "Не удалось скопировать ссылку"
+      this.messageTarget.textContent =
+        "Не удалось скопировать ссылку"
     }
 
-    clearTimeout(this.timeout)
+    this.messageTarget.hidden = false
 
     this.timeout = setTimeout(() => {
+      this.messageTarget.hidden = true
       this.messageTarget.textContent = ""
     }, 2500)
   }

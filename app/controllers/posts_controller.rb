@@ -13,12 +13,17 @@ class PostsController < ApplicationController
   def show
     authorize! :read, @post
 
-    @comments = @post.comments.includes(:user, :comment_likes).order(:created_at, :id)
+    @comments = @post.comments
+      .with_attached_image
+      .includes(:comment_likes, user: { avatar_image_attachment: :blob })
+      .order(:created_at, :id)
+
     @comment = Comment.new
   end
 
   def new
     @post = current_user.posts.build
+
     authorize! :create, @post
 
     load_feed
@@ -26,18 +31,24 @@ class PostsController < ApplicationController
 
   def create
     @post = current_user.posts.build
+
     authorize! :create, @post
 
     assign_post_attributes
 
     if @post.save
       if @post.scheduled?
-        redirect_to profile_path, notice: "Пост запланирован", status: :see_other
+        redirect_to profile_path,
+          notice: "Пост запланирован",
+          status: :see_other
       else
-        redirect_to posts_path(anchor: "post_#{@post.id}"), notice: "Пост опубликован", status: :see_other
+        redirect_to posts_path(anchor: "post_#{@post.id}"),
+          notice: "Пост опубликован",
+          status: :see_other
       end
     else
       load_feed
+
       render :new, status: :unprocessable_entity
     end
   end
@@ -56,18 +67,24 @@ class PostsController < ApplicationController
     if @post.save
       destination = @post.scheduled? ? profile_path : post_path(@post)
 
-      redirect_to destination, notice: "Пост сохранён", status: :see_other
+      redirect_to destination,
+        notice: "Пост сохранён",
+        status: :see_other
     else
       load_feed
+
       render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
     authorize! :destroy, @post
+
     @post.destroy!
 
-    redirect_to posts_path(media_feed_filters.except(:open_post)), notice: "Пост удалён", status: :see_other
+    redirect_to posts_path(media_feed_filters.except(:open_post)),
+      notice: "Пост удалён",
+      status: :see_other
   end
 
   private
@@ -82,7 +99,7 @@ class PostsController < ApplicationController
     @posts = Post.published
       .with_attached_cover
       .with_attached_images
-      .includes(:user, :post_reactions, comments: [:user, :comment_likes])
+      .includes(:post_reactions, user: { avatar_image_attachment: :blob })
       .order(published_at: :desc, id: :desc)
 
     if @category.present?
@@ -97,12 +114,19 @@ class PostsController < ApplicationController
           post.title.to_s.downcase.include?(query)
       end
     end
+
+    @posts = @posts.to_a
+
+    @comment_counts = Comment
+      .where(post_id: @posts.map(&:id))
+      .group(:post_id)
+      .count
   end
 
   def set_post
     @post = Post.with_attached_cover
       .with_attached_images
-      .includes(:user, :post_reactions)
+      .includes(:post_reactions, user: { avatar_image_attachment: :blob })
       .find(params[:id])
   end
 

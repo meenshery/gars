@@ -43,6 +43,23 @@
       <%= form.submit "Войти",
           class: "A_Button A_Button--form" %>
 
+      <% if devise_mapping.rememberable? %>
+        <%= form.label :remember_me,
+            class: "M_ConsentCheckbox" do %>
+
+          <%= form.check_box :remember_me,
+              {
+                class: "A_CheckboxInput",
+                checked: params.dig(resource_name, :remember_me) == "0"
+              },
+              "0",
+              "1" %>
+
+          <span class="A_Text">
+            Не запоминать вход на этом устройстве
+          </span>
+        <% end %>
+      <% end %>
     <% end %>
   </div>
 

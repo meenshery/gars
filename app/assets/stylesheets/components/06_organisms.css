@@ -1,4 +1,4 @@
-/* ambient background */
+/* backgr */
 
 .O_AmbientBackground {
   position: absolute;
@@ -10,15 +10,14 @@
 }
 
 .O_AmbientBackground::before {
-  content: "";
   position: absolute;
   inset: 0;
   background: var(--gradient-ambient-glow);
   filter: blur(24px);
+  content: "";
 }
 
 .O_AmbientBackground::after {
-  content: "";
   position: absolute;
   top: 22%;
   left: -29%;
@@ -27,9 +26,8 @@
   border-right: 48px solid var(--color-ambient-curve);
   border-radius: 50%;
   filter: blur(35px);
+  content: "";
 }
-
-/* sticky ambient background */
 
 .O_AmbientBackground--sticky {
   position: sticky;
@@ -42,8 +40,6 @@
   margin-bottom: -100svh;
 }
 
-/* splash content */
-
 .O_SplashContent {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
@@ -52,14 +48,11 @@
   height: 100%;
   min-width: 0;
   min-height: 0;
-  padding:
-    var(--space-20)
+  padding: var(--space-20)
     calc(var(--space-20) / 2)
     var(--space-20)
     var(--space-20);
 }
-
-/* splash best from redaction */
 
 .O_SplashCovers {
   display: grid;
@@ -73,7 +66,7 @@
   overflow: hidden;
 }
 
-/* about hero */
+/* about */
 
 .O_AboutHero {
   position: relative;
@@ -85,8 +78,6 @@
   overflow: hidden;
   background: var(--color-background);
 }
-
-/* info about service */
 
 .O_InfoAboutService {
   position: relative;
@@ -100,8 +91,6 @@
   padding-top: clamp(160px, 13.228vw, 200px);
 }
 
-/* recommended */
-
 .O_Recomended {
   position: relative;
   z-index: 1;
@@ -113,7 +102,7 @@
   padding: clamp(160px, 13.228vw, 200px) 0;
 }
 
-/* login form */
+/* admin, login */
 
 .O_LoginForm {
   display: flex;
@@ -123,8 +112,6 @@
   width: min(100%, 478px);
   text-align: center;
 }
-
-/* admin background and sidebar */
 
 .O_AmbientBackground--fixed {
   position: fixed;
@@ -138,8 +125,6 @@
   gap: 32px;
   width: 180px;
 }
-
-/* admin pages and table */
 
 .O_AdminPosts,
 .O_AdminGames,
@@ -160,8 +145,6 @@
   background: rgba(60, 73, 79, 0.3);
 }
 
-/* post editor */
-
 .O_PostEditor {
   display: flex;
   flex-direction: column;
@@ -172,7 +155,7 @@
   background: rgba(60, 73, 79, 0.3);
 }
 
-/* catalog */
+/* games, profie */
 
 .O_Games {
   width: 100%;
@@ -183,7 +166,9 @@
   display: block;
 }
 
-/* profile */
+.O_Games:has(.M_FoundNothing) {
+  padding-bottom: var(--space-60);
+}
 
 .O_Profile {
   flex: 1;
@@ -191,25 +176,15 @@
   padding: var(--space-60) var(--space-20) 200px;
 }
 
-/* collections */
-
 .SO_Collections .O_Games {
   flex: 1;
-}
-
-/* game page */
-
-.O_GameContent {
-  flex: 1;
-  width: 100%;
-  padding: var(--space-60) var(--space-20) 200px;
 }
 
 .SO_Collections .O_PostEditor {
   margin-inline: auto;
 }
 
-/* game page */
+/* game */
 
 .O_GameContent {
   display: flex;
@@ -232,11 +207,7 @@
   margin: 0 auto;
 }
 
-.O_Games:has(.M_FoundNothing) {
-  padding-bottom: var(--space-60);
-}
-
-/* media page */
+/* posts */
 
 .O_Media {
   flex: 1;
@@ -256,33 +227,28 @@
   margin-top: 32px;
 }
 
-/* post composer modal */
+/* post */
 
 .O_PostComposer {
   position: fixed;
   inset: 0;
   width: min(726px, calc(100% - 40px));
   height: fit-content;
+  min-height: min(240px, calc(100dvh - 40px));
   max-width: none;
   max-height: calc(100dvh - 40px);
   margin: auto;
   padding: var(--space-20);
   overflow-y: auto;
   overscroll-behavior: contain;
-  border: 0;
   border-radius: var(--radius-20);
+  border: 0;
+  outline: 0;
   color: var(--color-text-primary);
   background: var(--color-background-card-default);
-  border: none;
-outline: none;
-box-shadow: none;
+  box-shadow: none;
 }
 
 .O_PostComposer::backdrop {
   background: color-mix(in srgb, var(--color-background) 70%, transparent);
 }
-
-body:has(.O_PostComposer[open]) {
-  overflow: hidden;
-}
-

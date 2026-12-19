@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_19_115021) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_140552) do
   create_table "access_requests", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email", null: false
@@ -75,9 +75,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_19_115021) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
+    t.integer "value", default: 1, null: false
     t.index ["comment_id", "user_id"], name: "index_comment_likes_on_comment_id_and_user_id", unique: true
     t.index ["comment_id"], name: "index_comment_likes_on_comment_id"
     t.index ["user_id"], name: "index_comment_likes_on_user_id"
+    t.check_constraint "value IN (-1, 1)", name: "comment_likes_value"
   end
 
   create_table "comments", force: :cascade do |t|

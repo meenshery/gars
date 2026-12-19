@@ -1,4 +1,4 @@
-/* splash */
+/* splash, about */
 
 .S_Splash {
   display: grid;
@@ -10,8 +10,6 @@
   background: var(--color-background);
 }
 
-/* about */
-
 .S_About {
   width: 100%;
   min-height: 100%;
@@ -19,18 +17,16 @@
   background: var(--color-background);
 }
 
-/* login */
+/* admin, login */
 
 .S_Login {
   display: flex;
   flex-direction: column;
   width: 100%;
   min-height: 100svh;
-  background: var(--color-background);
   color: var(--color-text-primary);
+  background: var(--color-background);
 }
-
-/* admin */
 
 .S_Admin {
   position: relative;
@@ -41,9 +37,11 @@
   background: var(--color-background);
 }
 
-/* catalog */
+/* games */
 
 .SO_Games {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   min-height: 100svh;
   font-family: var(--font-heading);
@@ -51,7 +49,15 @@
   background: var(--color-background-primary);
 }
 
-/* profile */
+.SO_Games > .O_Games {
+  flex: 1;
+}
+
+.SO_Games > .C_Footer,
+.S_Profile > .C_Footer,
+.SO_Media > .C_Footer {
+  flex-shrink: 0;
+}
 
 .S_Profile {
   display: flex;
@@ -59,37 +65,19 @@
   width: 100%;
   min-height: 100svh;
   color: var(--color-text-primary);
+  font-family: var(--font-ui);
   background: var(--color-background);
-  font-family: var(--font-ui);
 }
 
-/* collections */
-
-.SO_Collections {
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font-ui);
-}
-
-/* game page */
-
+.SO_Collections,
 .SO_Game {
   display: flex;
   flex-direction: column;
+  min-height: 100svh;
   font-family: var(--font-ui);
 }
 
-.SO_Games:has(.M_FoundNothing) {
-  display: flex;
-  flex-direction: column;
-}
-
-.SO_Games:has(.M_FoundNothing) > .C_Footer {
-  margin-top: auto;
-  flex-shrink: 0;
-}
-
-/* media */
+/* posts */
 
 .SO_Media {
   display: flex;
@@ -97,6 +85,6 @@
   width: 100%;
   min-height: 100svh;
   color: var(--color-text-primary);
-  background: var(--color-background-primary);
   font-family: var(--font-ui);
+  background: var(--color-background-primary);
 }

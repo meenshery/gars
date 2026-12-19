@@ -1,4 +1,11 @@
-<%= form_with model: [post, comment], class: "C_CommentForm" do |form| %>
+<%= form_with model: [post, comment],
+  class: "C_CommentForm C_MediaCommentForm",
+  html: { multipart: true },
+  data: {
+    controller: "comment-image",
+    action: "turbo:before-cache@document->comment-image#clear"
+  } do |form| %>
+
   <% media_context_params(feed).each do |key, value| %>
     <%= hidden_field_tag key, value, id: nil %>
   <% end %>
@@ -12,17 +19,64 @@
   <% end %>
 
   <div class="M_CommentInput">
-    <%= image_tag media_avatar_source(current_user), class: "A_UserIcon A_UserIcon--large", alt: "", width: 40, height: 40 %>
+    <%= image_tag media_avatar_source(current_user),
+      class: "A_UserIcon A_UserIcon--large",
+      alt: "",
+      width: 40,
+      height: 40 %>
 
     <%= form.text_area :body,
-        class: "A_CommentInput",
-        placeholder: "Прокомментировать...",
-        aria: { label: "Комментарий" },
-        rows: 1,
-        required: true %>
+      id: dom_id(post, :comment_body),
+      class: "A_CommentInput",
+      placeholder: "Прокомментировать...",
+      aria: { label: "Комментарий" },
+      rows: 1 %>
 
-    <%= form.button type: :submit, class: "A_MediaReaction", aria: { label: "Отправить комментарий" }, title: "Отправить комментарий" do %>
-      <span class="Q_MediaIconPlaceholder Q_MediaIconPlaceholder--large" aria-hidden="true"></span>
+    <%= form.file_field :image,
+      id: dom_id(post, :comment_image),
+      accept: "image/jpeg,image/png,image/webp",
+      hidden: true,
+      data: {
+        comment_image_target: "input",
+        action: "change->comment-image#preview"
+      } %>
+
+    <button type="button"
+      class="A_CommentAction"
+      aria-label="Добавить изображение"
+      title="Добавить изображение"
+      data-action="comment-image#pick">
+
+      <%= image_tag "icons/add-image.svg",
+        alt: "",
+        width: 20,
+        height: 20 %>
+    </button>
+
+    <%= form.button type: :submit,
+      class: "A_CommentAction",
+      aria: { label: "Отправить комментарий" },
+      title: "Отправить комментарий" do %>
+
+      <%= image_tag "icons/submit.svg",
+        alt: "",
+        width: 20,
+        height: 20 %>
     <% end %>
+  </div>
+
+  <div class="M_CommentImagePreview"
+    data-comment-image-target="preview"
+    hidden>
+
+    <img alt="Прикреплённое изображение"
+      data-comment-image-target="image">
+
+    <button type="button"
+      class="A_CommentRemoveImage"
+      data-action="comment-image#clear">
+
+      Убрать
+    </button>
   </div>
 <% end %>

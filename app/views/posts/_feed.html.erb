@@ -1,9 +1,9 @@
 <main class="SO_Media"
-      data-controller="media-composer"
-      data-media-composer-open-value="<%= auto_open %>"
-      data-media-composer-return-url-value="<%= cancel_path %>"
-      data-media-composer-max-images-value="<%= Post::MAX_IMAGES %>"
-      data-action="click@window->media-composer#outside turbo:before-cache@document->media-composer#beforeCache">
+  data-controller="media-composer"
+  data-media-composer-open-value="<%= auto_open %>"
+  data-media-composer-return-url-value="<%= cancel_path %>"
+  data-media-composer-max-images-value="<%= Post::MAX_IMAGES %>"
+  data-action="click@window->media-composer#outside turbo:before-cache@document->media-composer#beforeCache">
 
   <div class="W_CatalogHeader">
     <%= render "application/main_header" %>
@@ -17,12 +17,43 @@
     <% if @posts.any? %>
       <div class="C_MediaPosts">
         <% @posts.each do |post| %>
-          <%= render "posts/post", post: post, feed: true, comments_open: @open_post_id == post.id.to_s %>
+          <% comments_open = @open_post_id == post.id.to_s %>
+
+          <% comments_url = post_comments_path(
+            post,
+            media_feed_params.merge(
+              from: "feed",
+              open_post: post.id
+            )
+          ) %>
+
+          <div class="W_FeedPost"
+            data-controller="post-comments"
+            data-post-comments-post-id-value="<%= post.id %>">
+
+            <%= render "posts/post",
+              post: post,
+              feed: true,
+              comments_open: comments_open %>
+
+            <%= turbo_frame_tag dom_id(post, :comments),
+              src: comments_open ? comments_url : nil,
+              loading: :lazy,
+              target: "_top",
+              hidden: !comments_open,
+              data: {
+                post_comments_target: "frame",
+                comments_url: comments_url
+              } do %>
+            <% end %>
+          </div>
         <% end %>
       </div>
     <% else %>
       <div class="M_MediaEmpty">
-        <h2 class="A_Heading A_Heading--h3">Упс, ничего не нашлось...</h2>
+        <h2 class="A_Heading A_Heading--h3">
+          Упс, ничего не нашлось...
+        </h2>
 
         <p>
           Попробуйте другой запрос или вернитесь
@@ -33,15 +64,19 @@
   </section>
 
   <%= link_to user_signed_in? ? new_post_path(media_feed_params) : new_user_session_path,
-      class: "A_MediaCreateButton",
-      aria: { label: "Создать пост" },
-      data: { action: "click->media-composer#open" } do %>
+    class: "A_MediaCreateButton",
+    aria: { label: "Создать пост" },
+    data: { action: "click->media-composer#open" } do %>
+
     <span aria-hidden="true">+</span>
   <% end %>
 
   <%= render "application/footer" %>
 
   <% if composer_post.present? %>
-    <%= render "posts/form", post: composer_post, auto_open: auto_open, cancel_path: cancel_path %>
+    <%= render "posts/form",
+      post: composer_post,
+      auto_open: auto_open,
+      cancel_path: cancel_path %>
   <% end %>
 </main>

@@ -30,15 +30,17 @@ Rails.application.routes.draw do
   post "invites/create_user", to: "invites#create_user", as: :create_user
 
   resources :games, only: %i[index show]
+
   resources :posts do
     resource :reaction, only: %i[create destroy], controller: :post_reactions
+
     resources :reports, only: :create, controller: :post_reports
 
-    resources :comments, only: %i[create destroy] do
+    resources :comments, only: %i[index create destroy] do
       resource :like, only: %i[create destroy], controller: :comment_likes
     end
   end
-  
+
   resources :collections
   resources :collection_games, only: %i[create destroy]
   resources :subscriptions, only: :create

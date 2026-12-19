@@ -1,12 +1,12 @@
-/* splash cover */
+/* splash, about*/
 
 .Q_SplashCover {
   display: block;
+  flex-shrink: 0;
   width: 100%;
   aspect-ratio: 1 / 1;
-  flex-shrink: 0;
-  object-fit: cover;
   border-radius: var(--radius-20);
+  object-fit: cover;
 }
 
 .A_ButtonInField--splash .Q_SplashSubmitIcon {
@@ -16,8 +16,6 @@
   object-fit: contain;
   transform: none;
 }
-
-/* about video */
 
 .Q_AboutVideo {
   position: absolute;
@@ -30,8 +28,6 @@
   object-position: center;
   pointer-events: none;
 }
-
-/* about shade */
 
 .Q_AboutShade {
   position: absolute;
@@ -47,8 +43,6 @@
   pointer-events: none;
 }
 
-/* about texture */
-
 .Q_AboutTexture {
   position: absolute;
   inset: 0;
@@ -60,8 +54,6 @@
   mix-blend-mode: hard-light;
   pointer-events: none;
 }
-
-/* preview recommended */
 
 .Q_PreviewRecommended {
   position: absolute;
@@ -83,36 +75,36 @@
   object-fit: cover;
 }
 
-/* admin icons and covers */
+/* Иконки и изображения админки */
 
 .Q_IconIntoButton {
   display: block;
+  flex: 0 0 20px;
   width: 20px;
   height: 20px;
-  flex: 0 0 20px;
   object-fit: contain;
 }
 
 .Q_IconIntoButton--search {
+  flex-basis: 16px;
   width: 16px;
   height: 16px;
-  flex-basis: 16px;
 }
 
-.Q_PostCover {
+.Q_PostCover,
+.Q_GameCover {
   display: block;
+  flex: 0 0 60px;
   width: 60px;
   height: 60px;
-  flex: 0 0 60px;
   border-radius: 10px;
   object-fit: cover;
 }
 
-.Q_PostCover--empty {
+.Q_PostCover--empty,
+.Q_GameCover--empty {
   background: var(--color-glass-surface);
 }
-
-/* post editor cover */
 
 .Q_PostEditorCover {
   position: absolute;
@@ -123,27 +115,12 @@
 }
 
 .Q_IconIntoButton--cover {
+  flex-basis: 40px;
   width: 40px;
   height: 40px;
-  flex-basis: 40px;
 }
 
-/* game cover */
-
-.Q_GameCover {
-  display: block;
-  width: 60px;
-  height: 60px;
-  flex: 0 0 60px;
-  border-radius: 10px;
-  object-fit: cover;
-}
-
-.Q_GameCover--empty {
-  background: var(--color-glass-surface);
-}
-
-/* header icon */
+/* Навигация и каталог */
 
 .Q_ProfileIcon {
   display: block;
@@ -163,8 +140,6 @@
   mask: var(--back-icon) center / contain no-repeat;
 }
 
-/* catalog cover */
-
 .SO_Games .Q_GameCover {
   width: 100%;
   height: 100%;
@@ -181,8 +156,6 @@
   height: 18px;
 }
 
-/* catalog cover variants */
-
 .SO_Games .Q_GameCover--wide {
   display: none;
 }
@@ -197,7 +170,7 @@
   display: block;
 }
 
-/* accessible heading */
+/* images */
 
 .Q_VisuallyHidden {
   position: absolute;
@@ -206,21 +179,17 @@
   padding: 0;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
   border: 0;
+  white-space: nowrap;
 }
-
-/* footer arrow */
 
 .Q_ArrowLink {
   display: block;
+  flex-shrink: 0;
   width: 8px;
   height: 8px;
-  flex-shrink: 0;
   object-fit: contain;
 }
-
-/* profile avatar */
 
 .Q_ProfileAvatar {
   display: block;
@@ -233,7 +202,7 @@
   background: var(--color-background-card-default);
 }
 
-/* game page */
+/* game */
 
 .Q_GameHeroCover {
   display: block;
@@ -247,29 +216,25 @@
 
 .Q_CollectionDropdownArrow {
   display: block;
+  flex-shrink: 0;
   width: 12px;
   height: 6px;
-  flex-shrink: 0;
 }
 
 .M_CollectionDropdown[open] .Q_CollectionDropdownArrow {
   transform: rotate(180deg);
 }
 
-/* collection status */
-
 .Q_CollectionCheck {
   display: block;
+  flex: 0 0 6px;
   width: 6px;
   height: 10px;
-  flex: 0 0 6px;
   margin-right: 3px;
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg);
 }
-
-/* catalog icons */
 
 .Q_SearchIcon {
   width: 20px;
@@ -286,15 +251,31 @@
 
 .Q_LikeIcon {
   display: block;
+  flex: 0 0 18px;
   width: 18px;
   height: 18px;
-  flex: 0 0 18px;
   background-color: var(--color-text-primary);
   -webkit-mask: var(--favourites-icon) center / contain no-repeat;
   mask: var(--favourites-icon) center / contain no-repeat;
 }
 
-/* catalog promo media */
+.W_GameSave .Q_LikeIcon {
+  width: 24px;
+  height: 24px;
+}
+
+.SO_Game .W_GameActions .Q_LikeIcon {
+  flex-basis: 24px;
+}
+
+.M_likeButton:hover .Q_LikeIcon {
+  background-color: var(--color-text-accent-hover);
+}
+
+.M_likeButton:active .Q_LikeIcon,
+.M_likeButton[aria-pressed="true"] .Q_LikeIcon {
+  background-color: var(--color-text-accent-active);
+}
 
 .Q_PromoCover,
 .Q_PromoVideo {
@@ -315,20 +296,16 @@
   opacity: 1;
 }
 
-/* catalog filter arrow */
-
 .Q_CatalogFilterArrow {
+  flex: 0 0 12px;
   width: 12px;
   height: 6px;
-  flex: 0 0 12px;
   object-fit: contain;
 }
 
 .M_CatalogFilter[open] .Q_CatalogFilterArrow {
   transform: rotate(180deg);
 }
-
-/* game gallery */
 
 .Q_GameHeroVideo {
   display: block;
@@ -369,54 +346,53 @@
 }
 
 .Q_GameCatalogArrow {
+  flex-shrink: 0;
   width: 12px;
   height: 12px;
   object-fit: contain;
-  flex-shrink: 0;
 }
-
-/* game description arrow */
 
 .Q_GameDescriptionArrow {
   display: block;
+  flex: 0 0 12px;
   width: 12px;
   height: 12px;
-  flex: 0 0 12px;
   background-color: currentColor;
   -webkit-mask: var(--description-arrow) center / contain no-repeat;
   mask: var(--description-arrow) center / contain no-repeat;
 }
 
-/* media icons */
-
-.Q_MediaIconPlaceholder {
-  display: block;
-  width: 15px;
-  height: 15px;
-  flex: 0 0 15px;
-  border: 1px solid currentColor;
-  border-radius: 2px;
-}
-
-.Q_MediaIconPlaceholder--large {
-  width: 20px;
-  height: 20px;
-  flex-basis: 20px;
-}
+/* posts */
 
 .Q_ComposerSettingsIcon {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   object-fit: contain;
 }
 
-/* post text */
+.Q_MediaReactionIcon,
+.A_MediaReaction > img {
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.Q_MediaCommentImage {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  max-height: 260px;
+  border-radius: var(--radius-8);
+  object-fit: cover;
+}
 
 .Q_PostText {
   min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--color-text-primary);
   font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
-  overflow-wrap: anywhere;
 }
 
 .Q_PostText p {
@@ -426,8 +402,6 @@
 .Q_PostText p + p {
   margin-top: var(--line-height-text);
 }
-
-/* post images */
 
 .Q_PostMediaItem {
   display: block;

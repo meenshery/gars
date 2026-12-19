@@ -23,8 +23,11 @@
             form: { data: { turbo_confirm: "Удалить пост?" } } %>
       <% end %>
 
-      <% if post.published? && post.user_id != current_user.id %>
-        <%= form_with url: post_reports_path(post), method: :post, class: "M_PostReportForm" do |form| %>
+      <% if post.published? && post.user_id != current_user.id && !current_user.admin? %>
+        <%= form_with url: post_reports_path(post),
+            method: :post,
+            class: "M_PostReportForm" do |form| %>
+
           <% media_context_params(feed).each do |key, value| %>
             <%= hidden_field_tag key, value, id: nil %>
           <% end %>
@@ -36,11 +39,14 @@
               maxlength: 1000,
               rows: 3 %>
 
-          <%= form.submit "Пожаловаться", class: "A_CatalogFilterApply" %>
+          <%= form.submit "Пожаловаться",
+              class: "A_CatalogFilterApply" %>
         <% end %>
       <% end %>
     <% else %>
-      <%= link_to "Войти, чтобы пожаловаться", new_user_session_path, class: "A_CatalogFilterOption A_MediaMenuOption" %>
+      <%= link_to "Войти, чтобы пожаловаться",
+          new_user_session_path,
+          class: "A_CatalogFilterOption A_MediaMenuOption" %>
     <% end %>
   </div>
 </details>

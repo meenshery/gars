@@ -5,22 +5,39 @@ class CommentLikesController < ApplicationController
   before_action :set_comment
 
   def create
-    @comment.comment_likes.find_or_create_by!(user: current_user) do |like|
-      authorize! :create, like
+    value = params[:value].to_s
+
+    unless %w[1 -1].include?(value)
+      return redirect_to media_return_path(@post, open_comments: true),
+        alert: "Неизвестная реакция",
+        status: :see_other
     end
 
-    redirect_to media_return_path(@post, open_comments: true), status: :see_other
+    reaction = @comment.comment_likes.find_or_create_by!(user: current_user) do |record|
+      record.value = value.to_i
+
+      authorize! :create, record
+    end
+
+    authorize! :update, reaction
+
+    reaction.update!(value: value.to_i)
+
+    redirect_to media_return_path(@post, open_comments: true),
+      status: :see_other
   end
 
   def destroy
-    like = @comment.comment_likes.find_by(user: current_user)
+    reaction = @comment.comment_likes.find_by(user: current_user)
 
-    if like
-      authorize! :destroy, like
-      like.destroy!
+    if reaction
+      authorize! :destroy, reaction
+
+      reaction.destroy!
     end
 
-    redirect_to media_return_path(@post, open_comments: true), status: :see_other
+    redirect_to media_return_path(@post, open_comments: true),
+      status: :see_other
   end
 
   private

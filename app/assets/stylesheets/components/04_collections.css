@@ -1,4 +1,4 @@
-/* consent list */
+/* splash*/
 
 .C_ConsentList {
   display: flex;
@@ -6,8 +6,6 @@
   gap: 12px;
   width: 100%;
 }
-
-/* splash reel */
 
 .C_SplashReelTrack {
   display: flex;
@@ -23,8 +21,6 @@
   padding-bottom: var(--space-20);
 }
 
-/* about statement */
-
 .C_AboutStatement {
   grid-column: 5 / span 6;
   display: flex;
@@ -32,8 +28,6 @@
   gap: clamp(24px, 1.984vw, 38px);
   width: 100%;
 }
-
-/* preview recommended */
 
 .C_PreviewRecommended {
   position: relative;
@@ -56,8 +50,8 @@
   min-height: 140px;
   padding: var(--space-20);
   color: var(--color-text-primary);
-  background: var(--color-button-primary);
   font-family: var(--font-ui);
+  background: var(--color-button-primary);
 }
 
 .C_FooterLinks {
@@ -72,11 +66,11 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 25px;
-  max-width: 100%;
   flex-shrink: 0;
+  max-width: 100%;
 }
 
-/* admin menu */
+/* admin */
 
 .C_MenuProfile {
   display: flex;
@@ -86,16 +80,14 @@
   width: 100%;
 }
 
-/* posts table */
-
 .C_PostsTable {
   width: 100%;
   min-width: 720px;
   border-collapse: separate;
   border-spacing: 0;
-  table-layout: fixed;
   font-size: var(--font-size-adds);
   line-height: 1.2;
+  table-layout: fixed;
 }
 
 .C_PostsTable th {
@@ -144,16 +136,14 @@
   padding-bottom: 0;
 }
 
-/* games and subscriptions tables */
-
 .C_AdminListTable {
   width: 100%;
   min-width: 420px;
   border-collapse: separate;
   border-spacing: 0;
-  table-layout: fixed;
   font-size: var(--font-size-adds);
   line-height: 1.4;
+  table-layout: fixed;
 }
 
 .C_AdminListTable th {
@@ -176,8 +166,8 @@
 .C_AdminListTable td {
   height: 80px;
   padding: 10px 20px;
-  vertical-align: middle;
   overflow-wrap: anywhere;
+  vertical-align: middle;
 }
 
 .C_AdminListTable td:last-child {
@@ -205,7 +195,7 @@
   width: 60%;
 }
 
-/* shared header */
+/* header */
 
 .C_Header {
   position: relative;
@@ -229,8 +219,6 @@
   height: auto;
 }
 
-/* catalog grid */
-
 .C_GamesPreview {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -253,8 +241,8 @@
 
 .C_GamesPreview > .M_Post:nth-child(8n + 7) .W_PostData,
 .C_GamesPreview > .M_Post:nth-child(8n + 8) .W_PostData {
-  width: calc((100% - 2 * var(--space-20)) / 3);
   justify-content: space-between;
+  width: calc((100% - 2 * var(--space-20)) / 3);
 }
 
 /* profile */
@@ -276,8 +264,6 @@
   margin: 0;
 }
 
-/* game page */
-
 .C_GameInfo {
   display: grid;
   grid-template-columns: minmax(0, 1.64fr) minmax(0, 1fr);
@@ -288,7 +274,17 @@
   margin: 0 auto;
 }
 
-/* collection dropdown menu */
+/* search */
+
+.C_CollectionMenu,
+.C_CatalogFilterMenu,
+.C_MediaMenu,
+.C_ComposerSchedule,
+.C_ComposerTopicList {
+  border: 0;
+  outline: 0;
+  background: var(--color-background-card-default);
+}
 
 .C_CollectionMenu {
   position: absolute;
@@ -301,10 +297,9 @@
   width: 280px;
   max-width: calc(100vw - 40px);
   max-height: 320px;
-  overflow-y: auto;
   padding: var(--space-12);
+  overflow-y: auto;
   border-radius: var(--radius-20);
-  background: var(--color-background-card-default);
 }
 
 .C_CollectionMenu > form {
@@ -314,8 +309,6 @@
 .M_CollectionDropdown:not([open]) .C_CollectionMenu {
   display: none;
 }
-
-/* catalog search */
 
 .C_CatalogSearch {
   display: flex;
@@ -327,16 +320,12 @@
   margin-inline: auto;
 }
 
-/* catalog promo */
-
 .C_CatalogPromo {
   display: flex;
   gap: var(--space-20);
   width: 100%;
   height: clamp(260px, 40.9vw, 618px);
 }
-
-/* catalog filter menu */
 
 .C_CatalogFilterMenu {
   position: absolute;
@@ -350,7 +339,10 @@
   max-width: calc(100vw - 32px);
   padding: var(--space-2);
   border-radius: var(--radius-20);
-  background: var(--color-background-card-default);
+}
+
+.M_CatalogFilter:not([open]) .C_CatalogFilterMenu {
+  display: none;
 }
 
 .M_CatalogFilter:last-of-type .C_CatalogFilterMenu {
@@ -358,15 +350,7 @@
   left: auto;
 }
 
-.C_CatalogFilterMenu,
-.C_MediaMenu {
-  border: none;
-  outline: none;
-  box-shadow: none;
-  background: var(--color-background-card-default);
-}
-
-/* game gallery thumbnails */
+/* recommended */
 
 .C_GameScreens {
   position: absolute;
@@ -382,8 +366,6 @@
   display: none;
 }
 
-/* horizontal game recommendations */
-
 .C_GameRecommendations {
   display: flex;
   align-items: stretch;
@@ -393,9 +375,9 @@
   padding-block: 4px;
   overflow-x: auto;
   overflow-y: hidden;
-  scrollbar-width: none;
   user-select: none;
   cursor: grab;
+  scrollbar-width: none;
 }
 
 .C_GameRecommendations::-webkit-scrollbar {
@@ -417,6 +399,16 @@
 
 .C_GameRecommendations .W_PostData {
   justify-content: center;
+  width: 100%;
+}
+
+.C_GameRecommendations .W_GameSave {
+  justify-content: center;
+  width: 100%;
+}
+
+.C_GameRecommendations .M_likeButton {
+  justify-content: center;
 }
 
 .C_GameRecommendations .A_GameYear,
@@ -424,14 +416,12 @@
   display: none;
 }
 
-/* media search */
+/* posts */
 
 .C_SearchPosts {
   align-items: flex-start;
   margin-bottom: var(--space-60);
 }
-
-/* media feed */
 
 .C_MediaPosts {
   display: flex;
@@ -439,8 +429,6 @@
   gap: var(--space-60);
   width: 100%;
 }
-
-/* publication */
 
 .C_Post {
   display: flex;
@@ -451,8 +439,6 @@
   scroll-margin-top: var(--space-20);
 }
 
-/* publication media */
-
 .A_PostMedia {
   display: grid;
   gap: var(--space-20);
@@ -460,9 +446,9 @@
 }
 
 .A_PostMedia--single {
+  grid-template-rows: minmax(0, 1fr);
   max-width: 506px;
   aspect-ratio: 506 / 260;
-  grid-template-rows: minmax(0, 1fr);
 }
 
 .A_PostMedia--double {
@@ -490,18 +476,12 @@
   aspect-ratio: 353 / 260;
 }
 
-/* media dropdowns */
-
 .C_MediaMenu {
   right: 0;
   left: auto;
-  border: 1px solid var(--color-button-loading);
-}
-
-.C_TopicOptions {
-  right: auto;
-  left: 0;
-  width: min(240px, calc(100vw - 120px));
+  padding: var(--space-12);
+  border-radius: var(--radius-20);
+  overflow: hidden;
 }
 
 .C_MediaMenu[hidden] {
@@ -519,8 +499,8 @@
   scroll-margin-top: var(--space-20);
 }
 
-.C_Post > .C_CommentsThread {
-  margin-top: 17px;
+.C_CommentsThread[hidden] {
+  display: none;
 }
 
 .C_Comments {
@@ -530,23 +510,23 @@
   width: 100%;
 }
 
-.C_CommentForm {
+.C_CommentForm,
+.C_MediaCommentForm {
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
   width: 100%;
 }
 
-/* composer form */
+/* post */
 
 .C_PostComposer {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: var(--space-20);
   width: 100%;
+  min-height: min(200px, calc(100dvh - 80px));
 }
-
-/* attached image previews */
 
 .C_PostUploadPreviews {
   display: grid;
@@ -559,43 +539,49 @@
   display: none;
 }
 
+.C_CollectionMenu,
+.C_CatalogFilterMenu,
+.C_MediaMenu {
+  box-shadow: none;
+}
+
+.C_ComposerSchedule,
+.C_ComposerTopicList {
+  box-shadow: 0 8px 24px var(--color-shadow);
+}
+
 .C_ComposerSchedule {
   position: absolute;
-  top: calc(100% + var(--space-12));
   right: 0;
   z-index: 20;
+  top: calc(100% + var(--space-2));
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
   width: 200px;
+  max-width: calc(100vw - 64px);
   padding: var(--space-12);
-  border: none;
   border-radius: var(--radius-8);
-  background: var(--color-background-card-default);
   color: var(--color-text-primary);
   font: 400 var(--font-size-adds)/var(--line-height-adds) var(--font-ui);
 }
 
-.M_ComposerSettings:not([open]) .C_ComposerSchedule {
+.M_ComposerSettings:not([open]) .C_ComposerSchedule,
+.C_ComposerSchedule[hidden] {
   display: none;
 }
 
 .C_ComposerTopicList {
   position: absolute;
-  top: calc(100% + var(--space-2));
+  top: calc(100% + 4px);
   left: 0;
   z-index: 15;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  width: max-content;
-  min-width: 150px;
-  max-width: 200px;
-  padding: var(--space-2);
-  border: none;
+  gap: 0;
+  width: min(132px, calc(100vw - 120px));
+  padding: 4px;
   border-radius: var(--radius-8);
-  background: var(--color-background-card-default);
-  box-shadow: 0 8px 24px var(--color-shadow);
 }
 
 .C_ComposerTopicList[hidden],

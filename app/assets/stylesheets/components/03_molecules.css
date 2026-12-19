@@ -1,18 +1,14 @@
-/* splash header */
+/* header */
 
 .M_SplashHeader {
   width: fit-content;
 }
-
-/* main header */
 
 .M_Header {
   display: flex;
   justify-content: center;
   width: 100%;
 }
-
-/* hero description */
 
 .M_HeroDescription {
   display: flex;
@@ -32,8 +28,6 @@
   white-space: nowrap;
 }
 
-/* scroll button */
-
 .M_ScrollButton {
   display: inline-flex;
   align-items: center;
@@ -46,8 +40,6 @@
   pointer-events: none;
 }
 
-/* about details */
-
 .M_AboutDetails {
   grid-column: 6 / span 3;
   display: flex;
@@ -55,8 +47,6 @@
   gap: clamp(24px, 1.984vw, 38px);
   width: 100%;
 }
-
-/* play recommended section */
 
 .M_PlayRecomendedSection {
   grid-column: 4 / span 6;
@@ -68,8 +58,6 @@
   width: 100%;
 }
 
-/* special chapter info */
-
 .M_SpecialChapterInfo {
   display: flex;
   flex-direction: column;
@@ -78,8 +66,6 @@
   width: 100%;
   text-align: center;
 }
-
-/* socials */
 
 .M_Socials {
   display: flex;
@@ -107,30 +93,26 @@
 }
 
 .M_Input::before {
-  content: "";
   position: absolute;
   inset: 0;
   padding: 2px;
   border-radius: inherit;
   background: var(--gradient-accent-reverse);
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#fff 0 0) content-box,
+  mask: linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
   mask-composite: exclude;
   opacity: 0;
   pointer-events: none;
+  content: "";
 }
 
 .M_Input:hover,
 .M_Input:focus-within {
   border-color: transparent;
 }
-
-/* consent */
 
 .M_ConsentCheckbox {
   display: flex;
@@ -141,8 +123,6 @@
   user-select: none;
 }
 
-/* splash */
-
 .M_SplashReel {
   width: 100%;
   height: 100%;
@@ -152,9 +132,9 @@
 }
 
 .M_Input--splash {
+  gap: var(--space-12);
   height: 52px;
   padding: var(--space-12) var(--space-20);
-  gap: var(--space-12);
   border: 0;
   border-radius: calc(var(--radius-20) * 2);
   background: var(--color-button-secondary);
@@ -176,12 +156,10 @@
 }
 
 .S_Splash .M_SubscriptionSuccess {
-  min-height: var(--space-120);
   justify-content: center;
   gap: var(--space-12);
+  min-height: var(--space-120);
 }
-
-/* subscription success */
 
 .M_SubscriptionSuccess {
   display: flex;
@@ -192,8 +170,6 @@
   width: 100%;
   min-width: 0;
 }
-
-/* feedback form */
 
 .M_FeedbackForm {
   width: 100%;
@@ -212,8 +188,6 @@
   right: 3px;
   transform: translateY(-50%);
 }
-
-/* login navigation */
 
 .M_LoginNavigation {
   width: 100%;
@@ -241,11 +215,10 @@
 
 .O_LoginForm .M_ConsentCheckbox {
   align-self: center;
-  gap: var(--space-12);
+  gap: var(--space-2);
+  margin-top: var(--space-12);
   text-align: left;
 }
-
-/* form field */
 
 .M_FormField {
   display: flex;
@@ -256,7 +229,7 @@
   min-width: 0;
 }
 
-/* admin header */
+/* admin */
 
 .M_AdminHeader {
   position: relative;
@@ -264,17 +237,13 @@
   padding: var(--page-padding-y) var(--page-padding-x);
 }
 
-/* admin search */
-
 .M_Input--search {
+  flex: 1 1 300px;
   width: auto;
   max-width: 450px;
   height: 40px;
   padding: 4px 4px 4px 10px;
-  flex: 1 1 300px;
 }
-
-/* post preview and actions */
 
 .M_PostPreview {
   display: flex;
@@ -290,8 +259,6 @@
   justify-content: center;
   gap: 10px;
 }
-
-/* cover upload */
 
 .M_CoverUpload {
   position: relative;
@@ -314,8 +281,6 @@
   display: none;
 }
 
-/* form errors */
-
 .M_FormErrors,
 .M_FormErrors ul {
   display: flex;
@@ -323,7 +288,7 @@
   gap: 12px;
 }
 
-/* game preview */
+/* games */
 
 .M_GamePreview {
   display: flex;
@@ -337,10 +302,6 @@
   overflow-wrap: anywhere;
   line-height: 1.4;
 }
-
-/* game card */
-
-/* game card */
 
 .SO_Games .M_Post {
   position: relative;
@@ -359,8 +320,6 @@
   opacity: 0.78;
 }
 
-/* save button */
-
 .M_likeButton {
   position: relative;
   z-index: 2;
@@ -376,21 +335,10 @@
   cursor: pointer;
 }
 
-.W_GameSave .M_likeButton:hover .Q_LikeIcon {
-  background-color: var(--color-text-accent-hover);
-}
-
-.W_GameSave .M_likeButton:active .Q_LikeIcon,
-.W_GameSave .M_likeButton[aria-pressed="true"] .Q_LikeIcon {
-  background-color: var(--color-text-accent-active);
-}
-
 .M_likeButton:focus-visible {
   outline: 2px solid var(--color-button-hover);
   outline-offset: 4px;
 }
-
-/* social network info */
 
 .M_SocialNetworkInfo {
   display: flex;
@@ -398,18 +346,8 @@
   align-items: flex-start;
 }
 
-/* profile */
-
 .M_ProfileIntro,
-.M_ProfileField {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-12);
-  min-width: 0;
-}
-
-/* collection card */
-
+.M_ProfileField,
 .M_CollectionPreview {
   display: flex;
   flex-direction: column;
@@ -417,9 +355,7 @@
   min-width: 0;
 }
 
-/* game page */
-
-/* game page */
+/* game */
 
 .M_GameMedia {
   display: grid;
@@ -443,13 +379,11 @@
 .M_GameTaxonomy {
   margin: 0;
   padding-left: var(--space-20);
+  overflow-wrap: anywhere;
   list-style: disc;
   color: var(--color-text-primary);
   font: 400 var(--font-size-h5)/var(--line-height-h5) var(--font-ui);
-  overflow-wrap: anywhere;
 }
-
-/* collection dropdown */
 
 .M_CollectionDropdown {
   position: relative;
@@ -457,7 +391,7 @@
   max-width: 100%;
 }
 
-/* catalog search field */
+/* search */
 
 .M_CatalogSearch {
   display: flex;
@@ -475,8 +409,6 @@
   border-color: var(--color-button-active);
 }
 
-/* catalog promo card */
-
 .M_CatalogPromoCard {
   position: relative;
   flex: 1 1 0;
@@ -491,12 +423,12 @@
 }
 
 .M_CatalogPromoCard::after {
-  content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   background: rgba(3, 2, 11, 0.25);
   pointer-events: none;
+  content: "";
 }
 
 .M_CatalogPromoCard.is-active::after {
@@ -511,8 +443,6 @@
 .M_CatalogPromoCard:hover .Q_PromoVideo {
   filter: brightness(0.8);
 }
-
-/* catalog filter */
 
 .M_CatalogFilter {
   position: relative;
@@ -529,12 +459,6 @@
   cursor: pointer;
 }
 
-.M_CatalogFilter:not([open]) .C_CatalogFilterMenu {
-  display: none;
-}
-
-/* game description */
-
 .M_GameDescription {
   display: flex;
   flex-direction: column;
@@ -542,7 +466,7 @@
   min-width: 0;
 }
 
-/* empty search results */
+/* blank res */
 
 .M_FoundNothing {
   display: flex;
@@ -554,7 +478,7 @@
   text-align: center;
 }
 
-/* media user information */
+/* post */
 
 .M_UserInfo {
   display: flex;
@@ -562,8 +486,6 @@
   gap: 10px;
   min-width: 0;
 }
-
-/* media dropdowns */
 
 .M_MediaMenu {
   flex-shrink: 0;
@@ -574,8 +496,6 @@
   flex-direction: column;
   gap: var(--space-2);
 }
-
-/* media empty state */
 
 .M_MediaEmpty {
   display: flex;
@@ -594,7 +514,7 @@
   color: var(--color-text-accent-active);
 }
 
-/* comments */
+/* post */
 
 .M_CommentInput {
   display: flex;
@@ -603,13 +523,13 @@
   width: 100%;
   min-height: 52px;
   padding: 6px var(--space-20) 6px 6px;
-  border: 1px solid transparent;
   border-radius: 40px;
+  border: 0;
   background: var(--color-button-secondary);
 }
 
-.M_CommentInput:focus-within {
-  border-color: var(--color-text-accent-active);
+.M_CommentInput [type="submit"] {
+  display: none;
 }
 
 .M_MediaComment {
@@ -619,43 +539,67 @@
   min-width: 0;
 }
 
-/* copy publication link */
+.M_CommentImagePreview {
+  position: relative;
+  align-self: flex-start;
+  width: min(140px, calc(100% - 52px));
+  aspect-ratio: 7 / 5;
+  margin-left: 52px;
+  overflow: hidden;
+  border-radius: var(--radius-8);
+}
+
+.M_CommentImagePreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.M_CommentImagePreview[hidden] {
+  display: none;
+}
 
 .M_CopyPostLink {
   display: inline-flex;
   align-items: center;
 }
 
-/* composer topic dropdown */
-
-.M_PostTopic {
+.M_PostTopic,
+.M_ComposerTopicPicker {
   position: relative;
-  flex: 1 1 160px;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 140px;
+  max-width: 100%;
   min-width: 0;
 }
 
-/* composer settings */
-
 .M_ComposerSettings {
+  position: relative;
   grid-column: 3;
   justify-self: end;
 }
 
-/* publication schedule */
+.M_ComposerScheduleToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  cursor: pointer;
+}
 
-.M_PostSchedule {
+.M_ComposerScheduleField {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-12);
-  width: 100%;
+  gap: 6px;
+  color: var(--color-text-secondary);
+  font: 400 var(--font-size-adds)/var(--line-height-adds) var(--font-heading);
 }
 
-.M_PostSchedule[hidden] {
+.M_ComposerScheduleField[hidden],
+.M_ComposerScheduleToggle[hidden] {
   display: none;
 }
-
-/* attached image preview */
 
 .M_PostUploadPreview {
   position: relative;
@@ -669,54 +613,4 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.M_ComposerSettings {
-  position: relative;
-  justify-self: end;
-}
-
-.M_ComposerScheduleToggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-12);
-  cursor: pointer;
-}
-
-.M_ComposerScheduleToggle input {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--color-button-primary);
-  cursor: pointer;
-}
-
-.M_ComposerScheduleField {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  color: var(--color-text-secondary);
-  font: 400 var(--font-size-adds)/var(--line-height-adds) var(--font-heading);
-}
-
-.M_ComposerTopicPicker {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-width: 0;
-}
-
-.M_ComposerTopicPicker input {
-  width: 140px;
-  max-width: 100%;
-  padding: 0;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: var(--color-text-primary);
-  font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
-}
-
-.M_ComposerTopicPicker input::placeholder {
-  color: var(--color-text-secondary);
 }

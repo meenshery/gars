@@ -1,53 +1,115 @@
 <% reaction = post.post_reactions.find { |record| record.user_id == current_user&.id } %>
 <% return_params = media_context_params(feed) %>
+<% return_params = return_params.merge(open_post: comments_open ? post.id : "") if feed %>
+<% comments_count = @comment_counts&.fetch(post.id, 0) || post.comments.count %>
+<% score = post.likes_count - post.dislikes_count %>
 
 <div class="W_ReactionsToPost">
-  <% [[1, "Нравится", post.likes_count], [-1, "Не нравится", post.dislikes_count]].each do |value, label, count| %>
-    <% selected = reaction&.value == value %>
+  <div class="W_PostVotes">
+    <% [
+      [1, "upvote", "Повысить рейтинг"],
+      [-1, "downvote", "Понизить рейтинг"]
+    ].each do |value, icon, label| %>
 
-    <% if user_signed_in? %>
-      <%= button_to post_reaction_path(post),
+      <% selected = reaction&.value == value %>
+
+      <% if user_signed_in? %>
+        <%= button_to post_reaction_path(post),
           method: selected ? :delete : :post,
           params: return_params.merge(value: value),
           class: "A_MediaReaction",
           aria: { label: label, pressed: selected },
           title: label do %>
-        <span class="Q_MediaIconPlaceholder" aria-hidden="true"></span>
-        <span><%= count %></span>
+
+          <%= image_tag "icons/#{icon}.svg",
+            class: "Q_MediaReactionIcon",
+            alt: "",
+            width: 15,
+            height: 15 %>
+        <% end %>
+      <% else %>
+        <%= link_to new_user_session_path,
+          class: "A_MediaReaction",
+          aria: { label: label },
+          title: label do %>
+
+          <%= image_tag "icons/#{icon}.svg",
+            class: "Q_MediaReactionIcon",
+            alt: "",
+            width: 15,
+            height: 15 %>
+        <% end %>
       <% end %>
-    <% else %>
-      <%= link_to new_user_session_path, class: "A_MediaReaction", aria: { label: label }, title: label do %>
-        <span class="Q_MediaIconPlaceholder" aria-hidden="true"></span>
-        <span><%= count %></span>
+
+      <% if value == 1 %>
+        <span class="A_PostVoteScore" title="Рейтинг поста">
+          <%= score %>
+        </span>
       <% end %>
+    <% end %>
+  </div>
+
+  <% if feed %>
+    <% filters = media_feed_params.except(:open_post) %>
+    <% filters[:open_post] = post.id unless comments_open %>
+
+    <%= link_to posts_path(filters.merge(anchor: dom_id(post))),
+      class: "A_MediaReaction A_MediaCommentsToggle",
+      aria: {
+        label: "Комментарии",
+        expanded: comments_open,
+        controls: dom_id(post, :comments)
+      },
+      title: "Комментарии",
+      data: {
+        action: "click->post-comments#toggle",
+        post_comments_target: "button"
+      } do %>
+
+      <%= image_tag "icons/comment.svg",
+        class: "Q_MediaReactionIcon",
+        alt: "",
+        width: 15,
+        height: 15 %>
+
+      <span><%= comments_count %></span>
+    <% end %>
+  <% else %>
+    <%= link_to "#comments_#{post.id}",
+      class: "A_MediaReaction",
+      aria: { label: "Комментарии" },
+      title: "Комментарии" do %>
+
+      <%= image_tag "icons/comment.svg",
+        class: "Q_MediaReactionIcon",
+        alt: "",
+        width: 15,
+        height: 15 %>
+
+      <span><%= comments_count %></span>
     <% end %>
   <% end %>
 
-  <% comment_path = if feed
-    filters = media_feed_params.except(:open_post)
-    filters[:open_post] = post.id unless comments_open
-
-    posts_path(filters.merge(anchor: dom_id(post)))
-  else
-    "#comments_#{post.id}"
-  end %>
-
-  <%= link_to comment_path,
-      class: "A_MediaReaction",
-      aria: { label: "Комментарии", expanded: (comments_open if feed) },
-      title: "Комментарии" do %>
-    <span class="Q_MediaIconPlaceholder" aria-hidden="true"></span>
-    <span><%= post.comments.count(&:persisted?) %></span>
-  <% end %>
-
   <div class="M_CopyPostLink"
-       data-controller="copy-link"
-       data-copy-link-url-value="<%= post_url(post) %>">
+    data-controller="copy-link"
+    data-copy-link-url-value="<%= post_url(post) %>">
 
-    <button type="button" class="A_MediaReaction" data-action="copy-link#copy" aria-label="Скопировать ссылку" title="Скопировать ссылку">
-      <span class="Q_MediaIconPlaceholder" aria-hidden="true"></span>
+    <button type="button"
+      class="A_MediaReaction"
+      data-action="copy-link#copy"
+      aria-label="Скопировать ссылку"
+      title="Скопировать ссылку">
+
+      <%= image_tag "icons/share.svg",
+        class: "Q_MediaReactionIcon",
+        alt: "",
+        width: 15,
+        height: 15 %>
     </button>
 
-    <span class="A_MediaToast" role="status" data-copy-link-target="message"></span>
+    <span class="A_MediaToast"
+      role="status"
+      data-copy-link-target="message"
+      hidden></span>
   </div>
 </div>
