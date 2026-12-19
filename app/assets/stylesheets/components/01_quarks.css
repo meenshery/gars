@@ -417,3 +417,47 @@
   height: 100%;
   object-fit: cover;
 }
+
+/* main covers */
+
+.Q_MainCoverSticker {
+  position: absolute;
+  display: block;
+  width: 64px;
+  height: 64px;
+  aspect-ratio: 1 / 1;
+  border-radius: 2px;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.Q_GameCover--moving-screen {
+  display: block;
+  flex: 0 0 98px;
+  width: 98px;
+  height: 98px;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-8);
+  object-fit: cover;
+  object-position: center;
+}
+
+/* main games */
+
+.Q_GameCover--selection {
+  display: block;
+  flex: 0 0 auto;
+  width: 185px;
+  height: 104px;
+  border-radius: var(--radius-8);
+  object-fit: cover;
+  object-position: center;
+}
+
+.W_GamesSelection .Q_ArrowLink {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}

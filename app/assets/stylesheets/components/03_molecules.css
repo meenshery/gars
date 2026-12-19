@@ -614,3 +614,55 @@
   height: 100%;
   object-fit: cover;
 }
+
+/* main */
+
+.M_MovingScreenHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 975px;
+}
+
+.M_ProjectInfo {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-20);
+}
+
+.M_GameSelectionHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.C_GameSelectionWithHeader .M_GamePreview {
+  display: flex;
+  flex: 0 0 185px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  width: 185px;
+  min-width: 185px;
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.C_GameSelectionWithHeader .M_GamePreview .A_Text {
+  font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.C_GameSelectionWithHeader .M_GamePreview:hover {
+  color: var(--color-text-accent-hover);
+}
+
+.C_GameSelectionWithHeader .M_GamePreview:focus-visible {
+  outline: 2px solid var(--color-text-accent-active);
+  outline-offset: -2px;
+  border-radius: var(--radius-8);
+}

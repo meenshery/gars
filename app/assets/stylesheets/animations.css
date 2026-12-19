@@ -339,3 +339,29 @@
     transition: none;
   }
 }
+
+/* main animation */
+
+.S_Main .Q_MainCoverSticker {
+  animation: main-cover-sticker-glide 600ms
+    cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform;
+}
+
+@keyframes main-cover-sticker-glide {
+  from {
+    transform:
+      translate3d(-50%, -50%, 0)
+      translate3d(0, 0, 0)
+      rotate(0deg)
+      scale(0.025);
+  }
+
+  to {
+    transform:
+      translate3d(-50%, -50%, 0)
+      translate3d(var(--sticker-x), var(--sticker-y), 0)
+      rotate(var(--sticker-rotation))
+      scale(1);
+  }
+}

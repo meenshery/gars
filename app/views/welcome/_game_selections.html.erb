@@ -1,0 +1,80 @@
+<section class="C_GameSelectionWithHeader"
+  aria-labelledby="editorial-selections-title">
+
+  <div class="W_GamesSelection">
+    <div class="M_GameSelectionHeader">
+      <p class="A_Text A_Text--large">
+        Подборка от редакции
+      </p>
+
+      <h2 class="A_Heading A_Heading--h2"
+        id="editorial-selections-title">
+        Подборка новинок<br>
+        и бестселлеров
+      </h2>
+    </div>
+
+    <%= link_to games_path,
+      class: "A_Button A_Button--game" do %>
+
+      Смотреть весь каталог
+
+      <%= image_tag "icons/arrow_link.svg",
+        class: "Q_ArrowLink",
+        alt: "",
+        width: 16,
+        height: 16 %>
+    <% end %>
+  </div>
+
+  <div class="O_GameSelections">
+    <% @editorial_selections.each do |title, games| %>
+      <% next if games.empty? %>
+
+      <section class="O_GamePreviewSection">
+        <div class="C_GamePreview">
+          <h3 class="A_Heading A_Heading--h5">
+            <%= title %>
+          </h3>
+
+          <div class="W_GameCovers"
+            tabindex="0"
+            aria-label="<%= title %>"
+            data-controller="horizontal-scroll"
+            data-action="
+              wheel->horizontal-scroll#scroll:!passive
+              pointerdown->horizontal-scroll#start
+              pointermove@window->horizontal-scroll#move
+              pointerup@window->horizontal-scroll#end
+              pointercancel@window->horizontal-scroll#end
+              click->horizontal-scroll#click:capture
+              dragstart->horizontal-scroll#preventDrag
+            ">
+
+            <% games.each do |game| %>
+
+              <%= link_to game_path(game),
+                class: "M_GamePreview" do %>
+
+                <%= image_tag "games/games_covers_wide/#{game.cover_wide}",
+                  class: "Q_GameCover Q_GameCover--selection",
+                  alt: "",
+                  width: 185,
+                  height: 104,
+                  loading: "lazy",
+                  draggable: false %>
+
+                <span class="A_Text">
+                  <%= game.title %>
+                </span>
+
+              <% end %>
+
+            <% end %>
+          </div>
+        </div>
+      </section>
+
+    <% end %>
+  </div>
+</section>
