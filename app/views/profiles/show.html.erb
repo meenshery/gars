@@ -7,7 +7,7 @@
 
   <section class="O_Profile" aria-labelledby="profile-title">
     <div class="C_Profile">
-      <%= image_tag "profile/avatar_default.webp", class: "Q_ProfileAvatar", alt: "Стандартный аватар", width: 420, height: 420 %>
+      <%= image_tag media_avatar_source(current_user), class: "Q_ProfileAvatar", alt: "Аватар пользователя", width: 420, height: 420 %>
 
       <div class="W_ProfileInfo">
         <header class="M_ProfileIntro">
@@ -22,6 +22,11 @@
         </dl>
 
         <div class="W_ProfileActions">
+          <%= form_with model: current_user, url: profile_path, method: :patch do |form| %>
+            <%= form.file_field :avatar_image, accept: "image/jpeg,image/png,image/webp", required: true %>
+
+            <%= form.submit "Сменить аватар", class: "A_Button A_Button--profile" %>
+          <% end %>        
           <%= link_to "Мои коллекции", collections_path, class: "A_Button A_Button--profile" %>
 
           <% if current_user.admin? %>
@@ -32,6 +37,28 @@
         </div>
       </div>
     </div>
+
+    <section aria-labelledby="scheduled-posts-title">
+      <h2 class="A_Heading A_Heading--h3" id="scheduled-posts-title">Запланированные посты</h2>
+
+      <% if @scheduled_posts.any? %>
+        <% @scheduled_posts.each do |post| %>
+          <article>
+            <%= link_to post.title, post_path(post) %>
+
+            <time datetime="<%= post.published_at.iso8601 %>">
+              <%= post.published_at.in_time_zone(Post::PUBLICATION_ZONE).strftime("%d.%m.%Y %H:%M") %> МСК
+            </time>
+
+            <%= link_to "Редактировать", edit_post_path(post), class: "A_Button" %>
+
+            <%= button_to "Удалить", post_path(post), method: :delete, form: { data: { turbo_confirm: "Удалить пост?" } } %>
+          </article>
+        <% end %>
+      <% else %>
+        <p class="A_Text">Нет запланированных постов</p>
+      <% end %>
+    </section>
   </section>
 
   <%= render "application/footer" %>

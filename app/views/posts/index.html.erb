@@ -1,13 +1,3 @@
 <% content_for :title, "Медиа — GARS" %>
 
-<main class="SO_Games">
-  <div class="W_CatalogHeader">
-    <%= render "application/main_header" %>
-  </div>
-
-  <section class="O_Games">
-    <h1 class="A_Heading A_Heading--h3">Медиа</h1>
-  </section>
-
-  <%= render "application/footer" %>
-</main>
+<%= render "posts/feed", composer_post: @composer_post, auto_open: false, cancel_path: posts_path(media_feed_params) %>

@@ -1,0 +1,65 @@
+<% content_for :title, "Жалобы — GARS admin" %>
+
+<main class="O_AdminPosts">
+  <header class="W_AdminPageHeader">
+    <h1 class="A_Heading A_Heading--h1">Жалобы</h1>
+  </header>
+
+  <section class="O_AdminTable">
+    <% if @reports.any? %>
+      <table class="C_PostsTable">
+        <thead>
+          <tr>
+            <th scope="col">Пост</th>
+            <th scope="col">Автор поста</th>
+            <th scope="col">Кто пожаловался</th>
+            <th scope="col">Причина</th>
+            <th scope="col">Дата</th>
+            <th scope="col">Статус</th>
+            <th scope="col">Действия</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @reports.each do |report| %>
+            <tr>
+              <td>
+                <%= link_to report.post.title, post_path(report.post) %>
+              </td>
+
+              <td><%= report.post.user.username %></td>
+              <td><%= report.user.username %></td>
+              <td><%= report.reason.presence || "Без объяснения" %></td>
+
+              <td>
+                <%= report.created_at.in_time_zone(Post::PUBLICATION_ZONE).strftime("%d.%m.%Y %H:%M") %>
+              </td>
+
+              <td>
+                <%= report.resolved_at? ? "Рассмотрена" : "Новая" %>
+              </td>
+
+              <td>
+                <% unless report.resolved_at? %>
+                  <%= button_to "Отметить рассмотренной",
+                      admin_post_report_path(report),
+                      method: :patch,
+                      class: "A_Button" %>
+                <% end %>
+
+                <%= button_to "Удалить пост",
+                    admin_post_path(report.post),
+                    method: :delete,
+                    params: { from: "reports" },
+                    class: "A_Button A_Button--secondary",
+                    form: { data: { turbo_confirm: "Удалить пост со всеми комментариями и реакциями?" } } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="A_Text">Жалоб пока нет</p>
+    <% end %>
+  </section>
+</main>

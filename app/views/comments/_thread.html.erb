@@ -1,0 +1,16 @@
+<section class="C_CommentsThread" id="comments_<%= post.id %>" aria-label="Комментарии">
+  <% if user_signed_in? %>
+    <%= render "comments/form", post: post, comment: comment, feed: feed %>
+  <% else %>
+    <%= link_to "Войдите, чтобы прокомментировать", new_user_session_path, class: "A_MediaBackLink" %>
+  <% end %>
+
+  <% if comments.any? %>
+    <div class="C_Comments">
+      <%= render partial: "comments/comment",
+          collection: comments,
+          as: :comment,
+          locals: { feed: feed } %>
+    </div>
+  <% end %>
+</section>

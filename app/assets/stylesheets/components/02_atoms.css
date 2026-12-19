@@ -307,16 +307,18 @@
   /* flash */
 
   .A_FlashMessage {
-  position: fixed;
-  top: 16px;
-  left: 50%;
-  z-index: 100;
-  padding: 12px 20px;
-  border: 1px solid var(--color-glass-border);
-  border-radius: var(--radius-sm);
-  color: var(--color-white);
-  background: rgba(3, 2, 11, 0.85);
-  transform: translateX(-50%);
+    position: fixed;
+    top: var(--space-20);
+    left: 50%;
+    z-index: 100;
+    max-width: calc(100% - 40px);
+    padding: var(--space-12) var(--space-20);
+    border: none;
+    border-radius: var(--radius-8);
+    background: var(--color-background-card-default);
+    color: var(--color-text-primary);
+    font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
+    transform: translateX(-50%);
   }
 
   /* focus */
@@ -1249,8 +1251,8 @@
 
 .W_GameSave .Q_LikeIcon {
   display: block;
-  width: 18px;
-  height: 14.313px;
+  width: 24px;
+  height: 24px;
   flex: 0 0 18px;
   background-color: var(--color-text-primary);
   -webkit-mask: var(--favourites-icon) center / contain no-repeat;
@@ -1333,4 +1335,459 @@
 
 .A_GameDescriptionToggle[aria-expanded="true"] .Q_GameDescriptionArrow {
   transform: rotate(180deg);
+}
+
+/* empty search results */
+
+.A_FoundNothingText {
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  line-height: normal;
+}
+
+.A_FoundNothingLink {
+  color: var(--color-text-accent-active);
+}
+
+.A_FoundNothingLink:hover {
+  color: var(--color-text-accent-hover);
+}
+
+.A_FoundNothingLink:active {
+  color: var(--color-text-accent-active);
+}
+
+.A_FoundNothingLink:focus-visible {
+  outline: 2px solid var(--color-text-accent-active);
+  outline-offset: 4px;
+}
+
+/* media user information */
+
+.A_UserIcon {
+  display: block;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.A_UserIcon--large {
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
+}
+
+.A_UserName,
+.A_PostDate {
+  font: 400 var(--font-size-adds)/var(--line-height-adds) var(--font-heading);
+}
+
+.A_UserName {
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.A_PostDate {
+  color: var(--color-text-secondary);
+}
+
+.A_CommentUserName {
+  font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+/* media filters */
+
+.A_CatalogFilterButton.A_MediaFilter--selected {
+  background: var(--color-button-secondary);
+}
+
+.A_MediaMenuOption {
+  border: 0;
+  text-align: left;
+}
+
+.A_MediaMenuOption:hover,
+.A_MediaMenuOption:focus-visible {
+  background: var(--color-button-loading);
+}
+
+.A_MediaMenuOption[hidden] {
+  display: none;
+}
+
+/* publication menu button */
+
+.A_RoundButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--color-text-primary);
+  background: var(--color-background-card-default);
+  font: 400 var(--font-size-h5)/var(--line-height-h5) var(--font-ui);
+  list-style: none;
+  cursor: pointer;
+}
+
+.A_RoundButton::-webkit-details-marker {
+  display: none;
+}
+
+.A_RoundButton:hover {
+  background: var(--color-button-secondary);
+}
+
+/* media reactions */
+
+.A_MediaReaction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 18px;
+  color: var(--color-text-primary);
+  background: transparent;
+  font: 400 var(--font-size-text)/var(--line-height-text) var(--font-heading);
+  cursor: pointer;
+}
+
+.A_MediaReaction:hover {
+  color: var(--color-text-accent-hover);
+}
+
+.A_MediaReaction[aria-pressed="true"] {
+  color: var(--color-text-accent-active);
+}
+
+.A_MediaReaction[aria-pressed="true"] .Q_MediaIconPlaceholder {
+  background: currentColor;
+}
+
+.A_MediaReaction:focus-visible,
+.A_RoundButton:focus-visible,
+.A_ComposerSettings:focus-visible,
+.A_ComposerCancel:focus-visible,
+.A_MediaCreateButton:focus-visible {
+  outline: 2px solid var(--color-text-accent-active);
+  outline-offset: 4px;
+}
+
+/* floating creation button */
+
+.A_MediaCreateButton {
+  position: fixed;
+  right: var(--space-20);
+  bottom: var(--space-20);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-8);
+  color: var(--color-text-primary);
+  background: var(--color-button-primary);
+  font: 400 var(--font-size-h4)/var(--line-height-h4) var(--font-ui);
+  cursor: pointer;
+}
+
+.A_MediaCreateButton:hover {
+  background: var(--color-button-hover);
+}
+
+/* media navigation */
+
+.A_MediaBackLink,
+.A_CommentDelete {
+  color: var(--color-text-secondary);
+  font: 400 var(--font-size-adds)/var(--line-height-adds) var(--font-ui);
+  cursor: pointer;
+}
+
+.A_MediaBackLink:hover,
+.A_CommentDelete:hover {
+  color: var(--color-text-accent-active);
+}
+
+/* comment input */
+
+.A_CommentInput {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--line-height-text);
+  max-height: 180px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: var(--color-text-primary);
+  background: transparent;
+  font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
+  field-sizing: content;
+  resize: none;
+}
+
+.A_CommentInput::placeholder {
+  color: var(--color-text-secondary);
+}
+
+/* composer header */
+
+.A_ComposerCancel {
+  color: var(--color-text-primary);
+  font: 400 var(--font-size-h5)/var(--line-height-h5) var(--font-ui);
+  cursor: pointer;
+}
+
+.A_ComposerCancel:hover {
+  color: var(--color-text-accent-hover);
+}
+
+.A_ComposerSettings {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.A_ComposerSettings::-webkit-details-marker {
+  display: none;
+}
+
+/* composer topic input */
+
+.A_PostTopicInput {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
+}
+
+.A_PostTopicInput::placeholder {
+  color: var(--color-text-secondary);
+}
+
+/* composer text input */
+
+.A_PostComposerInput {
+  display: block;
+  width: min(100%, 200px);
+  min-height: 40px;
+  max-height: 240px;
+  padding: 10px var(--space-12);
+  border: 1px solid transparent;
+  border-radius: 0 var(--radius-20) var(--radius-20) var(--radius-20);
+  outline: 0;
+  color: var(--color-text-primary);
+  background: var(--color-button-loading);
+  font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
+  field-sizing: content;
+  resize: none;
+}
+
+.A_PostComposerInput::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.A_PostComposerInput:focus,
+.A_PostComposerInput:not(:placeholder-shown) {
+  width: 100%;
+}
+
+.A_PostComposerInput:focus {
+  border-color: var(--color-text-accent-active);
+}
+
+/* media menu fields */
+
+.A_MediaMenuInput {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-12);
+  border: 1px solid transparent;
+  border-radius: var(--radius-8);
+  outline: 0;
+  color: var(--color-text-primary);
+  background: var(--color-button-loading);
+  font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
+  resize: vertical;
+}
+
+.A_MediaMenuInput::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.A_MediaMenuInput:focus {
+  border-color: var(--color-text-accent-active);
+}
+
+/* composer submit button */
+
+.A_Button.A_Button--media {
+  width: fit-content;
+  min-height: 40px;
+  height: auto;
+  padding: 10px var(--space-20);
+  border-radius: var(--radius-20);
+  background: var(--color-button-primary);
+  color: var(--color-text-primary);
+  font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
+  cursor: pointer;
+  transition: none;
+}
+
+.A_Button.A_Button--media:hover {
+  background: var(--color-button-hover);
+  transform: none;
+}
+
+.A_Button.A_Button--media:active {
+  background: var(--color-button-active);
+}
+
+/* attached image controls */
+
+.A_PostRemoveImage {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-background-card-default);
+  color: var(--color-text-primary);
+  font: 400 var(--font-size-h5)/var(--line-height-h5) var(--font-ui);
+  cursor: pointer;
+}
+
+.A_PostImageDeleteLabel {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-xs);
+  color: var(--color-text-primary);
+  background: var(--color-background-card-default);
+  font: 400 var(--font-size-adds)/var(--line-height-adds) var(--font-ui);
+  cursor: pointer;
+}
+
+/* media toast */
+
+.A_MediaToast {
+  position: fixed;
+  bottom: var(--space-20);
+  left: 50%;
+  z-index: 120;
+  width: max-content;
+  max-width: calc(100% - 40px);
+  padding: var(--space-12) var(--space-20);
+  border: none;
+  border-radius: var(--radius-8);
+  background: var(--color-background-card-default);
+  color: var(--color-text-primary);
+  font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.A_MediaToast[hidden] {
+  display: none;
+}
+
+.A_MediaToast:empty {
+  display: none;
+}
+
+.A_ComposerSettingsButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.A_ComposerSettingsButton::-webkit-details-marker {
+  display: none;
+}
+
+.A_ComposerScheduleInput {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 6px var(--space-2);
+  border: none;
+  border-radius: var(--radius-8);
+  outline: none;
+  background: var(--color-button-loading, #47446a);
+  color: var(--color-text-primary);
+  color-scheme: dark;
+  font: 400 var(--font-size-adds)/var(--line-height-adds) var(--font-ui);
+}
+
+.A_ComposerScheduleInput:disabled {
+  opacity: 0.5;
+}
+
+.A_ComposerTopicOption {
+  width: 100%;
+  padding: 6px var(--space-12);
+  border: none;
+  border-radius: var(--radius-8);
+  background: transparent;
+  color: var(--color-text-primary);
+  font: 400 var(--font-size-adds)/var(--line-height-adds) var(--font-ui);
+  text-align: left;
+  cursor: pointer;
+}
+
+.A_ComposerTopicOption:hover,
+.A_ComposerTopicOption:focus-visible {
+  background: var(--color-button-secondary);
+}
+
+.A_PostImageButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: 20px;
+  height: 20px;
+  margin-top: var(--space-2);
+  margin-bottom: 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.A_PostImageButton img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.A_PostImageButton:hover {
+  opacity: 0.7;
 }

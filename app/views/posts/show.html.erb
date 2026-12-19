@@ -1,0 +1,23 @@
+<% content_for :title, "#{@post.title} — GARS" %>
+
+<main class="SO_Media">
+  <div class="W_CatalogHeader">
+    <%= render "application/main_header" %>
+  </div>
+
+  <section class="O_Media">
+    <%= link_to "Обратно к медиа", posts_path, class: "A_MediaBackLink" %>
+
+    <%= render "posts/post", post: @post, feed: false, comments_open: false %>
+
+    <% if @post.published? %>
+      <%= render "comments/thread",
+          post: @post,
+          comment: @comment,
+          comments: @comments,
+          feed: false %>
+    <% end %>
+  </section>
+
+  <%= render "application/footer" %>
+</main>

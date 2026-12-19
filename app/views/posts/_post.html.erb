@@ -1,0 +1,50 @@
+<% feed = local_assigns.fetch(:feed, false) %>
+<% comments_open = local_assigns.fetch(:comments_open, false) %>
+
+<article class="C_Post" id="<%= dom_id(post) %>">
+  <header class="W_PublicationHead">
+    <div class="W_PostMainInfo">
+      <div class="M_UserInfo">
+        <%= image_tag media_avatar_source(post.user), class: "A_UserIcon", alt: "", width: 30, height: 30 %>
+
+        <span class="A_UserName"><%= post.user.username %></span>
+      </div>
+
+      <% if post.published_at.present? %>
+        <time class="A_PostDate" datetime="<%= post.published_at.iso8601 %>">
+          <%= post.published_at.in_time_zone(Post::PUBLICATION_ZONE).strftime("%d.%m.%Y") %>
+        </time>
+      <% end %>
+    </div>
+
+    <%= render "posts/menu", post: post, feed: feed %>
+  </header>
+
+  <% if post.scheduled? %>
+    <p class="A_PostDate">
+      Запланирован на <%= post.published_at.in_time_zone(Post::PUBLICATION_ZONE).strftime("%d.%m.%Y %H:%M") %> МСК
+    </p>
+  <% elsif !post.published? %>
+    <p class="A_PostDate">Не опубликован</p>
+  <% end %>
+
+  <div class="W_PostContent">
+    <div class="Q_PostText">
+      <%= simple_format(h(post.body)) %>
+    </div>
+
+    <%= render "posts/images", post: post %>
+  </div>
+
+  <% if post.published? %>
+    <%= render "posts/reactions", post: post, feed: feed, comments_open: comments_open %>
+
+    <% if comments_open %>
+      <%= render "comments/thread",
+          post: post,
+          comment: Comment.new,
+          comments: post.comments.select(&:persisted?).sort_by { |comment| [comment.created_at, comment.id] },
+          feed: feed %>
+    <% end %>
+  <% end %>
+</article>

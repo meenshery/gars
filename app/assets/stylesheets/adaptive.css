@@ -507,3 +507,66 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* media responsive layout */
+
+@media (max-width: 900px) {
+  .O_Media {
+    padding-bottom: var(--space-120);
+  }
+}
+
+@media (max-width: 600px) {
+  .O_Media {
+    padding: 40px 16px 80px;
+  }
+
+  .C_SearchPosts {
+    margin-bottom: 40px;
+  }
+
+  .C_MediaPosts {
+    gap: 40px;
+  }
+
+  .W_PostMainInfo {
+    gap: var(--space-2);
+  }
+
+  .A_PostMedia {
+    gap: var(--space-2);
+  }
+
+  .A_MediaCreateButton {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .C_Comments,
+  .C_CommentsThread {
+    gap: 32px;
+  }
+
+  .O_PostComposer {
+    width: calc(100% - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: 16px;
+  }
+
+  .W_ComposerHeader {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1fr);
+  }
+
+  .W_ComposerHeader > .A_Heading,
+  .A_ComposerCancel {
+    font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
+  }
+
+  .C_PostComposer {
+    gap: 32px;
+  }
+
+  .C_PostUploadPreviews {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

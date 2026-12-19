@@ -13,12 +13,13 @@ Rails.application.routes.draw do
 
   devise_for :users
 
-  resource :profile, only: :show
+  resource :profile, only: %i[show update]
 
   namespace :admin do
     root "posts#index"
 
-    resources :posts, except: :show
+    resources :posts, only: %i[index new edit destroy]
+    resources :post_reports, only: %i[index update]
     resources :games, only: :index
     resources :subscriptions, only: :index
     resources :access_requests, only: :index
@@ -29,7 +30,15 @@ Rails.application.routes.draw do
   post "invites/create_user", to: "invites#create_user", as: :create_user
 
   resources :games, only: %i[index show]
-  resources :posts, only: :index
+  resources :posts do
+    resource :reaction, only: %i[create destroy], controller: :post_reactions
+    resources :reports, only: :create, controller: :post_reports
+
+    resources :comments, only: %i[create destroy] do
+      resource :like, only: %i[create destroy], controller: :comment_likes
+    end
+  end
+  
   resources :collections
   resources :collection_games, only: %i[create destroy]
   resources :subscriptions, only: :create

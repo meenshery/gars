@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_18_140403) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_115021) do
   create_table "access_requests", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email", null: false
@@ -68,6 +68,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_140403) do
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
     t.index ["user_id"], name: "index_collections_on_user_id"
+  end
+
+  create_table "comment_likes", force: :cascade do |t|
+    t.integer "comment_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["comment_id", "user_id"], name: "index_comment_likes_on_comment_id_and_user_id", unique: true
+    t.index ["comment_id"], name: "index_comment_likes_on_comment_id"
+    t.index ["user_id"], name: "index_comment_likes_on_user_id"
+  end
+
+  create_table "comments", force: :cascade do |t|
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.integer "post_id", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["post_id"], name: "index_comments_on_post_id"
+    t.index ["user_id"], name: "index_comments_on_user_id"
   end
 
   create_table "developers", force: :cascade do |t|
@@ -250,6 +270,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_140403) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "post_reactions", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "post_id", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.integer "value", null: false
+    t.index ["post_id", "user_id"], name: "index_post_reactions_on_post_id_and_user_id", unique: true
+    t.index ["post_id"], name: "index_post_reactions_on_post_id"
+    t.index ["user_id"], name: "index_post_reactions_on_user_id"
+    t.check_constraint "value IN (-1, 1)", name: "post_reactions_value"
+  end
+
+  create_table "post_reports", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "post_id", null: false
+    t.text "reason"
+    t.datetime "resolved_at"
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["post_id", "user_id"], name: "index_post_reports_on_post_id_and_user_id", unique: true
+    t.index ["post_id"], name: "index_post_reports_on_post_id"
+    t.index ["user_id"], name: "index_post_reports_on_user_id"
+  end
+
   create_table "posts", force: :cascade do |t|
     t.text "body", null: false
     t.string "category"
@@ -260,6 +304,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_140403) do
     t.string "title", null: false
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
+    t.index ["status", "published_at"], name: "index_posts_on_status_and_published_at"
     t.index ["user_id"], name: "index_posts_on_user_id"
   end
 
@@ -398,6 +443,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_140403) do
   add_foreign_key "collection_games", "collections"
   add_foreign_key "collection_games", "games"
   add_foreign_key "collections", "users"
+  add_foreign_key "comment_likes", "comments"
+  add_foreign_key "comment_likes", "users"
+  add_foreign_key "comments", "posts"
+  add_foreign_key "comments", "users"
   add_foreign_key "dlcs", "games"
   add_foreign_key "game_developers", "developers"
   add_foreign_key "game_developers", "games"
@@ -419,6 +468,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_140403) do
   add_foreign_key "invites", "users", column: "inviter_id"
   add_foreign_key "offers", "games"
   add_foreign_key "offers", "stores"
+  add_foreign_key "post_reactions", "posts"
+  add_foreign_key "post_reactions", "users"
+  add_foreign_key "post_reports", "posts"
+  add_foreign_key "post_reports", "users"
   add_foreign_key "posts", "users"
   add_foreign_key "price_histories", "offers"
   add_foreign_key "profile_genres", "genres"

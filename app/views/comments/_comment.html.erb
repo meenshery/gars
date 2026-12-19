@@ -1,0 +1,47 @@
+<% liked = comment.comment_likes.any? { |like| like.user_id == current_user&.id } %>
+
+<article class="M_MediaComment" id="<%= dom_id(comment) %>">
+  <%= image_tag media_avatar_source(comment.user), class: "A_UserIcon A_UserIcon--large", alt: "", width: 40, height: 40 %>
+
+  <div class="W_CommentContent">
+    <div class="W_CommentHeader">
+      <span class="A_CommentUserName"><%= comment.user.username %></span>
+
+      <time class="A_PostDate" datetime="<%= comment.created_at.iso8601 %>">
+        <%= comment.created_at.in_time_zone(Post::PUBLICATION_ZONE).strftime("%d.%m.%Y") %>
+      </time>
+    </div>
+
+    <div class="Q_PostText">
+      <%= simple_format(h(comment.body)) %>
+    </div>
+
+    <div class="W_ReactionsToPost">
+      <% if user_signed_in? %>
+        <%= button_to post_comment_like_path(comment.post_id, comment),
+            method: liked ? :delete : :post,
+            params: media_context_params(feed),
+            class: "A_MediaReaction",
+            aria: { label: "Нравится", pressed: liked },
+            title: "Нравится" do %>
+          <span class="Q_MediaIconPlaceholder" aria-hidden="true"></span>
+          <span><%= comment.comment_likes.size %></span>
+        <% end %>
+
+        <% if can? :destroy, comment %>
+          <%= button_to "Удалить",
+              post_comment_path(comment.post_id, comment),
+              method: :delete,
+              params: media_context_params(feed),
+              class: "A_CommentDelete",
+              form: { data: { turbo_confirm: "Удалить комментарий?" } } %>
+        <% end %>
+      <% else %>
+        <%= link_to new_user_session_path, class: "A_MediaReaction", aria: { label: "Нравится" }, title: "Нравится" do %>
+          <span class="Q_MediaIconPlaceholder" aria-hidden="true"></span>
+          <span><%= comment.comment_likes.size %></span>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</article>

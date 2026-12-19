@@ -1,0 +1,28 @@
+<%= form_with model: [post, comment], class: "C_CommentForm" do |form| %>
+  <% media_context_params(feed).each do |key, value| %>
+    <%= hidden_field_tag key, value, id: nil %>
+  <% end %>
+
+  <% if comment.errors.any? %>
+    <ul class="M_FormErrors A_Text--error" role="alert">
+      <% comment.errors.each do |error| %>
+        <li><%= error.full_message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div class="M_CommentInput">
+    <%= image_tag media_avatar_source(current_user), class: "A_UserIcon A_UserIcon--large", alt: "", width: 40, height: 40 %>
+
+    <%= form.text_area :body,
+        class: "A_CommentInput",
+        placeholder: "Прокомментировать...",
+        aria: { label: "Комментарий" },
+        rows: 1,
+        required: true %>
+
+    <%= form.button type: :submit, class: "A_MediaReaction", aria: { label: "Отправить комментарий" }, title: "Отправить комментарий" do %>
+      <span class="Q_MediaIconPlaceholder Q_MediaIconPlaceholder--large" aria-hidden="true"></span>
+    <% end %>
+  </div>
+<% end %>

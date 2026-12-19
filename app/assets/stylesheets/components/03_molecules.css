@@ -541,3 +541,182 @@
   gap: var(--space-2);
   min-width: 0;
 }
+
+/* empty search results */
+
+.M_FoundNothing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  width: 100%;
+  padding-block: var(--space-60);
+  text-align: center;
+}
+
+/* media user information */
+
+.M_UserInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* media dropdowns */
+
+.M_MediaMenu {
+  flex-shrink: 0;
+}
+
+.M_PostReportForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* media empty state */
+
+.M_MediaEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  padding-block: var(--space-60);
+  text-align: center;
+}
+
+.M_MediaEmpty p {
+  font: 400 var(--font-size-text)/var(--line-height-text) var(--font-heading);
+}
+
+.M_MediaEmpty a {
+  color: var(--color-text-accent-active);
+}
+
+/* comments */
+
+.M_CommentInput {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  width: 100%;
+  min-height: 52px;
+  padding: 6px var(--space-20) 6px 6px;
+  border: 1px solid transparent;
+  border-radius: 40px;
+  background: var(--color-button-secondary);
+}
+
+.M_CommentInput:focus-within {
+  border-color: var(--color-text-accent-active);
+}
+
+.M_MediaComment {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+/* copy publication link */
+
+.M_CopyPostLink {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* composer topic dropdown */
+
+.M_PostTopic {
+  position: relative;
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+/* composer settings */
+
+.M_ComposerSettings {
+  grid-column: 3;
+  justify-self: end;
+}
+
+/* publication schedule */
+
+.M_PostSchedule {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+  width: 100%;
+}
+
+.M_PostSchedule[hidden] {
+  display: none;
+}
+
+/* attached image preview */
+
+.M_PostUploadPreview {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-8);
+}
+
+.M_PostUploadPreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.M_ComposerSettings {
+  position: relative;
+  justify-self: end;
+}
+
+.M_ComposerScheduleToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  cursor: pointer;
+}
+
+.M_ComposerScheduleToggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-button-primary);
+  cursor: pointer;
+}
+
+.M_ComposerScheduleField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--color-text-secondary);
+  font: 400 var(--font-size-adds)/var(--line-height-adds) var(--font-heading);
+}
+
+.M_ComposerTopicPicker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.M_ComposerTopicPicker input {
+  width: 140px;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
+}
+
+.M_ComposerTopicPicker input::placeholder {
+  color: var(--color-text-secondary);
+}

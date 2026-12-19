@@ -386,3 +386,60 @@
   -webkit-mask: var(--description-arrow) center / contain no-repeat;
   mask: var(--description-arrow) center / contain no-repeat;
 }
+
+/* media icons */
+
+.Q_MediaIconPlaceholder {
+  display: block;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+
+.Q_MediaIconPlaceholder--large {
+  width: 20px;
+  height: 20px;
+  flex-basis: 20px;
+}
+
+.Q_ComposerSettingsIcon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* post text */
+
+.Q_PostText {
+  min-width: 0;
+  color: var(--color-text-primary);
+  font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.Q_PostText p {
+  font: inherit;
+}
+
+.Q_PostText p + p {
+  margin-top: var(--line-height-text);
+}
+
+/* post images */
+
+.Q_PostMediaItem {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-8);
+}
+
+.Q_PostMediaItem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

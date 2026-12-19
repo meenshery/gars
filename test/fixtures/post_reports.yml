@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  post: one
+  user: one
+  reason: MyText
+  resolved_at: 2026-12-19 14:50:03
+
+two:
+  post: two
+  user: two
+  reason: MyText
+  resolved_at: 2026-12-19 14:50:03

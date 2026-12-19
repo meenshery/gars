@@ -1,0 +1,46 @@
+<details class="M_CatalogFilter M_MediaMenu"
+         data-controller="media-menu"
+         data-action="click@window->media-menu#outside keydown.esc@window->media-menu#escape turbo:before-cache@document->media-menu#close">
+
+  <summary class="A_RoundButton" aria-label="Действия с постом">
+    <span aria-hidden="true">···</span>
+  </summary>
+
+  <div class="C_CatalogFilterMenu C_MediaMenu">
+    <% if user_signed_in? %>
+      <% if can? :update, post %>
+        <%= link_to "Редактировать",
+            edit_post_path(post, media_feed_params),
+            class: "A_CatalogFilterOption A_MediaMenuOption" %>
+      <% end %>
+
+      <% if can? :destroy, post %>
+        <%= button_to "Удалить",
+            post_path(post),
+            method: :delete,
+            params: media_context_params(feed),
+            class: "A_CatalogFilterOption A_MediaMenuOption",
+            form: { data: { turbo_confirm: "Удалить пост?" } } %>
+      <% end %>
+
+      <% if post.published? && post.user_id != current_user.id %>
+        <%= form_with url: post_reports_path(post), method: :post, class: "M_PostReportForm" do |form| %>
+          <% media_context_params(feed).each do |key, value| %>
+            <%= hidden_field_tag key, value, id: nil %>
+          <% end %>
+
+          <%= form.text_area :reason,
+              class: "A_MediaMenuInput",
+              placeholder: "Причина жалобы (необязательно)",
+              aria: { label: "Причина жалобы" },
+              maxlength: 1000,
+              rows: 3 %>
+
+          <%= form.submit "Пожаловаться", class: "A_CatalogFilterApply" %>
+        <% end %>
+      <% end %>
+    <% else %>
+      <%= link_to "Войти, чтобы пожаловаться", new_user_session_path, class: "A_CatalogFilterOption A_MediaMenuOption" %>
+    <% end %>
+  </div>
+</details>

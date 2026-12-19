@@ -1,0 +1,47 @@
+<main class="SO_Media"
+      data-controller="media-composer"
+      data-media-composer-open-value="<%= auto_open %>"
+      data-media-composer-return-url-value="<%= cancel_path %>"
+      data-media-composer-max-images-value="<%= Post::MAX_IMAGES %>"
+      data-action="click@window->media-composer#outside turbo:before-cache@document->media-composer#beforeCache">
+
+  <div class="W_CatalogHeader">
+    <%= render "application/main_header" %>
+  </div>
+
+  <section class="O_Media">
+    <h1 class="Q_VisuallyHidden">Медиа</h1>
+
+    <%= render "posts/search" %>
+
+    <% if @posts.any? %>
+      <div class="C_MediaPosts">
+        <% @posts.each do |post| %>
+          <%= render "posts/post", post: post, feed: true, comments_open: @open_post_id == post.id.to_s %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="M_MediaEmpty">
+        <h2 class="A_Heading A_Heading--h3">Упс, ничего не нашлось...</h2>
+
+        <p>
+          Попробуйте другой запрос или вернитесь
+          <%= link_to "обратно к медиа", posts_path %>
+        </p>
+      </div>
+    <% end %>
+  </section>
+
+  <%= link_to user_signed_in? ? new_post_path(media_feed_params) : new_user_session_path,
+      class: "A_MediaCreateButton",
+      aria: { label: "Создать пост" },
+      data: { action: "click->media-composer#open" } do %>
+    <span aria-hidden="true">+</span>
+  <% end %>
+
+  <%= render "application/footer" %>
+
+  <% if composer_post.present? %>
+    <%= render "posts/form", post: composer_post, auto_open: auto_open, cancel_path: cancel_path %>
+  <% end %>
+</main>

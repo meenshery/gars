@@ -78,3 +78,25 @@
   flex-direction: column;
   font-family: var(--font-ui);
 }
+
+.SO_Games:has(.M_FoundNothing) {
+  display: flex;
+  flex-direction: column;
+}
+
+.SO_Games:has(.M_FoundNothing) > .C_Footer {
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+/* media */
+
+.SO_Media {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100svh;
+  color: var(--color-text-primary);
+  background: var(--color-background-primary);
+  font-family: var(--font-ui);
+}

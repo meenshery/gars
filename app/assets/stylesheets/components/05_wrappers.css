@@ -462,3 +462,138 @@
   max-width: 726px;
   overflow-wrap: anywhere;
 }
+
+/* media filters */
+
+.W_MediaFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* publication header */
+
+.W_PublicationHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  width: 100%;
+}
+
+.W_PostMainInfo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* publication content */
+
+.W_PostContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* publication reactions */
+
+.W_ReactionsToPost {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.W_ReactionsToPost form {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* comment information */
+
+.W_CommentContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.W_CommentHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* composer header */
+
+.W_ComposerHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.W_ComposerHeader > .A_ComposerCancel {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.W_ComposerHeader > .A_Heading {
+  grid-column: 2;
+  justify-self: center;
+  text-align: center;
+}
+
+/* composer content */
+
+.W_ComposerContent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  width: 100%;
+}
+
+.W_ComposerFields {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.W_ComposerUserAndTopic {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.W_ComposerAttachments {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.W_ComposerAttachments > p:empty {
+  display: none;
+}
+
+.W_ComposerActions {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}

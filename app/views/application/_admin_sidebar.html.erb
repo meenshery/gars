@@ -7,6 +7,12 @@
       <span>Посты</span>
     <% end %>
 
+    <%= link_to admin_post_reports_path,
+        class: "A_Button A_Button--menu",
+        aria: { current: ("page" if controller_path == "admin/post_reports") } do %>
+      <span>Жалобы</span>
+    <% end %>
+
     <%= link_to admin_games_path,
         class: "A_Button A_Button--menu",
         aria: { current: ("page" if controller_path == "admin/games") } do %>

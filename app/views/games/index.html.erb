@@ -23,11 +23,18 @@
 
           <% if @limit < @total_games %>
             <div class="W_CatalogActions">
-              <%= link_to "загрузить больше", games_path(@catalog_filters.merge(limit: @limit + 22)), class: "A_Button A_Button--catalog" %>
+              <%= link_to "загрузить больше", games_path(@catalog_filters.merge(limit: @limit + 24)), class: "A_Button A_Button--catalog" %>
             </div>
           <% end %>
         <% else %>
-          <p class="A_CatalogEmpty">Пока нет игр</p>
+          <div class="M_FoundNothing">
+            <h2 class="A_Heading A_Heading--h3">Упс, ничего не нашлось...</h2>
+
+            <p class="A_Text A_FoundNothingText">
+              Попробуйте другой запрос или вернитесь
+              <%= link_to "обратно к каталогу", games_path, class: "A_FoundNothingLink", data: { turbo_frame: "games_catalog" } %>
+            </p>
+          </div>
         <% end %>
       <% end %>
     <% end %>

@@ -1,19 +1,17 @@
 module Admin
   class PostsController < BaseController
-    before_action :set_post, only: %i[edit update destroy]
+    before_action :set_post, only: %i[edit destroy]
 
     def index
-      authorize! :manage, Post
+      authorize! :read, Post
 
-      @categories = Post
-        .where.not(category: [nil, ""])
-        .distinct
-        .order(:category)
-        .pluck(:category)
-
+      @categories = Post::CATEGORIES
       @authors = User.joins(:posts).distinct.order(:username)
 
-      @posts = Post.with_attached_cover.order(created_at: :desc)
+      @posts = Post.with_attached_cover
+        .with_attached_images
+        .includes(:user)
+        .order(created_at: :desc)
 
       filter_by_category
       filter_by_status
@@ -22,50 +20,29 @@ module Admin
     end
 
     def new
-      @post = Post.new(status: "draft")
-      @post.user = current_user
+      authorize! :create, current_user.posts.build
 
-      authorize! :manage, @post
-    end
-
-    def create
-      @post = Post.new(post_params)
-      @post.user = current_user
-
-      authorize! :manage, @post
-
-      update_published_at(@post)
-
-      if @post.save
-        redirect_to admin_posts_path, notice: "Пост создан"
-      else
-        render :new, status: :unprocessable_entity
-      end
+      redirect_to new_post_path
     end
 
     def edit
-      authorize! :manage, @post
-    end
+      authorize! :update, @post
 
-    def update
-      authorize! :manage, @post
-
-      @post.assign_attributes(post_params)
-      update_published_at(@post)
-
-      if @post.save
-        redirect_to admin_posts_path, notice: "Пост сохранён", status: :see_other
-      else
-        render :edit, status: :unprocessable_entity
-      end
+      redirect_to edit_post_path(@post)
     end
 
     def destroy
-      authorize! :manage, @post
+      authorize! :destroy, @post
 
       @post.destroy!
 
-      redirect_to admin_posts_path, notice: "Пост удалён", status: :see_other
+      destination = params[:from] == "reports" ?
+        admin_post_reports_path :
+        admin_posts_path
+
+      redirect_to destination,
+                  notice: "Пост удалён",
+                  status: :see_other
     end
 
     private
@@ -77,9 +54,14 @@ module Admin
     end
 
     def filter_by_status
-      return if params[:status].blank?
-
-      @posts = @posts.where(status: params[:status])
+      case params[:status]
+      when "scheduled"
+        @posts = @posts.scheduled
+      when "published"
+        @posts = @posts.published
+      when "draft", "review"
+        @posts = @posts.where(status: params[:status])
+      end
     end
 
     def filter_by_author
@@ -93,29 +75,18 @@ module Admin
 
       return if query.blank?
 
-      matching_ids = []
-
-      Post.pluck(:id, :title).each do |id, title|
-        matching_ids << id if title.downcase.include?(query)
+      matching_ids = @posts.pluck(:id, :title, :body).filter_map do |id, title, body|
+        if title.to_s.downcase.include?(query) ||
+            body.to_s.downcase.include?(query)
+          id
+        end
       end
 
       @posts = @posts.where(id: matching_ids)
     end
 
     def set_post
-      @post = Post.with_attached_cover.find(params[:id])
-    end
-
-    def post_params
-      params.expect(post: [:title, :body, :status, :category, :cover])
-    end
-
-    def update_published_at(post)
-      if post.status == "published"
-        post.published_at ||= Time.current
-      else
-        post.published_at = nil
-      end
+      @post = Post.find(params[:id])
     end
   end
 end

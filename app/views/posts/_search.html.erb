@@ -1,0 +1,33 @@
+<%= form_with url: posts_path, method: :get, class: "C_CatalogSearch C_SearchPosts" do |form| %>
+  <div class="M_CatalogSearch">
+    <%= form.button type: :submit, name: nil, class: "A_CatalogSearchButton", aria: { label: "Найти пост" } do %>
+      <%= image_tag "icons/search.svg", class: "Q_SearchIcon", alt: "" %>
+    <% end %>
+
+    <%= form.search_field :q,
+        value: @query,
+        class: "A_CatalogSearchInput",
+        placeholder: "Искать среди постов",
+        autocomplete: "off",
+        aria: { label: "Поиск среди постов" } %>
+  </div>
+
+  <% if @category.present? %>
+    <%= hidden_field_tag :category, @category %>
+  <% end %>
+
+  <nav class="W_MediaFilters" aria-label="Темы постов">
+    <% Post::CATEGORIES.each do |category| %>
+      <% selected = @category == category %>
+
+      <%= link_to category,
+          posts_path(q: @query.presence, category: selected ? nil : category),
+          class: class_names("A_CatalogFilterButton", "A_MediaFilter--selected": selected),
+          aria: { current: ("true" if selected) } %>
+    <% end %>
+
+    <% if @query.present? || @category.present? %>
+      <%= link_to "Сбросить", posts_path, class: "A_CatalogReset" %>
+    <% end %>
+  </nav>
+<% end %>

@@ -69,3 +69,13 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
+dialog,
+[popover] {
+  border: none;
+}
+
+dialog:focus,
+[popover]:focus {
+  outline: none;
+}

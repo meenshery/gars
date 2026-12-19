@@ -1,0 +1,53 @@
+<% reaction = post.post_reactions.find { |record| record.user_id == current_user&.id } %>
+<% return_params = media_context_params(feed) %>
+
+<div class="W_ReactionsToPost">
+  <% [[1, "Нравится", post.likes_count], [-1, "Не нравится", post.dislikes_count]].each do |value, label, count| %>
+    <% selected = reaction&.value == value %>
+
+    <% if user_signed_in? %>
+      <%= button_to post_reaction_path(post),
+          method: selected ? :delete : :post,
+          params: return_params.merge(value: value),
+          class: "A_MediaReaction",
+          aria: { label: label, pressed: selected },
+          title: label do %>
+        <span class="Q_MediaIconPlaceholder" aria-hidden="true"></span>
+        <span><%= count %></span>
+      <% end %>
+    <% else %>
+      <%= link_to new_user_session_path, class: "A_MediaReaction", aria: { label: label }, title: label do %>
+        <span class="Q_MediaIconPlaceholder" aria-hidden="true"></span>
+        <span><%= count %></span>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <% comment_path = if feed
+    filters = media_feed_params.except(:open_post)
+    filters[:open_post] = post.id unless comments_open
+
+    posts_path(filters.merge(anchor: dom_id(post)))
+  else
+    "#comments_#{post.id}"
+  end %>
+
+  <%= link_to comment_path,
+      class: "A_MediaReaction",
+      aria: { label: "Комментарии", expanded: (comments_open if feed) },
+      title: "Комментарии" do %>
+    <span class="Q_MediaIconPlaceholder" aria-hidden="true"></span>
+    <span><%= post.comments.count(&:persisted?) %></span>
+  <% end %>
+
+  <div class="M_CopyPostLink"
+       data-controller="copy-link"
+       data-copy-link-url-value="<%= post_url(post) %>">
+
+    <button type="button" class="A_MediaReaction" data-action="copy-link#copy" aria-label="Скопировать ссылку" title="Скопировать ссылку">
+      <span class="Q_MediaIconPlaceholder" aria-hidden="true"></span>
+    </button>
+
+    <span class="A_MediaToast" role="status" data-copy-link-target="message"></span>
+  </div>
+</div>

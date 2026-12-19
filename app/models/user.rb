@@ -6,6 +6,9 @@ class User < ApplicationRecord
   attr_accessor :login
 
   has_one :profile, dependent: :destroy
+  has_one_attached :avatar_image
+
+  validate :acceptable_avatar_image
 
   has_one :invite,
           class_name: "Invite",
@@ -20,6 +23,10 @@ class User < ApplicationRecord
   has_many :collections, dependent: :destroy
   has_many :reviews, dependent: :destroy
   has_many :posts, dependent: :destroy
+  has_many :comments, dependent: :destroy
+  has_many :post_reactions, dependent: :destroy
+  has_many :comment_likes, dependent: :destroy
+  has_many :post_reports, dependent: :destroy
 
   has_many :suggested_relations,
            class_name: "GameRelation",
@@ -60,6 +67,19 @@ class User < ApplicationRecord
       where(conditions).find_by(email: login.downcase)
     else
       where(conditions).find_by(username: login)
+    end
+  end
+  private
+
+  def acceptable_avatar_image
+    return unless avatar_image.attached?
+
+    unless %w[image/jpeg image/png image/webp].include?(avatar_image.blob.content_type)
+      errors.add(:avatar_image, "Выберите JPG, PNG или WEBP")
+    end
+
+    if avatar_image.blob.byte_size > 5.megabytes
+      errors.add(:avatar_image, "Размер аватарки не должен превышать 5 МБ")
     end
   end
 end

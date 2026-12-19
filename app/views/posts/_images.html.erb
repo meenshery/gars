@@ -1,0 +1,18 @@
+<% sources = post_image_sources(post) %>
+
+<% if sources.any? %>
+  <% variant = case sources.size
+    when 1 then "single"
+    when 2 then "double"
+    when 3 then "triple"
+    else "multiple"
+    end %>
+
+  <div class="A_PostMedia A_PostMedia--<%= variant %>">
+    <% sources.each do |source| %>
+      <%= link_to source, class: "Q_PostMediaItem", target: "_blank", rel: "noopener" do %>
+        <%= image_tag source, alt: "Изображение публикации", loading: "lazy" %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>
