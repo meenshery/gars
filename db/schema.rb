@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_19_140552) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_203242) do
   create_table "access_requests", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email", null: false
@@ -240,6 +240,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_19_140552) do
     t.index ["token"], name: "index_invites_on_token", unique: true
   end
 
+  create_table "moderation_actions", force: :cascade do |t|
+    t.text "comment", default: "", null: false
+    t.datetime "created_at", null: false
+    t.integer "moderator_id", null: false
+    t.bigint "post_id", null: false
+    t.string "reason", null: false
+    t.datetime "updated_at", null: false
+    t.index ["moderator_id"], name: "index_moderation_actions_on_moderator_id"
+    t.index ["post_id"], name: "index_moderation_actions_on_post_id"
+  end
+
   create_table "modes", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "description"
@@ -426,6 +437,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_19_140552) do
 
   create_table "users", force: :cascade do |t|
     t.string "avatar"
+    t.string "avatar_character"
+    t.string "avatar_color"
     t.datetime "created_at", null: false
     t.string "email", null: false
     t.string "encrypted_password", default: "", null: false
@@ -468,6 +481,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_19_140552) do
   add_foreign_key "invites", "access_requests"
   add_foreign_key "invites", "users", column: "invitee_id"
   add_foreign_key "invites", "users", column: "inviter_id"
+  add_foreign_key "moderation_actions", "users", column: "moderator_id"
   add_foreign_key "offers", "games"
   add_foreign_key "offers", "stores"
   add_foreign_key "post_reactions", "posts"

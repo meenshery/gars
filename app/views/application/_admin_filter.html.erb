@@ -1,0 +1,53 @@
+<% selected = params[param_name].to_s %>
+<% selected_label = options.find { |label, value| value.to_s == selected }&.first %>
+
+<details
+  class="M_CatalogFilter"
+  data-admin-filters-target="filter"
+  data-action="toggle->admin-filters#toggle"
+>
+  <summary class="A_AdminTab A_AdminTab--filter <%= "is-selected" if selected.present? %>">
+    <span><%= selected_label || title %></span>
+
+    <%= image_tag "icons/arrow-unwrap.svg",
+      class: "Q_CatalogFilterArrow",
+      alt: "" %>
+  </summary>
+
+  <div class="C_CatalogFilterMenu C_AdminFilterMenu">
+    <% if local_assigns[:searchable] %>
+      <input
+        type="search"
+        class="A_AdminFilterSearch"
+        placeholder="Поиск автора..."
+        aria-label="Поиск автора"
+        autocomplete="off"
+        data-action="input->admin-filters#search"
+      >
+    <% end %>
+
+    <div class="W_CatalogFilterOptions">
+      <% [[title == "Автор" ? "Все авторы" : "Все", ""]].concat(options).each_with_index do |(label, value), index| %>
+        <label
+          class="M_CatalogFilterOption"
+          data-admin-filter-option="<%= label.to_s.downcase %>"
+          data-admin-filter-all="<%= value.blank? %>"
+        >
+          <%= radio_button_tag param_name,
+            value,
+            selected == value.to_s,
+            id: "admin_#{param_name}_#{index}",
+            class: "A_CatalogFilterCheckbox" %>
+
+          <span class="A_CatalogFilterOption">
+            <%= label %>
+          </span>
+        </label>
+      <% end %>
+    </div>
+
+    <button type="submit" class="A_CatalogFilterApply">
+      Применить
+    </button>
+  </div>
+</details>

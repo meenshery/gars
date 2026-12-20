@@ -13,22 +13,47 @@ module PostsHelper
   end
 
   def media_avatar_source(user, size: 96)
-    avatar = user.avatar_image
-
-    if avatar.attached?
-      return url_for(avatar) unless avatar.variable?
-
-      return url_for(
-        avatar.variant(
-          resize_to_fill: [size, size],
-          format: :webp
-        )
+    if AvatarPreset.valid?(
+      user.avatar_color,
+      user.avatar_character
+    )
+      return constructed_avatar_path(
+        color: user.avatar_color,
+        character: user.avatar_character,
+        format: :svg
       )
     end
 
-    image_path(user.avatar.presence || "profile/avatar_default.webp")
+    if user.admin?
+      avatar = user.avatar_image
+
+      if avatar.attached?
+        return url_for(avatar) unless avatar.variable?
+
+        return url_for(
+          avatar.variant(
+            resize_to_fill: [size, size],
+            format: :webp
+          )
+        )
+      end
+
+      return image_path(
+        user.avatar.presence || "profile/avatar_default.webp"
+      )
+    end
+
+    constructed_avatar_path(
+      color: "default",
+      character: "none",
+      format: :svg
+    )
   rescue Propshaft::MissingAssetError
-    image_path("profile/avatar_default.webp")
+    constructed_avatar_path(
+      color: "default",
+      character: "none",
+      format: :svg
+    )
   end
 
   def media_post_time(time)

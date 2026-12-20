@@ -16,7 +16,13 @@
       action: "submit->media-composer#submit"
     } do |form| %>
 
+    <% if local_assigns[:profile_section].present? %>
+      <%= hidden_field_tag :from, "profile" %>
+      <%= hidden_field_tag :section, profile_section %>
+    <% end %>
+
     <header class="W_ComposerHeader">
+
       <%= link_to "Отмена",
         cancel_path,
         class: "A_ComposerCancel",
@@ -27,10 +33,15 @@
       </h2>
 
       <% unless post.already_published? %>
+
         <details class="M_ComposerSettings"
           data-controller="media-menu"
           data-media-composer-target="settings"
-          data-action="click@window->media-menu#outside keydown.esc@window->media-menu#escape turbo:before-cache@document->media-menu#close">
+          data-action="
+            click@window->media-menu#outside
+            keydown.esc@window->media-menu#escape
+            turbo:before-cache@document->media-menu#close
+          ">
 
           <summary class="A_ComposerSettings A_ComposerSettingsButton"
             aria-label="Настройки публикации">
@@ -40,21 +51,25 @@
               alt: "",
               width: 18,
               height: 18 %>
+
           </summary>
 
           <div class="C_ComposerSchedule"
             data-media-composer-target="schedulePanel">
 
             <label class="M_ComposerScheduleToggle">
+
               <span>Запланировать</span>
 
               <input type="checkbox"
                 <%= "checked" if schedule_enabled %>
                 data-media-composer-target="scheduleToggle"
                 data-action="change->media-composer#setSchedule">
+
             </label>
 
             <label class="M_ComposerScheduleField">
+
               <span>Дата</span>
 
               <input type="date"
@@ -63,9 +78,11 @@
                 <%= "disabled" unless schedule_enabled %>
                 data-media-composer-target="scheduleDate"
                 data-action="input->media-composer#setSchedule">
+
             </label>
 
             <label class="M_ComposerScheduleField">
+
               <span>Время (МСК)</span>
 
               <input type="time"
@@ -75,6 +92,7 @@
                 <%= "disabled" unless schedule_enabled %>
                 data-media-composer-target="scheduleTime"
                 data-action="input->media-composer#setSchedule">
+
             </label>
 
             <%= form.hidden_field :scheduled_at,
@@ -86,22 +104,31 @@
               role="alert"
               hidden>
             </p>
+
           </div>
+
         </details>
+
       <% end %>
+
     </header>
 
     <% if post.errors.any? %>
+
       <ul class="M_FormErrors A_Text--error" role="alert">
+
         <% post.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
 
         <li>Новые изображения потребуется выбрать повторно.</li>
+
       </ul>
+
     <% end %>
 
     <div class="W_ComposerContent">
+
       <%= image_tag media_avatar_source(current_user),
         class: "A_UserIcon A_UserIcon--large",
         alt: "",
@@ -109,7 +136,9 @@
         height: 40 %>
 
       <div class="W_ComposerFields">
+
         <div class="W_ComposerUserAndTopic">
+
           <span class="A_Text"><%= current_user.username %></span>
           <span class="A_PostDate" aria-hidden="true">&gt;</span>
 
@@ -141,6 +170,7 @@
               hidden>
 
               <% Post::CATEGORIES.each do |category| %>
+
                 <button type="button"
                   class="A_ComposerTopicOption"
                   role="option"
@@ -150,10 +180,15 @@
                   data-action="click->media-composer#chooseTopic keydown->media-composer#topicOptionKeydown">
 
                   <%= category %>
+
                 </button>
+
               <% end %>
+
             </div>
+
           </div>
+
         </div>
 
         <%= form.text_area :body,
@@ -164,6 +199,7 @@
           required: true %>
 
         <div class="W_ComposerAttachments">
+
           <%= form.file_field :images,
             multiple: true,
             accept: "image/jpeg,image/png,image/webp",
@@ -186,15 +222,21 @@
               alt: "",
               width: 20,
               height: 20 %>
+
           </button>
 
           <% if post.images.attachments.any?(&:persisted?) %>
+
             <div class="C_PostUploadPreviews">
+
               <% post.images.attachments.select(&:persisted?).each do |image| %>
+
                 <div class="M_PostUploadPreview">
+
                   <%= image_tag image, alt: "" %>
 
                   <label class="A_PostImageDeleteLabel">
+
                     <%= check_box_tag "post[remove_image_ids][]",
                       image.id,
                       false,
@@ -202,10 +244,15 @@
                       data: { media_composer_target: "existingImage" } %>
 
                     Удалить
+
                   </label>
+
                 </div>
+
               <% end %>
+
             </div>
+
           <% end %>
 
           <div class="C_PostUploadPreviews"
@@ -214,12 +261,17 @@
 
           <p class="A_Text A_Text--error"
             role="status"
-            data-media-composer-target="fileMessage"></p>
+            data-media-composer-target="fileMessage">
+          </p>
+
         </div>
+
       </div>
+
     </div>
 
     <div class="W_ComposerActions">
+
       <%= form.button schedule_enabled ? "Запланировать" : submit_label,
         type: :submit,
         class: "A_Button A_Button--media",
@@ -227,6 +279,9 @@
           media_composer_target: "submitButton",
           default_label: submit_label
         } %>
+
     </div>
+
   <% end %>
+
 </dialog>

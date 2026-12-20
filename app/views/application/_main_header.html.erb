@@ -2,22 +2,58 @@
 
 <header class="M_Header C_Header">
   <% if local_assigns[:back] %>
-    <%= link_to about_path, class: "A_BackLink", data: { controller: "back", action: "click->back#go" }, aria: { label: "Назад" } do %>
-      <span class="Q_BackIcon" style="--back-icon: url('<%= image_path("icons/arrow-back.svg") %>');" aria-hidden="true"></span>
+    <%= link_to about_path,
+      class: "A_BackLink",
+      data: {
+        controller: "back",
+        action: "click->back#go"
+      },
+      aria: { label: "Назад" } do %>
+
+      <span
+        class="Q_BackIcon"
+        style="--back-icon: url('<%= image_path("icons/arrow-back.svg") %>');"
+        aria-hidden="true"
+      ></span>
     <% end %>
   <% else %>
-    <%= link_to about_path, class: "A_LogoLink", aria: { label: "На главную" } do %>
+    <%= link_to about_path,
+      class: "A_LogoLink",
+      aria: { label: "На главную" } do %>
+
       <%= render "application/logo" %>
     <% end %>
   <% end %>
 
   <nav class="W_Navbar" aria-label="Основная навигация">
-    <%= link_to "Главная", about_path, class: "A_NavLink", aria: { current: ("page" if current_page?(about_path)) } %>
-    <%= link_to "Каталог", games_path, class: "A_NavLink", aria: { current: ("page" if controller_name == "games") } %>
-    <%= link_to "Медиа", posts_path, class: "A_NavLink", aria: { current: ("page" if controller_name == "posts") } %>
+    <%= link_to "Главная",
+      about_path,
+      class: "A_NavLink",
+      aria: { current: ("page" if current_page?(about_path)) } %>
 
-    <%= link_to account_destination, class: "A_ProfileLink", aria: { label: "Аккаунт", current: ("page" if user_signed_in? && current_page?(profile_path)) } do %>
-      <span class="Q_ProfileIcon" style="--profile-icon: url('<%= image_path("icons/user.svg") %>');" aria-hidden="true"></span>
+    <%= link_to "Каталог",
+      games_path,
+      class: "A_NavLink",
+      aria: { current: ("page" if controller_path == "games") } %>
+
+    <%= link_to "Медиа",
+      posts_path,
+      class: "A_NavLink",
+      aria: { current: ("page" if controller_path == "posts") } %>
+
+    <%= link_to account_destination,
+      class: "A_ProfileLink",
+      aria: {
+        label: "Аккаунт",
+        current: ("page" if user_signed_in? && current_page?(profile_path))
+      } do %>
+
+      <span
+        class="Q_ProfileIcon"
+        style="--profile-icon: url('<%= image_path("icons/user.svg") %>');"
+        aria-hidden="true"
+      ></span>
+
     <% end %>
   </nav>
 </header>

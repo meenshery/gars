@@ -685,3 +685,151 @@
 .M_GameOfTheWeek.is-open {
   transform: translateX(0);
 }
+
+.M_AdminSearch {
+  height: 52px;
+  min-height: 52px;
+}
+
+.M_AdminPostPreview,
+.M_AdminUserPreview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.M_AdminActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2);
+}
+
+/* Removal form */
+
+.M_AdminRemoveForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  font: 400 var(--font-size-adds) / var(--line-height-adds) var(--font-ui);
+}
+
+.M_AdminReasonOption {
+  position: relative;
+  cursor: pointer;
+}
+
+.M_AdminReasonOption input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+
+.M_AdminReasonOption span {
+  display: block;
+  padding: 6px var(--space-12);
+  border-radius: var(--radius-20);
+  background: var(--color-background-primary);
+}
+
+.M_AdminReasonOption input:checked + span {
+  background: var(--color-button-secondary);
+}
+
+.M_AdminReasonOption input:focus-visible + span {
+  outline: 2px solid var(--color-button-active);
+}
+
+/* Notifications */
+
+.M_AdminUndo,
+.M_AdminNotice {
+  position: fixed;
+  z-index: 125;
+  inset: auto var(--space-20) var(--space-20);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  min-height: 82px;
+  padding: var(--space-20);
+  border-radius: var(--radius-20);
+  color: var(--color-text-primary);
+  background: var(--color-background-card-default);
+  font: 400 var(--font-size-text) / var(--line-height-text) var(--font-ui);
+}
+
+.M_AdminNotice {
+  z-index: 124;
+  min-height: 62px;
+}
+
+/* Reports */
+
+.M_AdminReport {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+/* Profile */
+
+.S_Profile .M_ProfileIntro {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.S_Profile .M_ProfileRename {
+  position: static;
+  flex-shrink: 0;
+}
+
+.M_ProfileRenameForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.M_ProfileRenameForm .A_AdminPill {
+  width: 100%;
+}
+
+.S_Profile .M_ProfileAccountMenu {
+  margin-left: auto;
+}
+
+.S_Profile .M_Post {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Avatar builder */
+
+.M_AvatarBuilderGroup {
+  min-inline-size: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.M_AvatarBuilderGroup > legend {
+  margin-bottom: var(--space-12);
+  padding: 0;
+  color: var(--color-text-primary);
+}

@@ -19,28 +19,53 @@
   </head>
 
   <body>
-    <% if notice.present? %>
-      <p class="A_FlashMessage"><%= notice %></p>
-    <% end %>
-
-    <% if alert.present? %>
-      <p class="A_FlashMessage"><%= alert %></p>
-    <% end %>
-
-    <div class="S_Admin" data-controller="ambient-background">
-      <div class="O_AmbientBackground O_AmbientBackground--fixed"
-           data-ambient-background-target="layer"
-           aria-hidden="true"></div>
-
-      <%= render "application/admin_header" %>
-
-      <div class="W_AdminWorkspace">
-        <%= render "application/admin_sidebar" %>
-
-        <div class="W_AdminContent">
-          <%= yield %>
-        </div>
+    <div
+      class="S_AdminPanel"
+      data-controller="admin-removal"
+      data-action="
+        turbo:before-cache@document->admin-removal#reset
+        turbo:before-visit@document->admin-removal#cancelPending
+        turbo:submit-end->admin-removal#submissionEnded
+        resize@window->admin-removal#reposition
+        scroll@window->admin-removal#reposition
+      "
+    >
+      <div class="W_CatalogHeader">
+        <%= render "application/main_header" %>
       </div>
+
+      <div class="W_AdminPanelContent">
+        <%= render "application/admin_sidebar" %>
+        <%= yield %>
+      </div>
+
+      <%= render "application/admin_undo" %>
+
+      <% if notice.present? || alert.present? %>
+        <div
+          class="M_AdminNotice"
+          role="<%= alert.present? ? "alert" : "status" %>"
+          data-controller="admin-notice"
+        >
+          <div class="W_AdminUndoText">
+            <%= image_tag "icons/special.svg",
+              class: "Q_AdminNoticeIcon",
+              alt: "" %>
+
+            <span><%= alert.presence || notice %></span>
+          </div>
+
+          <button
+            type="button"
+            class="A_AdminPill A_AdminPill--secondary"
+            data-action="admin-notice#close"
+          >
+            Скрыть
+          </button>
+        </div>
+      <% end %>
+
+      <%= render "application/footer" %>
     </div>
   </body>
 </html>

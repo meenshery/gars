@@ -1,41 +1,61 @@
-<% content_for :title, "Заявки на доступ — GARS admin" %>
+<% content_for :title, "Инвайты — GARS admin" %>
 
-<main class="O_AdminAccessRequests">
-  <header class="W_AdminPageHeader">
-    <h1 class="A_Heading A_Heading--h1">Заявки на доступ</h1>
-    <p class="A_Text A_Text--adds A_Text--muted">
-      Всего: <%= @access_requests.size %>
-    </p>
-  </header>
+<main class="O_AdminPanelPage">
+  <h1 class="Q_VisuallyHidden">Инвайты</h1>
 
-  <section class="O_AdminTable">
-    <% if @access_requests.any? %>
-      <table class="C_AdminListTable">
+  <% if @access_requests.any? %>
+    <div class="W_AdminTable">
+      <table class="C_AdminPanelTable C_AdminPanelTable--invites">
+        <colgroup>
+          <col>
+          <col>
+          <col>
+        </colgroup>
+
         <thead>
           <tr>
-            <th>email</th>
-            <th>дата заявки</th>
-            <th>приглашение</th>
+            <th scope="col">Почта</th>
+            <th scope="col">Дата подачи</th>
+            <th scope="col">Действия</th>
           </tr>
         </thead>
 
         <tbody>
-          <% @access_requests.each do |access_request| %>
+          <% @access_requests.each do |request| %>
+            <% invite = request.invite %>
+
+            <% accepted = @registered_emails.include?(request.email) ||
+              (invite && (invite.token.blank? || invite.invitee_id.present?)) %>
+
             <tr>
-              <td><%= access_request.email %></td>
-              <td>
-                <%= access_request.created_at.strftime("%d.%m.%Y %H:%M") %>
+              <td class="A_AdminEmail">
+                <%= request.email %>
               </td>
-              <td>
-                <% if access_request.invite && access_request.invite.token.blank? %>
-                  Зарегистрировался
+
+              <td class="A_AdminDate" data-label="Дата подачи">
+                <%= admin_date(request.created_at, "%d.%m.%Y %H:%M:%S") %>
+              </td>
+
+              <td class="W_AdminActionCell">
+                <% if accepted %>
+                  <button
+                    type="button"
+                    class="A_AdminPill"
+                    disabled
+                  >
+                    Принята
+                  </button>
                 <% else %>
                   <%= button_to(
-                    access_request.invite ? "Отправить повторно" : "Пригласить",
+                    invite ? "Отправить повторно" : "Отправить приглашение",
                     admin_invites_path,
                     method: :post,
-                    params: { access_request_id: access_request.id },
-                    class: "A_Button"
+                    params: { access_request_id: request.id },
+                    class: class_names(
+                      "A_AdminPill",
+                      "A_AdminPill--repeat": invite.present?
+                    ),
+                    data: { turbo_submits_with: "Отправляем..." }
                   ) %>
                 <% end %>
               </td>
@@ -43,8 +63,8 @@
           <% end %>
         </tbody>
       </table>
-    <% else %>
-      <p class="A_Text">Заявок пока нет</p>
-    <% end %>
-  </section>
+    </div>
+  <% else %>
+    <p class="A_AdminEmpty">Заявок пока нет</p>
+  <% end %>
 </main>

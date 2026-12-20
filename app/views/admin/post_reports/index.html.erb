@@ -1,65 +1,102 @@
-<% content_for :title, "Жалобы — GARS admin" %>
+<% content_for :title, "Модерация — GARS admin" %>
 
-<main class="O_AdminPosts">
-  <header class="W_AdminPageHeader">
-    <h1 class="A_Heading A_Heading--h1">Жалобы</h1>
-  </header>
+<main class="O_AdminPanelPage">
+  <h1 class="Q_VisuallyHidden">Модерация</h1>
 
-  <section class="O_AdminTable">
-    <% if @reports.any? %>
-      <table class="C_PostsTable">
-        <thead>
-          <tr>
-            <th scope="col">Пост</th>
-            <th scope="col">Автор поста</th>
-            <th scope="col">Кто пожаловался</th>
-            <th scope="col">Причина</th>
-            <th scope="col">Дата</th>
-            <th scope="col">Статус</th>
-            <th scope="col">Действия</th>
-          </tr>
-        </thead>
+  <%= form_with url: admin_post_reports_path,
+    method: :get,
+    class: "C_CatalogSearch C_AdminSearch" do |form| %>
 
-        <tbody>
-          <% @reports.each do |report| %>
-            <tr>
-              <td>
-                <%= link_to report.post.title, post_path(report.post) %>
-              </td>
+    <%= render "application/admin_search_field",
+      form: form,
+      placeholder: "Поиск по нику или почте..." %>
 
-              <td><%= report.post.user.username %></td>
-              <td><%= report.user.username %></td>
-              <td><%= report.reason.presence || "Без объяснения" %></td>
+  <% end %>
 
-              <td>
-                <%= report.created_at.in_time_zone(Post::PUBLICATION_ZONE).strftime("%d.%m.%Y %H:%M") %>
-              </td>
+  <% if @reported_posts.any? %>
+    <div class="C_AdminReportedPosts">
+      <% @reported_posts.each do |post, reports| %>
+        <article
+          class="C_Post C_AdminReportedPost"
+          id="<%= dom_id(post) %>"
+          data-admin-removal-row
+        >
+          <header class="W_PublicationHead">
+            <div class="W_PostMainInfo">
+              <div class="M_UserInfo">
+                <%= image_tag media_avatar_source(post.user),
+                  class: "A_UserIcon",
+                  alt: "",
+                  width: 30,
+                  height: 30 %>
 
-              <td>
-                <%= report.resolved_at? ? "Рассмотрена" : "Новая" %>
-              </td>
+                <span class="A_UserName">
+                  <%= post.user.username %>
+                </span>
+              </div>
 
-              <td>
-                <% unless report.resolved_at? %>
-                  <%= button_to "Отметить рассмотренной",
+              <time
+                class="A_PostDate"
+                datetime="<%= (post.published_at || post.created_at).iso8601 %>"
+              >
+                <%= admin_date(post.published_at || post.created_at) %>
+              </time>
+            </div>
+          </header>
+
+          <div class="W_PostContent">
+            <div class="Q_PostText">
+              <%= simple_format(h(post.body)) %>
+            </div>
+
+            <%= render "posts/images", post: post %>
+          </div>
+
+          <div class="W_AdminModerationActions">
+            <details class="M_AdminReports">
+              <summary class="A_AdminTab">
+                Жалобы (<%= reports.size %>)
+              </summary>
+
+              <div class="C_AdminReportsList">
+                <% reports.each do |report| %>
+                  <div class="M_AdminReport">
+                    <span>
+                      <%= report.user.username %> ·
+                      <%= admin_date(report.created_at) %>
+                    </span>
+
+                    <p>
+                      <%= report.reason.presence || "Без объяснения" %>
+                    </p>
+
+                    <%= button_to "Отметить рассмотренной",
                       admin_post_report_path(report),
                       method: :patch,
-                      class: "A_Button" %>
+                      params: { query: params[:query] },
+                      class: "A_AdminPill A_AdminPill--secondary" %>
+                  </div>
                 <% end %>
+              </div>
+            </details>
 
-                <%= button_to "Удалить пост",
-                    admin_post_path(report.post),
-                    method: :delete,
-                    params: { from: "reports" },
-                    class: "A_Button A_Button--secondary",
-                    form: { data: { turbo_confirm: "Удалить пост со всеми комментариями и реакциями?" } } %>
-              </td>
-            </tr>
-          <% end %>
-        </tbody>
-      </table>
-    <% else %>
-      <p class="A_Text">Жалоб пока нет</p>
-    <% end %>
-  </section>
+            <div class="M_AdminActions">
+              <%= render "application/admin_copy_link", post: post %>
+
+              <% if can?(:destroy, post) %>
+                <%= render "application/admin_remove",
+                  record: post,
+                  path: admin_post_path(post),
+                  from: "reports" %>
+              <% end %>
+            </div>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="A_AdminEmpty">
+      <%= params[:query].present? ? "Ничего не найдено" : "Новых жалоб нет" %>
+    </p>
+  <% end %>
 </main>

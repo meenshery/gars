@@ -24,6 +24,12 @@ class Ability
     can :access, :admin
     can [:read, :destroy], Post
     can [:read, :update], PostReport
+    can :read, User
+
+    can :destroy, User do |account|
+      account.id != user.id && !account.admin?
+    end
+
     can :read, Subscription
     can :read, AccessRequest
     can :create, Invite

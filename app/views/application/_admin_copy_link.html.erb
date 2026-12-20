@@ -1,0 +1,24 @@
+<div
+  class="M_CopyPostLink"
+  data-controller="copy-link"
+  data-copy-link-url-value="<%= post_url(post) %>"
+>
+  <button
+    type="button"
+    class="A_AdminIconButton"
+    data-action="copy-link#copy"
+    aria-label="Скопировать ссылку"
+    title="Скопировать ссылку"
+  >
+    <%= image_tag "icons/share.svg",
+      class: "Q_AdminActionIcon",
+      alt: "" %>
+  </button>
+
+  <span
+    class="A_MediaToast"
+    role="status"
+    data-copy-link-target="message"
+    hidden
+  ></span>
+</div>

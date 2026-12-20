@@ -14,11 +14,18 @@ Rails.application.routes.draw do
   devise_for :users
 
   resource :profile, only: %i[show update]
+  resource :avatar, only: :update
+
+  get "avatars/:color/:character",
+      to: "avatars#show",
+      as: :constructed_avatar,
+      defaults: { format: :svg }
 
   namespace :admin do
     root "posts#index"
 
     resources :posts, only: %i[index new edit destroy]
+    resources :users, only: %i[index destroy]
     resources :post_reports, only: %i[index update]
     resources :games, only: :index
     resources :subscriptions, only: :index

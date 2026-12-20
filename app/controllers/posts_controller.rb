@@ -1,5 +1,6 @@
 class PostsController < ApplicationController
   include MediaNavigation
+  include ProfileContent
 
   before_action :authenticate_user!, except: %i[index show]
   before_action :set_post, only: %i[show edit update destroy]
@@ -26,7 +27,11 @@ class PostsController < ApplicationController
 
     authorize! :create, @post
 
-    load_feed
+    if profile_request?
+      render_profile_editor
+    else
+      load_feed
+    end
   end
 
   def create
@@ -37,9 +42,17 @@ class PostsController < ApplicationController
     assign_post_attributes
 
     if @post.save
-      if @post.scheduled?
-        redirect_to profile_path,
-          notice: "Пост запланирован",
+      if profile_request?
+        message = @post.scheduled? ? "Пост запланирован" : "Пост опубликован"
+
+        profile_redirect(
+          message,
+          close_editor: true
+        )
+      elsif @post.scheduled?
+        flash[:profile_notice] = "Пост запланирован"
+
+        redirect_to profile_path(section: "scheduled"),
           status: :see_other
       else
         redirect_to posts_path(anchor: "post_#{@post.id}"),
@@ -47,47 +60,112 @@ class PostsController < ApplicationController
           status: :see_other
       end
     else
-      load_feed
+      if profile_request?
+        render_profile_editor(status: :unprocessable_entity)
+      else
+        load_feed
 
-      render :new, status: :unprocessable_entity
+        render :new, status: :unprocessable_entity
+      end
     end
   end
 
   def edit
     authorize! :update, @post
 
-    load_feed
+    if profile_request?
+      ensure_profile_owner!
+
+      render_profile_editor
+    else
+      load_feed
+    end
   end
 
   def update
     authorize! :update, @post
 
+    ensure_profile_owner! if profile_request?
+
     assign_post_attributes
 
     if @post.save
-      destination = @post.scheduled? ? profile_path : post_path(@post)
+      if profile_request?
+        profile_redirect(
+          "Пост сохранён",
+          close_editor: true
+        )
+      elsif @post.scheduled?
+        flash[:profile_notice] = "Пост сохранён"
 
-      redirect_to destination,
-        notice: "Пост сохранён",
-        status: :see_other
+        redirect_to profile_path(section: "scheduled"),
+          status: :see_other
+      else
+        redirect_to post_path(@post),
+          notice: "Пост сохранён",
+          status: :see_other
+      end
     else
-      load_feed
+      if profile_request?
+        render_profile_editor(status: :unprocessable_entity)
+      else
+        load_feed
 
-      render :edit, status: :unprocessable_entity
+        render :edit, status: :unprocessable_entity
+      end
     end
   end
 
   def destroy
     authorize! :destroy, @post
 
+    ensure_profile_owner! if profile_request?
+
     @post.destroy!
 
-    redirect_to posts_path(media_feed_filters.except(:open_post)),
-      notice: "Пост удалён",
-      status: :see_other
+    if profile_request?
+      profile_redirect("Пост удалён")
+    else
+      redirect_to posts_path(media_feed_filters.except(:open_post)),
+        notice: "Пост удалён",
+        status: :see_other
+    end
   end
 
   private
+
+  def profile_request?
+    params[:from] == "profile"
+  end
+
+  def ensure_profile_owner!
+    unless @post.user_id == current_user.id
+      raise CanCan::AccessDenied
+    end
+  end
+
+  def render_profile_editor(status: :ok)
+    respond_to do |format|
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.update(
+          "profile_editor",
+          partial: "application/profile_editor",
+          locals: {
+            post: @post,
+            section: profile_section
+          }
+        ), status: status
+      end
+
+      format.html do
+        load_profile_content
+
+        @profile_editor_post = @post
+
+        render "profiles/show", status: status
+      end
+    end
+  end
 
   def load_feed
     filters = media_feed_filters

@@ -1,0 +1,21 @@
+<div class="M_CatalogSearch M_AdminSearch">
+  <%= form.button type: :submit,
+    name: nil,
+    class: "A_CatalogSearchButton",
+    aria: { label: "Найти" } do %>
+
+    <%= image_tag "icons/search.svg",
+      class: "Q_SearchIcon",
+      alt: "" %>
+
+  <% end %>
+
+  <%= form.search_field :query,
+    value: params[:query],
+    class: "A_CatalogSearchInput",
+    placeholder: placeholder,
+    autocomplete: "off",
+    aria: { label: placeholder } %>
+
+  <%= render "application/field_submit", label: "Найти" %>
+</div>

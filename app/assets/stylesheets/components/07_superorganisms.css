@@ -88,3 +88,47 @@
   font-family: var(--font-ui);
   background: var(--color-background-primary);
 }
+
+.S_AdminPanel {
+  --color-admin-danger: #ff1c28;
+  --color-admin-published: #36562a;
+  --color-admin-draft: #414141;
+  --color-admin-review: #7b500f;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  width: 100%;
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  background: var(--color-background-primary);
+}
+
+.S_AdminPanel [hidden] {
+  display: none !important;
+}
+
+/* Profile */
+
+.S_Profile {
+  --color-admin-danger: #ff1c28;
+  --color-admin-published: #36562a;
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  background: var(--color-background-primary);
+}
+
+.S_Profile > .C_Footer {
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+.S_Profile [hidden] {
+  display: none !important;
+}

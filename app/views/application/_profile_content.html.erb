@@ -1,0 +1,286 @@
+<%= turbo_frame_tag "profile_content",
+  class: "W_ProfileRegion",
+  data: {
+    controller: "admin-removal",
+    action: "
+      turbo:before-cache@document->admin-removal#reset
+      turbo:before-visit@document->admin-removal#cancelPending
+      turbo:before-frame-render->admin-removal#reset
+      turbo:submit-end->admin-removal#submissionEnded
+    "
+  } do %>
+
+  <section class="O_Profile" aria-labelledby="profile-title">
+
+    <div class="C_Profile">
+
+      <%= render "application/profile_avatar",
+        user: current_user %>
+
+      <div class="W_ProfileInfo">
+
+        <header class="M_ProfileIntro">
+
+          <h1 class="A_ProfileTitle" id="profile-title">
+            <%= current_user.username %>
+          </h1>
+
+          <details class="M_CatalogFilter M_MediaMenu M_ProfileRename"
+            data-controller="media-menu"
+            data-action="
+              click@window->media-menu#outside
+              keydown.esc@window->media-menu#escape
+              turbo:before-cache@document->media-menu#close
+            ">
+
+            <summary class="A_ProfileEditButton"
+              aria-label="Изменить ник">
+
+              <span class="Q_ProfileEditIcon"
+                style="--profile-edit-icon: url('<%= image_path("icons/edit.svg") %>');"
+                aria-hidden="true">
+              </span>
+
+            </summary>
+
+            <div class="C_CatalogFilterMenu C_ProfileRenameMenu">
+
+              <%= form_with model: current_user,
+                url: profile_path,
+                method: :patch,
+                class: "M_ProfileRenameForm" do |form| %>
+
+                <%= hidden_field_tag :profile_action, "rename" %>
+                <%= hidden_field_tag :section, @section %>
+
+                <%= form.label :username, "Новый ник",
+                  class: "A_Text" %>
+
+                <%= form.text_field :username,
+                  class: "A_AdminFilterSearch",
+                  required: true,
+                  autocomplete: "username" %>
+
+                <%= form.submit "Сохранить",
+                  class: "A_AdminPill" %>
+
+              <% end %>
+
+            </div>
+
+          </details>
+
+        </header>
+
+        <div class="W_ProfileActions">
+
+          <%= render "application/avatar_builder",
+            user: current_user,
+            section: @section %>
+
+          <details class="M_CatalogFilter M_MediaMenu M_ProfileAccountMenu"
+            data-controller="media-menu"
+            data-action="
+              click@window->media-menu#outside
+              keydown.esc@window->media-menu#escape
+              turbo:before-cache@document->media-menu#close
+            ">
+
+            <summary class="A_RoundButton"
+              aria-label="Действия с аккаунтом">
+
+              <span aria-hidden="true">···</span>
+
+            </summary>
+
+            <div class="C_CatalogFilterMenu C_MediaMenu">
+
+              <% if current_user.admin? %>
+
+                <%= link_to "Перейти в админку",
+                  admin_root_path,
+                  class: "A_CatalogFilterOption A_MediaMenuOption",
+                  data: { turbo_frame: "_top" } %>
+
+              <% end %>
+
+              <%= button_to "Выйти из аккаунта",
+                destroy_user_session_path,
+                method: :delete,
+                class: "A_CatalogFilterOption A_MediaMenuOption",
+                form: {
+                  data: { turbo_frame: "_top" }
+                } %>
+
+            </div>
+
+          </details>
+
+        </div>
+
+      </div>
+
+      <nav class="C_AdminTabs C_ProfileTabs"
+        aria-label="Разделы профиля">
+
+        <%= link_to "Избранное",
+          profile_path(section: "favorites"),
+          class: "A_AdminTab",
+          aria: { current: ("page" if @section == "favorites") },
+          data: { turbo_action: "advance" } %>
+
+        <%= link_to "Мои посты",
+          profile_path(section: "posts"),
+          class: "A_AdminTab",
+          aria: { current: ("page" if @section == "posts") },
+          data: { turbo_action: "advance" } %>
+
+        <%= link_to "Запланированные посты",
+          profile_path(section: "scheduled"),
+          class: "A_AdminTab",
+          aria: { current: ("page" if @section == "scheduled") },
+          data: { turbo_action: "advance" } %>
+
+      </nav>
+
+    </div>
+
+    <% if @section == "favorites" %>
+
+      <% if @favorite_games.any? %>
+
+        <div class="C_ProfileFavoriteGames">
+
+          <% @favorite_games.each do |game| %>
+
+            <article class="M_Post" id="<%= dom_id(game) %>">
+
+              <%= link_to "",
+                game_path(game),
+                class: "A_GameCardLink",
+                aria: { label: game.title },
+                data: { turbo_frame: "_top" } %>
+
+              <div class="A_GameCoverLink">
+
+                <% if game.catalog_cover_path.present? %>
+
+                  <%= image_tag game.catalog_cover_path,
+                    class: "Q_GameCover",
+                    alt: "",
+                    loading: "lazy" %>
+
+                <% else %>
+
+                  <div class="Q_GameCover Q_GameCover--empty"
+                    aria-hidden="true">
+                  </div>
+
+                <% end %>
+
+              </div>
+
+              <h2 class="A_GameName">
+                <%= game.title %>
+              </h2>
+
+            </article>
+
+          <% end %>
+
+        </div>
+
+      <% else %>
+
+        <div class="M_FoundNothing">
+
+          <p>В избранном пока нет игр</p>
+
+          <%= link_to "Перейти в каталог",
+            games_path,
+            class: "A_Button A_Button--catalog",
+            data: { turbo_frame: "_top" } %>
+
+        </div>
+
+      <% end %>
+
+    <% elsif @section == "posts" || @section == "scheduled" %>
+
+      <%= render "application/profile_posts",
+        posts: @posts,
+        scheduled: @section == "scheduled" %>
+
+    <% end %>
+
+  </section>
+
+  <% if @section == "posts" %>
+
+    <%= link_to new_post_path(from: "profile", section: @section),
+      class: "A_MediaCreateButton",
+      aria: { label: "Создать пост" },
+      data: {
+        turbo_stream: true,
+        turbo_frame: "_top"
+      } do %>
+
+      <span aria-hidden="true">+</span>
+
+    <% end %>
+
+  <% end %>
+
+  <%= render "application/admin_undo" %>
+
+  <% if flash[:profile_notice].present? || flash[:profile_alert].present? %>
+
+    <div class="M_AdminNotice"
+      role="<%= flash[:profile_alert].present? ? "alert" : "status" %>"
+      data-controller="admin-notice"
+      data-admin-notice-duration-value="<%= flash[:profile_undo_token].present? ? 10000 : 3000 %>"
+      data-action="turbo:before-cache@document->admin-notice#close">
+
+      <div class="W_AdminUndoText">
+
+        <%= image_tag "icons/special.svg",
+          class: "Q_AdminNoticeIcon",
+          width: 24,
+          height: 24,
+          alt: "" %>
+
+        <span>
+          <%= flash[:profile_alert].presence || flash[:profile_notice] %>
+        </span>
+
+      </div>
+
+      <div class="W_AdminUndoActions">
+
+        <button type="button"
+          class="A_AdminPill A_AdminPill--secondary"
+          data-action="admin-notice#close">
+          Скрыть
+        </button>
+
+        <% if flash[:profile_undo_token].present? %>
+
+          <%= button_to "Отменить",
+            profile_path,
+            method: :patch,
+            params: {
+              profile_action: "undo_username",
+              undo_token: flash[:profile_undo_token],
+              section: @section
+            },
+            class: "A_AdminPill" %>
+
+        <% end %>
+
+      </div>
+
+    </div>
+
+  <% end %>
+
+<% end %>

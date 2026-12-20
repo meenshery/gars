@@ -1,104 +1,113 @@
 <% content_for :title, "Посты — GARS admin" %>
-<% status_labels = { "draft" => "черновик", "review" => "на проверке", "published" => "опубликовано", "scheduled" => "запланировано" } %>
-<% filters_active = params[:query].present? || params[:category].present? || params[:status].present? || params[:author_id].present? %>
+<% labels = admin_post_status_labels %>
+<% filters_active = admin_search_params.any? %>
 
-<main class="O_AdminPosts">
-  <header class="W_AdminPageHeader">
-    <h1 class="A_Heading A_Heading--h1">Посты</h1>
+<main class="O_AdminPanelPage">
+  <h1 class="Q_VisuallyHidden">Посты</h1>
 
-    <%= link_to "Создать пост", new_admin_post_path, class: "A_Button" %>
-  </header>
+  <%= form_with url: admin_posts_path,
+    method: :get,
+    class: "C_CatalogSearch C_AdminSearch",
+    data: {
+      controller: "admin-filters",
+      action: "click@window->admin-filters#closeOutside keydown.esc@window->admin-filters#close turbo:before-cache@document->admin-filters#closeAll"
+    } do |form| %>
 
-  <%= form_with url: admin_posts_path, method: :get, class: "W_AdminFilters", html: { style: "--select-arrow: url('#{asset_path("icons/arrow-unwrap.svg")}');" } do |form| %>
-    <div class="M_Input M_Input--search">
-      <%= image_tag "icons/search.svg", class: "Q_IconIntoButton Q_IconIntoButton--search", alt: "" %>
+    <%= render "application/admin_search_field",
+      form: form,
+      placeholder: "Поиск по названию..." %>
 
-      <%= form.search_field :query,
-          value: params[:query],
-          class: "A_Input A_Input--search",
-          placeholder: "поиск по названию...",
-          aria: { label: "Поиск постов по названию" } %>
+    <div class="W_CatalogFilters">
+      <%= render "application/admin_filter",
+        title: "Категория",
+        param_name: :category,
+        options: @categories.map { |category| [category, category] } %>
 
-      <%= button_tag type: :submit, class: "A_ButtonInField A_ButtonInField--search", aria: { label: "Применить поиск и фильтры" }, title: "Применить поиск и фильтры" do %>
-        <%= image_tag "icons/submit.svg", alt: "" %>
+      <%= render "application/admin_filter",
+        title: "Статус",
+        param_name: :status,
+        options: labels.map { |value, label| [label, value] } %>
+
+      <%= render "application/admin_filter",
+        title: "Автор",
+        param_name: :author_id,
+        options: @authors.map { |author| [author.username, author.id] },
+        searchable: true %>
+
+      <% if filters_active %>
+        <%= link_to "Сбросить",
+          admin_posts_path,
+          class: "A_CatalogReset" %>
       <% end %>
     </div>
-
-    <%= form.select :category,
-        options_for_select(@categories, params[:category]),
-        { include_blank: "категория" },
-        class: "A_Select",
-        aria: { label: "Категория поста" } %>
-
-    <%= form.select :status,
-        options_for_select(status_labels.map { |value, label| [label, value] }, params[:status]),
-        { include_blank: "статус" },
-        class: "A_Select",
-        aria: { label: "Статус поста" } %>
-
-    <%= form.collection_select :author_id,
-        @authors,
-        :id,
-        :username,
-        { selected: params[:author_id], include_blank: "автор" },
-        class: "A_Select",
-        aria: { label: "Автор поста" } %>
-
-    <% if filters_active %>
-      <%= link_to "Сбросить", admin_posts_path, class: "A_Text A_Text--adds A_TextAccent" %>
-    <% end %>
   <% end %>
 
-  <section class="O_AdminTable" aria-label="Список постов">
-    <% if @posts.any? %>
-      <table class="C_PostsTable">
+  <% if @posts.any? %>
+    <div class="W_AdminTable">
+      <table class="C_AdminPanelTable C_AdminPanelTable--posts">
+        <colgroup>
+          <col>
+          <col>
+          <col>
+          <col>
+        </colgroup>
+
         <thead>
           <tr>
-            <th scope="col">пост</th>
-            <th scope="col">статус</th>
-            <th scope="col">дата</th>
-            <th scope="col">действия</th>
+            <th scope="col">Пост</th>
+            <th scope="col">Статус</th>
+            <th scope="col">Дата</th>
+            <th scope="col">Действия</th>
           </tr>
         </thead>
 
         <tbody>
           <% @posts.each do |post| %>
-            <% cover_source = admin_post_cover_source(post) %>
-            <% display_status = post.scheduled? ? "scheduled" : post.status %>
+            <% status = admin_post_status(post) %>
+            <% cover = admin_post_thumbnail(post) %>
 
-            <tr>
-              <td>
-                <div class="M_PostPreview">
-                  <% if cover_source.present? %>
-                    <%= image_tag cover_source, class: "Q_PostCover", alt: "" %>
+            <tr data-admin-removal-row>
+              <td class="W_AdminPostCell">
+                <div class="M_AdminPostPreview">
+                  <% if cover.present? %>
+                    <%= image_tag cover,
+                      class: "Q_AdminThumbnail",
+                      width: 56,
+                      height: 56,
+                      alt: "",
+                      loading: "lazy" %>
                   <% else %>
-                    <span class="Q_PostCover Q_PostCover--empty" aria-hidden="true"></span>
+                    <span
+                      class="Q_AdminThumbnail Q_AdminThumbnail--empty"
+                      aria-hidden="true"
+                    ></span>
                   <% end %>
 
-                  <%= link_to post.title, post_path(post), class: "A_PostTitle" %>
+                  <%= link_to post.body.to_s.squish.presence || post.title,
+                    post_path(post),
+                    class: "A_AdminPostExcerpt",
+                    title: post.title %>
                 </div>
               </td>
 
-              <td>
-                <span class="A_Status A_Status--<%= display_status %>">
-                  <%= status_labels.fetch(display_status, display_status) %>
+              <td data-label="Статус">
+                <span class="A_AdminStatus A_AdminStatus--<%= status %>">
+                  <%= labels.fetch(status, status) %>
                 </span>
               </td>
 
-              <td>
-                <%= (post.published_at || post.created_at).in_time_zone(Post::PUBLICATION_ZONE).strftime("%d.%m.%Y %H:%M") %>
+              <td class="A_AdminDate" data-label="Дата">
+                <%= admin_date(post.published_at || post.created_at) %>
               </td>
 
-              <td>
-                <div class="M_PostActions">
-                  <% if can? :update, post %>
-                    <%= link_to edit_admin_post_path(post), class: "A_Button A_Button--secondary A_Button--icon", aria: { label: "Редактировать пост «#{post.title}»" }, title: "Редактировать" do %>
-                      <%= image_tag "icons/edit.svg", class: "Q_IconIntoButton", alt: "" %>
-                    <% end %>
-                  <% end %>
+              <td class="W_AdminActionCell">
+                <div class="M_AdminActions">
+                  <%= render "application/admin_copy_link", post: post %>
 
-                  <%= button_to admin_post_path(post), method: :delete, class: "A_Button A_Button--secondary A_Button--icon", aria: { label: "Удалить пост «#{post.title}»" }, title: "Удалить", form: { data: { turbo_confirm: "Удалить пост «#{post.title}»?" } } do %>
-                    <%= image_tag "icons/bin.svg", class: "Q_IconIntoButton", alt: "" %>
+                  <% if can?(:destroy, post) %>
+                    <%= render "application/admin_remove",
+                      record: post,
+                      path: admin_post_path(post) %>
                   <% end %>
                 </div>
               </td>
@@ -106,10 +115,11 @@
           <% end %>
         </tbody>
       </table>
-    <% else %>
-      <p class="A_Text">
-        <%= filters_active ? "Посты не найдены" : "Постов пока нет" %>
-      </p>
-    <% end %>
-  </section>
+    </div>
+
+  <% else %>
+    <p class="A_AdminEmpty">
+      <%= filters_active ? "Посты не найдены" : "Постов пока нет" %>
+    </p>
+  <% end %>
 </main>

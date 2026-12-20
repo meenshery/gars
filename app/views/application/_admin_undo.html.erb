@@ -1,0 +1,35 @@
+<div
+  class="M_AdminUndo"
+  role="status"
+  data-admin-removal-target="toast"
+  hidden
+>
+  <div class="W_AdminUndoText">
+    <%= image_tag "icons/special.svg",
+      class: "Q_AdminNoticeIcon",
+      alt: "" %>
+
+    <span>
+      <span data-admin-removal-target="message"></span>.
+      <span data-admin-removal-target="seconds">3</span> с
+    </span>
+  </div>
+
+  <div class="W_AdminUndoActions">
+    <button
+      type="button"
+      class="A_AdminPill A_AdminPill--secondary"
+      data-action="admin-removal#dismiss"
+    >
+      Скрыть
+    </button>
+
+    <button
+      type="button"
+      class="A_AdminPill"
+      data-action="admin-removal#undo"
+    >
+      Вернуть
+    </button>
+  </div>
+</div>

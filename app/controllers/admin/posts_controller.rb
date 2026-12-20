@@ -34,15 +34,53 @@ module Admin
     def destroy
       authorize! :destroy, @post
 
-      @post.destroy!
+      destination = if params[:from] == "reports"
+        admin_post_reports_path(
+          query: params[:query].presence
+        )
+      else
+        admin_posts_path(
+          params.permit(
+            :query,
+            :category,
+            :status,
+            :author_id
+          ).to_h.compact_blank
+        )
+      end
 
-      destination = params[:from] == "reports" ?
-        admin_post_reports_path :
-        admin_posts_path
+      comment = params[:moderation_comment].to_s.strip
+      reason = params[:reason].to_s.presence || "other"
+
+      action = ModerationAction.new(
+        moderator: current_user,
+        post_id: @post.id,
+        reason: reason,
+        comment: comment
+      )
+
+      unless action.valid?
+        return redirect_to destination,
+          alert: "Укажите корректную причину удаления",
+          status: :see_other
+      end
+
+      @post.with_lock do
+        action.save!
+        @post.destroy!
+      end
 
       redirect_to destination,
-                  notice: "Пост удалён",
-                  status: :see_other
+        notice: "Пост удалён",
+        status: :see_other
+
+    rescue ActiveRecord::RecordNotDestroyed,
+           ActiveRecord::RecordInvalid,
+           ActiveRecord::InvalidForeignKey
+
+      redirect_to destination,
+        alert: "Не удалось удалить пост",
+        status: :see_other
     end
 
     private
@@ -50,7 +88,9 @@ module Admin
     def filter_by_category
       return if params[:category].blank?
 
-      @posts = @posts.where(category: params[:category])
+      @posts = @posts.where(
+        category: params[:category]
+      )
     end
 
     def filter_by_status
@@ -59,15 +99,15 @@ module Admin
         @posts = @posts.scheduled
       when "published"
         @posts = @posts.published
-      when "draft", "review"
-        @posts = @posts.where(status: params[:status])
       end
     end
 
     def filter_by_author
       return if params[:author_id].blank?
 
-      @posts = @posts.where(user_id: params[:author_id])
+      @posts = @posts.where(
+        user_id: params[:author_id]
+      )
     end
 
     def filter_by_search
@@ -75,9 +115,12 @@ module Admin
 
       return if query.blank?
 
-      matching_ids = @posts.pluck(:id, :title, :body).filter_map do |id, title, body|
+      matching_ids = @posts
+        .pluck(:id, :title, :body)
+        .filter_map do |id, title, body|
+
         if title.to_s.downcase.include?(query) ||
-            body.to_s.downcase.include?(query)
+           body.to_s.downcase.include?(query)
           id
         end
       end

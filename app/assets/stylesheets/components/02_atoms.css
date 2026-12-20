@@ -543,7 +543,8 @@
   color: inherit;
 }
 
-.A_ProfileLink[aria-current="page"] .Q_ProfileIcon {
+.A_ProfileLink[aria-current="page"] .Q_ProfileIcon,
+.S_AdminPanel .A_ProfileLink .Q_ProfileIcon {
   background-color: var(--color-text-accent-active);
 }
 
@@ -1703,4 +1704,340 @@
 .A_GameOfTheWeekLink:focus-visible {
   outline: 2px solid var(--color-text-accent-active);
   outline-offset: -2px;
+}
+
+/* Navigation */
+
+.A_AdminTab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: fit-content;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 6px var(--space-12);
+  border-radius: var(--radius-20);
+  background: var(--color-background-card-default);
+  color: var(--color-text-primary);
+  font: 400 var(--font-size-adds) / var(--line-height-adds) var(--font-ui);
+  list-style: none;
+  cursor: pointer;
+}
+
+.A_AdminTab::-webkit-details-marker {
+  display: none;
+}
+
+.A_AdminTab:hover,
+.A_AdminIconButton:hover {
+  background: var(--color-background-card-active);
+}
+
+.A_AdminTab[aria-current="page"],
+.A_AdminTab.is-selected {
+  background: var(--color-button-active);
+}
+
+.A_AdminTab--filter > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Action buttons */
+
+.A_AdminIconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--color-text-primary);
+  background: var(--color-background-card-default);
+  cursor: pointer;
+}
+
+.A_AdminIconButton--danger {
+  color: var(--color-admin-danger);
+}
+
+.A_AdminIconButton:disabled {
+  color: var(--color-text-secondary);
+  background: var(--color-background-card-default);
+  cursor: default;
+}
+
+/* Text buttons */
+
+.A_AdminPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  max-width: 100%;
+  padding: 10px var(--space-20);
+  border-radius: 999px;
+  color: var(--color-text-primary);
+  background: var(--color-button-primary);
+  font: 400 var(--font-size-text) / var(--line-height-text) var(--font-ui);
+  text-align: center;
+  cursor: pointer;
+}
+
+.A_AdminPill--secondary {
+  background: var(--color-button-secondary);
+}
+
+.A_AdminPill--repeat {
+  background: var(--color-admin-review);
+}
+
+.A_AdminPill:hover:not(:disabled) {
+  background: var(--color-button-hover);
+}
+
+.A_AdminPill:active:not(:disabled),
+.A_AdminIconButton:active:not(:disabled) {
+  background: var(--color-button-active);
+}
+
+.A_AdminPill:disabled {
+  color: var(--color-text-primary);
+  background: var(--color-button-loading);
+  cursor: default;
+}
+
+.A_AdminTab:focus-visible,
+.A_AdminPill:focus-visible,
+.A_AdminIconButton:focus-visible,
+.A_AdminFilterSearch:focus-visible,
+.A_AdminReasonComment:focus-visible {
+  outline: 2px solid var(--color-button-active);
+  outline-offset: 3px;
+}
+
+/* Statuses */
+
+.A_AdminStatus {
+  display: inline-block;
+  padding: 3px 6px;
+  color: var(--color-text-primary);
+  font: 400 var(--font-size-adds) / var(--line-height-adds) var(--font-ui);
+  white-space: nowrap;
+}
+
+.A_AdminStatus--published {
+  background: var(--color-admin-published);
+}
+
+.A_AdminStatus--draft {
+  background: var(--color-admin-draft);
+}
+
+.A_AdminStatus--review {
+  background: var(--color-admin-review);
+}
+
+.A_AdminStatus--scheduled {
+  background: var(--color-background-card-active);
+}
+
+/* Table content */
+
+.A_AdminPostExcerpt {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow-wrap: anywhere;
+}
+
+.A_AdminPostExcerpt:hover {
+  color: var(--color-text-accent-hover);
+}
+
+.A_AdminDate {
+  white-space: nowrap;
+}
+
+.A_AdminEmail {
+  overflow-wrap: anywhere;
+}
+
+/* Inputs */
+
+.A_AdminFilterSearch,
+.A_AdminReasonComment {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  padding: var(--space-12);
+  border: 0;
+  border-radius: var(--radius-8);
+  color: var(--color-text-primary);
+  background: var(--color-background-card-active);
+  font: 400 var(--font-size-adds) / var(--line-height-adds) var(--font-ui);
+}
+
+.A_AdminReasonComment {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Empty states */
+
+.A_AdminEmpty {
+  padding: var(--space-20) 0;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.A_AdminCopyToast::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: var(--space-2);
+  vertical-align: middle;
+  background: var(--admin-notice-icon) center / contain no-repeat;
+}
+
+/* Profile */
+
+.S_Profile .A_ProfileTitle {
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text-primary);
+  font: 400 var(--font-size-h4) / var(--line-height-h4) var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.A_ProfileEditButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--radius-8);
+  color: var(--color-icons-primary, var(--color-text-primary));
+  background: transparent;
+  list-style: none;
+  cursor: pointer;
+}
+
+.A_ProfileEditButton::-webkit-details-marker {
+  display: none;
+}
+
+.A_ProfileEditButton:hover {
+  color: var(--color-icons-secondary, var(--color-text-secondary));
+}
+
+.A_ProfileEditButton:active {
+  color: var(--color-text-accent-active);
+}
+
+.A_ProfileEditButton:focus-visible {
+  outline: 2px solid var(--color-text-accent-active);
+  outline-offset: 3px;
+}
+
+.S_Profile .A_AdminIconButton:not(.A_AdminIconButton--danger) {
+  color: var(--color-icons-primary, var(--color-text-primary));
+}
+
+.S_Profile .A_ProfileAvatarButton {
+  width: fit-content;
+  min-height: 42px;
+  padding: 10px var(--space-20);
+  border-radius: var(--radius-20);
+}
+
+.S_Profile .A_ProfileAvatarButton:disabled {
+  background: var(--color-button-primary);
+  cursor: default;
+}
+
+.S_Profile .M_ProfileAccountMenu .A_RoundButton {
+  width: 42px;
+  height: 42px;
+}
+
+.S_Profile .A_GameCoverLink {
+  aspect-ratio: 230 / 280;
+}
+
+.S_Profile .A_GameName {
+  margin: 0;
+  font: 400 var(--font-size-text) / var(--line-height-text) var(--font-ui);
+}
+
+/* Profile edit icon */
+
+.S_Profile .A_ProfileEditButton {
+  color: var(--color-icons-secondary, var(--color-text-secondary));
+}
+
+.S_Profile .A_ProfileEditButton:hover {
+  color: var(--color-icons-secondary, var(--color-text-secondary));
+}
+
+.S_Profile .A_ProfileEditButton:active {
+  color: var(--color-text-accent-active);
+}
+
+/* Floating create button */
+
+.SO_Media .A_MediaCreateButton,
+.S_Profile .A_MediaCreateButton {
+  position: sticky;
+  top: auto;
+  right: auto;
+  bottom: var(--space-20);
+  left: auto;
+
+  align-self: flex-end;
+  flex-shrink: 0;
+
+  margin-top: 0;
+  margin-right: var(--space-20);
+  margin-bottom: var(--space-20);
+  margin-left: 0;
+}
+
+/* Avatar builder */
+
+.A_AvatarBuilderChoice {
+  position: relative;
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.A_AvatarBuilderChoice:hover .Q_AvatarBuilderSwatch {
+  outline: 1px solid var(--color-text-secondary);
+  outline-offset: 2px;
+}
+
+.A_AvatarBuilderChoice input:checked + .Q_AvatarBuilderSwatch {
+  outline: 2px solid var(--color-text-accent-active);
+  outline-offset: 2px;
+}
+
+.A_AvatarBuilderChoice input:focus-visible + .Q_AvatarBuilderSwatch {
+  outline: 2px solid var(--color-text-accent-active);
+  outline-offset: 4px;
+}
+
+.A_Button.A_AvatarBuilderSave {
+  align-self: center;
+  min-height: 44px;
+  padding-inline: var(--space-20);
 }

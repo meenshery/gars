@@ -659,3 +659,205 @@
   min-width: 0;
   padding: var(--space-20) var(--space-20) 32px;
 }
+
+.C_AdminTabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.C_AdminSearch {
+  max-width: 724px;
+}
+
+/* Tables */
+
+.C_AdminPanelTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 var(--space-12);
+  table-layout: fixed;
+  font: 400 var(--font-size-adds) / var(--line-height-adds) var(--font-ui);
+  color: var(--color-text-primary);
+}
+
+.C_AdminPanelTable th {
+  padding: 0 0 var(--space-2);
+  text-align: left;
+  font: inherit;
+}
+
+.C_AdminPanelTable td {
+  padding: 0;
+  vertical-align: middle;
+}
+
+.C_AdminPanelTable th:not(:last-child),
+.C_AdminPanelTable td:not(:last-child) {
+  padding-right: var(--space-12);
+}
+
+.C_AdminPanelTable--posts col:nth-child(2) {
+  width: 142px;
+}
+
+.C_AdminPanelTable--posts col:nth-child(3) {
+  width: 100px;
+}
+
+.C_AdminPanelTable--posts col:nth-child(4) {
+  width: 92px;
+}
+
+.C_AdminPanelTable--users col:nth-child(2) {
+  width: 100px;
+}
+
+.C_AdminPanelTable--users col:nth-child(3) {
+  width: 64px;
+}
+
+.C_AdminPanelTable--invites col:nth-child(2) {
+  width: 140px;
+}
+
+.C_AdminPanelTable--invites col:nth-child(3) {
+  width: 224px;
+}
+
+.C_AdminPanelTable--invites {
+  border-spacing: 0 var(--space-20);
+}
+
+/* Dropdowns */
+
+.C_AdminSearch .M_CatalogFilter .C_AdminFilterMenu {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: none;
+}
+
+.C_AdminRemovePanel {
+  position: fixed;
+  inset: auto;
+  width: min(352px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: 0;
+  padding: var(--space-20);
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius-20);
+  background: var(--color-background-card-default);
+  color: var(--color-text-primary);
+  box-shadow: none;
+}
+
+.C_AdminReasonOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Moderation */
+
+.C_AdminReportedPosts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  width: 100%;
+}
+
+.C_AdminReportsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8, 8px);
+  margin-top: var(--space-2);
+  padding: var(--space-12);
+  border-radius: var(--radius-20);
+  background: var(--color-background-card-default);
+}
+
+/* Profile */
+
+.S_Profile .C_Profile {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-20) 26px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.S_Profile .C_ProfileTabs {
+  grid-column: 2;
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.C_ProfileFavoriteGames {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px var(--space-20);
+  width: 100%;
+}
+
+.S_Profile .M_ProfileIntro .C_ProfileRenameMenu {
+  top: calc(100% + var(--space-2));
+  right: auto;
+  left: 0;
+  width: min(320px, 100%);
+  padding: var(--space-12);
+}
+
+.S_Profile .M_ProfileAccountMenu .C_MediaMenu {
+  right: 0;
+  left: auto;
+  width: 240px;
+}
+
+.C_ProfileScheduledTable col:nth-child(2) {
+  width: 100px;
+}
+
+.C_ProfileScheduledTable col:nth-child(3) {
+  width: 92px;
+}
+
+/* Avatar builder */
+
+.C_AvatarComposer {
+  gap: var(--space-32, 32px);
+}
+
+.C_AvatarBuilder {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 328px);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-32, 32px);
+  width: 100%;
+  padding-block: var(--space-20);
+}
+
+.C_AvatarBuilderOptions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32, 32px);
+  width: 100%;
+  min-width: 0;
+}
+
+.C_AvatarBuilderChoices {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-12);
+  width: 100%;
+}

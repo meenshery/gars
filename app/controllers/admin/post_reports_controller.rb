@@ -3,24 +3,40 @@ module Admin
     def index
       authorize! :read, PostReport
 
-      @reports = PostReport
-        .includes(:user, post: :user)
-        .order(
-          Arel.sql("CASE WHEN resolved_at IS NULL THEN 0 ELSE 1 END"),
-          created_at: :desc
+      reports = PostReport.where(resolved_at: nil)
+        .includes(
+          :user,
+          post: {
+            cover_attachment: :blob,
+            images_attachments: :blob,
+            user: { avatar_image_attachment: :blob }
+          }
         )
+        .order(created_at: :desc, id: :desc)
+
+      query = params[:query].to_s.strip.downcase
+
+      if query.present?
+        reports = reports.select do |report|
+          author = report.post.user
+
+          author.username.to_s.downcase.include?(query) ||
+            author.email.to_s.downcase.include?(query)
+        end
+      end
+
+      @reported_posts = reports.group_by(&:post)
     end
 
     def update
       report = PostReport.find(params[:id])
-
       authorize! :update, report
 
-      report.update!(resolved_at: Time.current)
+      report.update!(resolved_at: Time.current) unless report.resolved_at?
 
-      redirect_to admin_post_reports_path,
-                  notice: "Жалоба рассмотрена",
-                  status: :see_other
+      redirect_to admin_post_reports_path(query: params[:query].presence),
+        notice: "Жалоба рассмотрена",
+        status: :see_other
     end
   end
 end

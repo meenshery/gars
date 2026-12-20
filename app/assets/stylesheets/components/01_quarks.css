@@ -565,3 +565,127 @@
     opacity: 0;
   }
 }
+
+.Q_AdminThumbnail {
+  display: block;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: var(--radius-20);
+  background: var(--color-background-card-default);
+}
+
+.Q_AdminThumbnail--avatar {
+  border-radius: 50%;
+}
+
+.Q_AdminActionIcon {
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.Q_AdminBinIcon {
+  background: currentColor;
+  -webkit-mask: var(--admin-bin-icon) center / contain no-repeat;
+  mask: var(--admin-bin-icon) center / contain no-repeat;
+}
+
+.Q_AdminNoticeIcon {
+  display: block;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* Profile */
+
+.S_Profile .Q_ProfileAvatar {
+  display: block;
+  width: 98px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.Q_ProfileEditIcon {
+  display: block;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--profile-edit-icon) center / contain no-repeat;
+  mask: var(--profile-edit-icon) center / contain no-repeat;
+}
+
+.Q_AdminActionIcon.Q_ProfileEditIcon {
+  flex-basis: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.S_Profile .Q_GameCover {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.S_Profile .Q_GameCover--empty {
+  background: var(--color-background-card-default);
+}
+
+.S_Profile .Q_AdminNoticeIcon {
+  display: block;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* Avatar builder */
+
+.Q_AvatarBuilderPreview {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: min(100%, 240px);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius-20);
+  background: var(
+    --avatar-preview-color,
+    var(--color-button-primary)
+  );
+}
+
+.Q_AvatarBuilderCharacter {
+  display: block;
+  width: var(--avatar-character-size);
+  height: var(--avatar-character-size);
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.Q_AvatarBuilderSwatch {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-8);
+  background: var(--color-background-card-active);
+}
+
+.Q_AvatarBuilderOptionImage {
+  display: block;
+  width: 65%;
+  height: 65%;
+  object-fit: contain;
+  pointer-events: none;
+}

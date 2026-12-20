@@ -663,3 +663,312 @@
     transition: none;
   }
 }
+
+/* Tablets and phones */
+
+@media (max-width: 760px) {
+  .W_AdminPanelContent {
+    width: calc(100% - 32px);
+    padding-block: 40px 80px;
+    gap: 24px;
+  }
+
+  .O_AdminPanelPage {
+    gap: 24px;
+  }
+
+  /* Tables */
+
+  .C_AdminPanelTable,
+  .C_AdminPanelTable tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .C_AdminPanelTable colgroup,
+  .C_AdminPanelTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .C_AdminPanelTable tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: center;
+    gap: var(--space-12);
+    padding-block: var(--space-12);
+    border-top: 1px solid var(--color-background-card-active);
+  }
+
+  .C_AdminPanelTable td,
+  .C_AdminPanelTable td:not(:last-child) {
+    display: block;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .C_AdminPanelTable td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-adds);
+  }
+
+  .C_AdminPanelTable--posts .W_AdminPostCell,
+  .C_AdminPanelTable--posts .W_AdminActionCell,
+  .C_AdminPanelTable--users .W_AdminPostCell,
+  .C_AdminPanelTable--invites .A_AdminEmail,
+  .C_AdminPanelTable--invites .A_AdminDate,
+  .C_AdminPanelTable--invites .W_AdminActionCell {
+    grid-column: 1 / -1;
+  }
+
+  .C_AdminPanelTable--posts .M_AdminActions,
+  .C_AdminPanelTable--users .M_AdminActions {
+    justify-content: flex-end;
+  }
+
+  .C_AdminPanelTable--invites .A_AdminPill {
+    width: fit-content;
+  }
+
+  .C_AdminPanelTable .A_AdminDate {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* Filters */
+
+  .C_AdminSearch .W_CatalogFilters {
+    position: relative;
+    width: 100%;
+  }
+
+  .C_AdminSearch .M_CatalogFilter {
+    position: static;
+    max-width: 100%;
+  }
+
+  .C_AdminSearch .A_AdminTab--filter span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+.C_AdminSearch .M_CatalogFilter .C_AdminFilterMenu {
+  width: min(240px, calc(100vw - 32px));
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+  /* Notifications */
+
+  .M_AdminUndo,
+  .M_AdminNotice {
+    inset: auto 16px 16px;
+    padding: var(--space-12);
+  }
+
+  .W_AdminUndoText,
+  .W_AdminUndoActions {
+    width: 100%;
+  }
+
+  .W_AdminUndoActions {
+    justify-content: flex-end;
+  }
+}
+
+/* Small phones */
+
+@media (max-width: 359px) {
+  .C_AdminPanelTable tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .C_AdminPanelTable--users .M_AdminActions {
+    justify-content: flex-start;
+  }
+
+  .C_AdminTabs {
+    gap: 6px;
+  }
+}
+
+/* Profile */
+
+@media (max-width: 760px) {
+  .S_Profile .O_Profile {
+    width: calc(100% - 32px);
+    gap: 24px;
+    padding-block: 40px 80px;
+  }
+
+  .S_Profile .C_Profile {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: var(--space-20);
+  }
+
+  .S_Profile .Q_ProfileAvatar {
+    width: 80px;
+  }
+
+  .S_Profile .W_ProfileInfo {
+    gap: var(--space-12);
+  }
+
+  .S_Profile .C_ProfileTabs {
+    grid-column: 1 / -1;
+  }
+
+  .S_Profile .C_ProfileFavoriteGames {
+    gap: 24px var(--space-12);
+  }
+
+  .S_Profile .C_ProfileScheduledTable tr {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+
+  .S_Profile .C_ProfileScheduledTable .W_AdminActionCell {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .S_Profile .O_Profile {
+    padding-block: 32px 64px;
+  }
+
+  .S_Profile .C_Profile {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: var(--space-20) var(--space-12);
+  }
+
+  .S_Profile .Q_ProfileAvatar {
+    width: 72px;
+  }
+
+  .S_Profile .A_ProfileTitle {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .S_Profile .M_ProfileIntro {
+    gap: var(--space-2);
+  }
+
+  .S_Profile .W_ProfileActions {
+    gap: var(--space-2);
+  }
+
+  .S_Profile .A_ProfileAvatarButton {
+    min-height: 40px;
+    padding-inline: var(--space-12);
+    font-size: var(--font-size-adds);
+    line-height: var(--line-height-adds);
+  }
+
+  .S_Profile .M_ProfileAccountMenu .A_RoundButton {
+    width: 40px;
+    height: 40px;
+  }
+
+  .S_Profile .C_ProfileFavoriteGames {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px var(--space-12);
+  }
+
+  .S_Profile .C_ProfileTabs .A_AdminTab {
+    min-height: 32px;
+  }
+
+  .S_Profile .W_AdminUndoActions {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 359px) {
+  .S_Profile .C_Profile {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  .S_Profile .Q_ProfileAvatar {
+    width: 56px;
+  }
+
+  .S_Profile .A_ProfileTitle {
+    font-size: var(--font-size-h5);
+    line-height: var(--line-height-h5);
+  }
+
+  .S_Profile .A_ProfileAvatarButton {
+    padding-inline: var(--space-2);
+  }
+
+  .S_Profile .C_ProfileFavoriteGames {
+    gap: var(--space-20) var(--space-2);
+  }
+
+  .S_Profile .C_ProfileScheduledTable tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .S_Profile .C_ProfileScheduledTable .W_AdminActionCell {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Floating create button — mobile */
+
+@media (max-width: 600px) {
+  .SO_Media .A_MediaCreateButton,
+  .S_Profile .A_MediaCreateButton {
+    right: auto;
+    bottom: 16px;
+    margin-right: 16px;
+    margin-bottom: 16px;
+  }
+}
+
+/* Avatar builder */
+
+@media (max-width: 600px) {
+  .C_AvatarComposer {
+    gap: var(--space-20);
+  }
+
+  .C_AvatarBuilder {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-32, 32px);
+    padding-block: var(--space-12);
+  }
+
+  .Q_AvatarBuilderPreview {
+    width: min(100%, 200px);
+  }
+
+  .C_AvatarBuilderOptions {
+    gap: var(--space-20);
+  }
+
+  .C_AvatarBuilderChoices {
+    gap: var(--space-12);
+  }
+
+  .A_Button.A_AvatarBuilderSave {
+    width: 100%;
+  }
+}
+
+@media (max-width: 359px) {
+  .C_AvatarBuilderChoices {
+    gap: var(--space-2);
+  }
+
+  .Q_AvatarBuilderPreview {
+    width: min(100%, 160px);
+  }
+}

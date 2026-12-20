@@ -1,0 +1,87 @@
+<% content_for :title, "Пользователи — GARS admin" %>
+
+<main class="O_AdminPanelPage">
+  <h1 class="Q_VisuallyHidden">Пользователи</h1>
+
+  <%= form_with url: admin_users_path,
+    method: :get,
+    class: "C_CatalogSearch C_AdminSearch" do |form| %>
+
+    <%= render "application/admin_search_field",
+      form: form,
+      placeholder: "Поиск по нику или почте..." %>
+
+  <% end %>
+
+  <% if @users.any? %>
+    <div class="W_AdminTable">
+      <table class="C_AdminPanelTable C_AdminPanelTable--users">
+        <colgroup>
+          <col>
+          <col>
+          <col>
+        </colgroup>
+
+        <thead>
+          <tr>
+            <th scope="col">Пользователь</th>
+            <th scope="col">Дата</th>
+            <th scope="col">Удаление</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @users.each do |user| %>
+            <tr data-admin-removal-row>
+              <td class="W_AdminPostCell">
+                <div class="M_AdminUserPreview">
+                  <%= image_tag media_avatar_source(user, size: 112),
+                    class: "Q_AdminThumbnail Q_AdminThumbnail--avatar",
+                    alt: "",
+                    width: 56,
+                    height: 56,
+                    loading: "lazy" %>
+
+                  <div class="W_AdminUserInfo">
+                    <span><%= user.username %></span>
+                    <span><%= user.email %></span>
+                  </div>
+                </div>
+              </td>
+
+              <td class="A_AdminDate" data-label="Дата">
+                <%= admin_date(user.created_at) %>
+              </td>
+
+              <td class="W_AdminActionCell">
+                <div class="M_AdminActions">
+                  <% if can?(:destroy, user) %>
+                    <%= render "application/admin_remove",
+                      record: user,
+                      path: admin_user_path(user) %>
+                  <% else %>
+                    <button
+                      type="button"
+                      class="A_AdminIconButton"
+                      disabled
+                      title="Аккаунт администратора защищён"
+                      aria-label="Удаление недоступно"
+                    >
+                      <span
+                        class="Q_AdminActionIcon Q_AdminBinIcon"
+                        style="--admin-bin-icon: url('<%= image_path("icons/bin.svg") %>');"
+                        aria-hidden="true"
+                      ></span>
+                    </button>
+                  <% end %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="A_AdminEmpty">Пользователи не найдены</p>
+  <% end %>
+</main>

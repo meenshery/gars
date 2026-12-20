@@ -1,0 +1,90 @@
+<% post_removal = record.is_a?(Post) %>
+<% panel_id = dom_id(record, :admin_remove) %>
+
+<button
+  type="button"
+  class="A_AdminIconButton A_AdminIconButton--danger"
+  popovertarget="<%= panel_id %>"
+  data-action="click->admin-removal#open"
+  aria-label="<%= post_removal ? "Удалить пост" : "Удалить пользователя" %>"
+  title="<%= post_removal ? "Удалить пост" : "Удалить пользователя" %>"
+>
+  <span
+    class="Q_AdminActionIcon Q_AdminBinIcon"
+    style="--admin-bin-icon: url('<%= image_path("icons/bin.svg") %>');"
+    aria-hidden="true"
+  ></span>
+</button>
+
+<div
+  id="<%= panel_id %>"
+  class="C_AdminRemovePanel"
+  popover
+  data-action="toggle->admin-removal#popoverChanged"
+>
+  <%= form_with url: path,
+    method: :delete,
+    class: "M_AdminRemoveForm",
+    data: {
+      action: "submit->admin-removal#schedule",
+      admin_removal_label: (post_removal ? "Пост будет удалён" : "Пользователь будет удалён")
+    } do %>
+
+    <% admin_search_params.each do |key, value| %>
+      <%= hidden_field_tag key, value, id: nil %>
+    <% end %>
+
+    <% if local_assigns[:from].present? %>
+      <%= hidden_field_tag :from, from, id: nil %>
+    <% end %>
+
+    <% if post_removal %>
+      <fieldset class="W_AdminRemoveReasons">
+        <legend>Причина удаления</legend>
+
+        <div class="C_AdminReasonOptions">
+          <% ModerationAction::REASONS.except("other").each do |value, label| %>
+            <label class="M_AdminReasonOption">
+              <%= radio_button_tag :reason,
+                value,
+                false,
+                id: "#{panel_id}_#{value}" %>
+
+              <span><%= label %></span>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+
+      <%= text_area_tag :moderation_comment,
+        nil,
+        id: "#{panel_id}_comment",
+        class: "A_AdminReasonComment",
+        placeholder: "Ваш комментарий...",
+        maxlength: 1000,
+        rows: 5,
+        aria: { label: "Комментарий к причине удаления" },
+        data: { action: "input->admin-removal#clearValidity" } %>
+    <% else %>
+      <p>
+        Удалить аккаунт <strong><%= record.username %></strong>
+        со всеми его постами, комментариями и реакциями?
+      </p>
+    <% end %>
+
+    <div class="W_AdminRemoveActions">
+      <button
+        type="button"
+        class="A_AdminPill A_AdminPill--secondary"
+        popovertarget="<%= panel_id %>"
+        popovertargetaction="hide"
+      >
+        Отмена
+      </button>
+
+      <button type="submit" class="A_AdminPill">
+        Удалить
+      </button>
+    </div>
+  <% end %>
+</div>

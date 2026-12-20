@@ -1,0 +1,164 @@
+<% if posts.any? %>
+
+  <div class="W_AdminTable">
+
+    <table class="C_AdminPanelTable C_AdminPanelTable--posts <%= "C_ProfileScheduledTable" if scheduled %>">
+
+      <colgroup>
+        <col>
+
+        <% unless scheduled %>
+          <col>
+        <% end %>
+
+        <col>
+        <col>
+      </colgroup>
+
+      <thead>
+        <tr>
+
+          <th scope="col">Пост</th>
+
+          <% unless scheduled %>
+            <th scope="col">Статус</th>
+          <% end %>
+
+          <th scope="col">Дата</th>
+          <th scope="col">Действия</th>
+
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <% posts.each do |post| %>
+
+          <% cover = admin_post_thumbnail(post) %>
+          <% status = post.scheduled? ? "scheduled" : "published" %>
+
+          <tr data-admin-removal-row>
+
+            <td class="W_AdminPostCell">
+
+              <div class="M_AdminPostPreview">
+
+                <% if cover.present? %>
+
+                  <%= image_tag cover,
+                    class: "Q_AdminThumbnail",
+                    width: 56,
+                    height: 56,
+                    alt: "",
+                    loading: "lazy" %>
+
+                <% else %>
+
+                  <span class="Q_AdminThumbnail Q_AdminThumbnail--empty"
+                    aria-hidden="true">
+                  </span>
+
+                <% end %>
+
+                <%= link_to post.body.to_s.squish.presence || post.title,
+                  post_path(post),
+                  class: "A_AdminPostExcerpt",
+                  title: post.title,
+                  data: { turbo_frame: "_top" } %>
+
+              </div>
+
+            </td>
+
+            <% unless scheduled %>
+
+              <td data-label="Статус">
+
+                <span class="A_AdminStatus A_AdminStatus--<%= status %>">
+                  <%= post.scheduled? ? "Запланировано" : "Опубликовано" %>
+                </span>
+
+              </td>
+
+            <% end %>
+
+            <td class="A_AdminDate" data-label="Дата">
+
+              <time datetime="<%= post.published_at.iso8601 %>"
+                title="<%= admin_date(post.published_at, "%d.%m.%Y %H:%M") %> МСК">
+
+                <%= admin_date(post.published_at) %>
+
+              </time>
+
+            </td>
+
+            <td class="W_AdminActionCell">
+
+              <div class="M_AdminActions">
+
+                <%= link_to edit_post_path(
+                    post,
+                    from: "profile",
+                    section: scheduled ? "scheduled" : "posts"
+                  ),
+                  class: "A_AdminIconButton",
+                  aria: { label: "Редактировать пост" },
+                  title: "Редактировать пост",
+                  data: {
+                    turbo_stream: true,
+                    turbo_frame: "_top"
+                  } do %>
+
+                  <span class="Q_AdminActionIcon Q_ProfileEditIcon"
+                    style="--profile-edit-icon: url('<%= image_path("icons/edit.svg") %>');"
+                    aria-hidden="true">
+                  </span>
+
+                <% end %>
+
+                <%= button_to post_path(post),
+                  method: :delete,
+                  params: {
+                    from: "profile",
+                    section: scheduled ? "scheduled" : "posts"
+                  },
+                  class: "A_AdminIconButton A_AdminIconButton--danger",
+                  aria: { label: "Удалить пост" },
+                  title: "Удалить пост",
+                  data: { action: "click->admin-removal#open" },
+                  form: {
+                    data: {
+                      action: "submit->admin-removal#schedule",
+                      admin_removal_label: "Пост будет удалён"
+                    }
+                  } do %>
+
+                  <span class="Q_AdminActionIcon Q_AdminBinIcon"
+                    style="--admin-bin-icon: url('<%= image_path("icons/bin.svg") %>');"
+                    aria-hidden="true">
+                  </span>
+
+                <% end %>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        <% end %>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+<% else %>
+
+  <p class="A_AdminEmpty">
+    <%= scheduled ? "Нет запланированных постов" : "У вас пока нет постов" %>
+  </p>
+
+<% end %>

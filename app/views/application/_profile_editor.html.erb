@@ -1,0 +1,18 @@
+<div class="W_ProfileComposer"
+  data-controller="media-composer profile-composer"
+  data-media-composer-open-value="false"
+  data-media-composer-return-url-value="<%= profile_path(section: section) %>"
+  data-media-composer-max-images-value="<%= Post::MAX_IMAGES %>"
+  data-action="
+    click@window->media-composer#outside
+    turbo:before-cache@document->media-composer#beforeCache
+    turbo:before-cache@document->profile-composer#beforeCache
+  ">
+
+  <%= render "posts/form",
+    post: post,
+    auto_open: false,
+    cancel_path: profile_path(section: section),
+    profile_section: section %>
+
+</div>

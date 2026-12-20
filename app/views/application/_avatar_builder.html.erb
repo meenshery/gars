@@ -1,0 +1,168 @@
+<%
+  selected_color = user.avatar_color.presence_in(
+    AvatarPreset::COLORS.keys
+  ) || "primary"
+
+  selected_character = user.avatar_character.presence_in(
+    AvatarPreset::CHARACTERS
+  ) || "pfp-1"
+
+  error = local_assigns[:error]
+  auto_open = local_assigns.fetch(:auto_open, false)
+
+  color_labels = {
+    "primary" => "Синий",
+    "secondary" => "Тёмно-фиолетовый",
+    "hover" => "Светло-фиолетовый",
+    "active" => "Розовый",
+    "focus" => "Серо-фиолетовый"
+  }
+%>
+
+<div
+  id="profile_avatar_editor"
+  class="W_ProfileAvatarEditor"
+  data-controller="avatar-composer"
+  data-avatar-composer-auto-open-value="<%= auto_open %>"
+  data-action="turbo:before-cache@document->avatar-composer#beforeCache"
+>
+  <button type="button" class="A_Button A_Button--media A_ProfileAvatarButton" data-action="click->avatar-composer#open">Изменить аватар</button>
+
+  <dialog
+    class="O_PostComposer O_AvatarComposer"
+    aria-labelledby="avatar-composer-title"
+    data-avatar-composer-target="dialog"
+    data-action="cancel->avatar-composer#cancel click->avatar-composer#backdrop"
+  >
+    <%= form_with scope: :user,
+      url: avatar_path,
+      method: :patch,
+      class: "C_PostComposer C_AvatarComposer",
+      data: {
+        turbo_frame: "_top",
+        avatar_composer_target: "form",
+        action: "change->avatar-composer#updatePreview"
+      } do |form| %>
+
+      <%= hidden_field_tag :section, section %>
+
+      <header class="W_ComposerHeader">
+        <button
+          type="button"
+          class="A_ComposerCancel"
+          data-action="click->avatar-composer#close"
+        >
+          Отмена
+        </button>
+
+        <h2
+          class="A_Heading A_Heading--h5"
+          id="avatar-composer-title"
+        >
+          Сменить аватар
+        </h2>
+      </header>
+
+      <% if error.present? %>
+        <p class="A_Text A_Text--error" role="alert">
+          <%= error %>
+        </p>
+      <% end %>
+
+      <div class="C_AvatarBuilder">
+        <div
+          class="Q_AvatarBuilderPreview"
+          data-avatar-composer-target="preview"
+          style="
+            --avatar-preview-color: <%= AvatarPreset::COLORS.fetch(selected_color) %>;
+            --avatar-character-size: <%= AvatarPreset::CHARACTER_SIZE %>%;
+          "
+        >
+          <%= image_tag AvatarPreset.asset_name(selected_character),
+            class: "Q_AvatarBuilderCharacter",
+            alt: "Предпросмотр аватара",
+            data: {
+              avatar_composer_target: "character"
+            } %>
+        </div>
+
+        <div class="C_AvatarBuilderOptions">
+          <fieldset class="M_AvatarBuilderGroup">
+            <legend class="A_Text">
+              Цвет фона
+            </legend>
+
+            <div class="C_AvatarBuilderChoices">
+              <% AvatarPreset::COLORS.each do |name, hex| %>
+                <label
+                  class="A_AvatarBuilderChoice"
+                  title="<%= color_labels.fetch(name) %>"
+                >
+                  <%= form.radio_button :avatar_color,
+                    name,
+                    checked: selected_color == name,
+                    required: true,
+                    class: "Q_VisuallyHidden",
+                    aria: {
+                      label: color_labels.fetch(name)
+                    },
+                    data: {
+                      avatar_composer_target: "colorOption",
+                      color: hex
+                    } %>
+
+                  <span
+                    class="Q_AvatarBuilderSwatch"
+                    style="background-color: <%= hex %>"
+                    aria-hidden="true"
+                  ></span>
+                </label>
+              <% end %>
+            </div>
+          </fieldset>
+
+          <fieldset class="M_AvatarBuilderGroup">
+            <legend class="A_Text">
+              Персонаж
+            </legend>
+
+            <div class="C_AvatarBuilderChoices">
+              <% AvatarPreset::CHARACTERS.each_with_index do |character, index| %>
+                <label
+                  class="A_AvatarBuilderChoice"
+                  title="Персонаж <%= index + 1 %>"
+                >
+                  <%= form.radio_button :avatar_character,
+                    character,
+                    checked: selected_character == character,
+                    required: true,
+                    class: "Q_VisuallyHidden",
+                    aria: {
+                      label: "Персонаж #{index + 1}"
+                    },
+                    data: {
+                      avatar_composer_target: "characterOption",
+                      src: image_path(
+                        AvatarPreset.asset_name(character)
+                      )
+                    } %>
+
+                  <span class="Q_AvatarBuilderSwatch">
+                    <%= image_tag AvatarPreset.asset_name(character),
+                      class: "Q_AvatarBuilderOptionImage",
+                      alt: "" %>
+                  </span>
+                </label>
+              <% end %>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <%= form.button "Сохранить",
+        type: :submit,
+        class: "A_Button A_Button--media A_AvatarBuilderSave" %>
+
+    <% end %>
+  </dialog>
+</div>

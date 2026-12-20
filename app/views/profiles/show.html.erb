@@ -1,65 +1,23 @@
-<% content_for :title, "Аккаунт — GARS" %>
+<% content_for :title, "Профиль — GARS" %>
 
 <main class="S_Profile">
+
   <div class="W_ProfileHeader">
-    <%= render "application/main_header" %>
+    <%= render "application/main_header", back: true %>
   </div>
 
-  <section class="O_Profile" aria-labelledby="profile-title">
-    <div class="C_Profile">
-      <%= image_tag media_avatar_source(current_user, size: 840), class: "Q_ProfileAvatar", alt: "Аватар пользователя", width: 420, height: 420 %>
-
-      <div class="W_ProfileInfo">
-        <header class="M_ProfileIntro">
-          <h1 class="A_ProfileTitle" id="profile-title"><%= current_user.username.presence || "Пользователь" %></h1>
-        </header>
-
-        <dl class="C_ProfileDetails">
-          <div class="M_ProfileField">
-            <dt class="A_ProfileLabel">Почта</dt>
-            <dd class="A_ProfileValue"><%= current_user.email %></dd>
-          </div>
-        </dl>
-
-        <div class="W_ProfileActions">
-          <%= form_with model: current_user, url: profile_path, method: :patch do |form| %>
-            <%= form.file_field :avatar_image, accept: "image/jpeg,image/png,image/webp", required: true %>
-
-            <%= form.submit "Сменить аватар", class: "A_Button A_Button--profile" %>
-          <% end %>        
-          <%= link_to "Мои коллекции", collections_path, class: "A_Button A_Button--profile" %>
-
-          <% if current_user.admin? %>
-            <%= link_to "Админка", admin_root_path, class: "A_Button A_Button--profile" %>
-          <% end %>
-
-          <%= button_to "Выйти из аккаунта", destroy_user_session_path, method: :delete, class: "A_Button A_Button--profile" %>
-        </div>
-      </div>
-    </div>
-
-    <section aria-labelledby="scheduled-posts-title">
-      <h2 class="A_Heading A_Heading--h3" id="scheduled-posts-title">Запланированные посты</h2>
-
-      <% if @scheduled_posts.any? %>
-        <% @scheduled_posts.each do |post| %>
-          <article>
-            <%= link_to post.title, post_path(post) %>
-
-            <time datetime="<%= post.published_at.iso8601 %>">
-              <%= post.published_at.in_time_zone(Post::PUBLICATION_ZONE).strftime("%d.%m.%Y %H:%M") %> МСК
-            </time>
-
-            <%= link_to "Редактировать", edit_post_path(post), class: "A_Button" %>
-
-            <%= button_to "Удалить", post_path(post), method: :delete, form: { data: { turbo_confirm: "Удалить пост?" } } %>
-          </article>
-        <% end %>
-      <% else %>
-        <p class="A_Text">Нет запланированных постов</p>
-      <% end %>
-    </section>
-  </section>
+  <%= render "application/profile_content" %>
 
   <%= render "application/footer" %>
+
+  <div id="profile_editor">
+    <% if @profile_editor_post.present? %>
+
+      <%= render "application/profile_editor",
+        post: @profile_editor_post,
+        section: @section %>
+
+    <% end %>
+  </div>
+
 </main>

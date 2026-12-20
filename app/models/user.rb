@@ -8,7 +8,7 @@ class User < ApplicationRecord
   has_one :profile, dependent: :destroy
   has_one_attached :avatar_image
 
-  validate :acceptable_avatar_image
+  validate :complete_avatar_preset
 
   has_one :invite,
           class_name: "Invite",
@@ -43,13 +43,15 @@ class User < ApplicationRecord
 
   normalizes :username, with: ->(username) { username.strip }
 
+  after_create :saved_collection
+
   def admin?
     role == "admin"
   end
 
   def saved_collection
     collections.find_or_create_by!(collection_type: "saved") do |collection|
-      collection.title = "Сохранённые"
+      collection.title = "Избранное"
     end
   end
 
@@ -69,6 +71,7 @@ class User < ApplicationRecord
       where(conditions).find_by(username: login)
     end
   end
+
   private
 
   def acceptable_avatar_image
@@ -81,5 +84,12 @@ class User < ApplicationRecord
     if avatar_image.blob.byte_size > 5.megabytes
       errors.add(:avatar_image, "Размер аватарки не должен превышать 5 МБ")
     end
+  end
+
+  def complete_avatar_preset
+    return if avatar_color.nil? && avatar_character.nil?
+    return if AvatarPreset.valid?(avatar_color, avatar_character)
+
+    errors.add(:base, "Некорректная комбинация аватара")
   end
 end
