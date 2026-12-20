@@ -1,0 +1,35 @@
+<% if @game_of_the_week.present? %>
+  <div class="M_GameOfTheWeek"
+    data-controller="game-of-the-week"
+    data-main-safe-zone
+    data-action="keydown.esc->game-of-the-week#close turbo:before-cache@document->game-of-the-week#close">
+
+    <button type="button"
+      class="A_GameOfTheWeekDragger"
+      aria-expanded="false"
+      aria-controls="game_of_the_week"
+      data-game-of-the-week-target="button"
+      data-action="game-of-the-week#toggle">
+
+      <span>игра недели</span>
+
+    </button>
+
+    <%= link_to game_path(@game_of_the_week),
+      id: "game_of_the_week",
+      class: "A_GameOfTheWeekLink",
+      aria: { label: @game_of_the_week.title },
+      data: { game_of_the_week_target: "link" },
+      inert: true do %>
+
+      <%= image_tag @game_of_the_week.catalog_cover_path,
+        class: "Q_GameCover Q_GameCover--game-of-the-week",
+        alt: @game_of_the_week.title,
+        width: 112,
+        height: 112,
+        draggable: false %>
+
+    <% end %>
+
+  </div>
+<% end %>

@@ -649,3 +649,17 @@
     padding: var(--space-60) 0;
   }
 }
+
+@media (max-width: 600px) {
+  .M_GameOfTheWeek {
+    top: auto;
+    bottom: var(--space-20);
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .M_GameOfTheWeek {
+    transition: none;
+  }
+}

@@ -51,7 +51,7 @@ class WelcomeController < ApplicationController
       "app", "assets", "images", "games", "games_covers"
     )
 
-    @main_cover_paths = Dir.glob(covers_directory.join("*").to_s)
+    cover_paths = Dir.glob(covers_directory.join("*").to_s)
       .select do |path|
         File.file?(path) &&
           %w[.webp .png .jpg .jpeg .avif].include?(File.extname(path).downcase)
@@ -59,7 +59,9 @@ class WelcomeController < ApplicationController
       .map do |path|
         "games/games_covers/#{File.basename(path)}"
       end
-      .sample(32)
+
+    @main_cover_paths = cover_paths.sample(32)
+    @game_of_the_week = weekly_game(cover_paths)
 
     games_by_slug = Game.catalog
       .where(slug: EDITORIAL_SELECTIONS.values.flatten)
@@ -68,5 +70,28 @@ class WelcomeController < ApplicationController
     @editorial_selections = EDITORIAL_SELECTIONS.transform_values do |slugs|
       slugs.filter_map { |slug| games_by_slug[slug] }
     end
+  end
+
+  private
+
+  def weekly_game(cover_paths)
+    games = Game.catalog
+      .where.not(cover_filename: [nil, ""])
+      .order(:id)
+      .select do |game|
+        cover_paths.include?(game.catalog_cover_path)
+      end
+
+    return if games.empty?
+
+    week = Time.current
+      .in_time_zone("Moscow")
+      .to_date
+      .beginning_of_week(:monday)
+
+    shuffled_games = games.shuffle(random: Random.new(2026))
+    week_index = week.jd / 7
+
+    shuffled_games[week_index % shuffled_games.length]
   end
 end

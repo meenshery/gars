@@ -472,3 +472,12 @@
   -webkit-mask: var(--field-submit-icon) center / contain no-repeat;
   mask: var(--field-submit-icon) center / contain no-repeat;
 }
+
+.Q_GameCover--game-of-the-week {
+  display: block;
+  width: 112px;
+  height: 112px;
+  border-radius: var(--space-12);
+  object-fit: cover;
+  object-position: center;
+}

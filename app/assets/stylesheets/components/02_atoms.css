@@ -1667,3 +1667,40 @@
   outline: 2px solid var(--color-text-accent-hover);
   outline-offset: 4px;
 }
+
+.A_GameOfTheWeekDragger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 112px;
+  padding: 0 10px 0 8px;
+  border: none;
+  color: var(--color-text-primary);
+  font: 400 var(--font-size-adds)/var(--line-height-adds) var(--font-ui);
+  background: transparent;
+  cursor: pointer;
+}
+
+.A_GameOfTheWeekDragger span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
+.A_GameOfTheWeekDragger:hover {
+  color: var(--color-text-accent-hover);
+}
+
+.A_GameOfTheWeekLink {
+  display: block;
+  flex-shrink: 0;
+  border-radius: var(--space-12);
+}
+
+.A_GameOfTheWeekDragger:focus-visible,
+.A_GameOfTheWeekLink:focus-visible {
+  outline: 2px solid var(--color-text-accent-active);
+  outline-offset: -2px;
+}
