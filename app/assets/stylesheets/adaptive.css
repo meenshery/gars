@@ -1,9 +1,36 @@
-@media (max-width: 1100px) {
-  /* catalog and collections */
+@media (max-width: 1280px) {
+  :root {
+    --font-size-h1: clamp(48px, 5.625vw, 72px);
+    --line-height-h1: 1.14;
+
+    --font-size-h2: clamp(40px, 5vw, 64px);
+    --line-height-h2: 1.125;
+
+    --font-size-h3: clamp(32px, 3.75vw, 48px);
+    --line-height-h3: 1.125;
+  }
+
+  /* main */
+
+  .C_MainScreenContent > .A_Heading {
+    width: calc(100% - 120px);
+  }
+
+  .C_GameSelectionWithHeader {
+    padding-block: 160px;
+  }
+
+  /* splash */
+
+  .S_Splash .W_SplashActions {
+    gap: var(--space-12);
+  }
+
+  /* catalog */
 
   .C_GamesPreview {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 40px 16px;
+    gap: 40px var(--space-20);
   }
 
   .C_GamesPreview > .M_Post:nth-child(8n + 7),
@@ -26,33 +53,62 @@
     display: none;
   }
 
-  .C_GamesPreview > .M_Post:nth-child(8n + 7) .A_GameName,
-  .C_GamesPreview > .M_Post:nth-child(8n + 8) .A_GameName {
-    min-height: 48px;
-  }
-
   .C_GamesPreview > .M_Post:nth-child(8n + 7) .W_PostData,
   .C_GamesPreview > .M_Post:nth-child(8n + 8) .W_PostData {
-    justify-content: space-between;
+    width: 100%;
   }
 
-  /* shared footer */
+  /* game */
+
+  .C_GameInfo {
+    gap: 24px;
+  }
+
+  .M_GameMedia {
+    grid-template-columns: minmax(0, 1fr) 88px;
+  }
+
+  .M_GameMedia--empty {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .O_GameContent {
+    gap: 160px;
+    padding-bottom: 160px;
+  }
+
+  .C_GameRecommendations > .M_Post {
+    flex-basis: calc((100% - 3 * 24px) / 4);
+  }
+
+  /* footer */
 
   .C_Footer {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 350px);
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 350px);
+    grid-template-areas:
+      "navigation navigation"
+      "note socials";
     align-items: start;
   }
 
   .W_FooterNavigation {
-    grid-column: 1 / -1;
+    grid-area: navigation;
     min-height: 0;
+    max-width: none;
+  }
+
+  .A_FooterNote {
+    grid-area: note;
+    max-width: 350px;
   }
 
   .C_FooterSocials {
+    grid-area: socials;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    gap: var(--space-12);
+    width: 100%;
   }
 
   .W_LinkToSocialNetworks {
@@ -61,229 +117,1015 @@
   }
 }
 
-@media (max-width: 900px) {
-/* splash */
+@media (max-width: 1024px) {
+  :root {
+    --font-size-h1: clamp(40px, 5.85vw, 60px);
+    --font-size-h2: clamp(36px, 5.46vw, 56px);
+    --font-size-h3: clamp(28px, 4.3vw, 44px);
 
-.S_Splash {
-  display: block;
-  height: auto;
-  min-height: 100svh;
-}
-
-.S_Splash .O_SplashContent {
-  min-height: 100svh;
-  height: auto;
-  gap: var(--space-60);
-  padding: var(--space-20);
-}
-
-.S_Splash .O_SplashCovers {
-  display: none;
-}
-
-.S_Splash .W_SplashActions {
-  grid-template-columns: 1fr;
-}
-
-.S_Splash .A_Heading--h2 {
-  font-size: var(--font-size-h4);
-  line-height: var(--line-height-h4);
-}
-
-  /* about: hero */
-
-  .S_About .O_AboutHero {
-    height: auto;
-    min-height: 700px;
+    --page-padding-x: 24px;
   }
 
-  .S_About .W_AboutHeroContent {
-    height: auto;
-    min-height: inherit;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 32px 24px;
+  /* main */
+
+  .C_MovingScreen {
+    padding: 40px 32px var(--space-32, 32px);
   }
 
-  .S_About .M_Header {
-    justify-content: flex-start;
-    flex: 0 0 auto;
+  .C_GameSelectionWithHeader {
+    padding-block: var(--space-120);
   }
 
-  .S_About .M_Header .A_Logo {
-    width: 115px;
-    height: auto;
-    object-fit: contain;
+  .W_GameCovers {
+    gap: var(--space-12);
   }
 
-  .S_About .M_HeroDescription {
-    align-self: stretch;
-    gap: 28px;
-    width: 100%;
-    max-width: none;
-    margin-top: 185px;
+  /* splash */
+
+  .S_Splash .W_SplashActions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
   }
 
-  .S_About .M_HeroDescription .A_Heading--banner {
-    width: 100%;
-    max-width: 342px;
-    font-size: clamp(36px, calc(10vw + 4px), 43px);
-    line-height: 1.05;
+  .S_Splash .A_Heading--h2 {
+    font-size: clamp(32px, 4.5vw, 46px);
+    line-height: 1.125;
+  }
+
+  /* about */
+
+  .S_About .O_InfoAboutService,
+  .S_About .O_Recomended {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    width: calc(100% - 48px);
+    gap: var(--space-60) var(--space-20);
+  }
+
+  .S_About .C_AboutStatement,
+  .S_About .M_PlayRecomendedSection {
+    grid-column: 2 / span 6;
+  }
+
+  .S_About .M_AboutDetails {
+    grid-column: 3 / span 4;
   }
 
   .S_About .M_HeroDescription .A_Text--large {
     width: 100%;
-    max-width: 342px;
-    font-size: 15px;
-    line-height: 18px;
     white-space: normal;
+  }
+
+  /* catalog */
+
+  .C_GamesPreview {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px var(--space-20);
+  }
+
+  .O_Games {
+    padding-bottom: var(--space-120);
+  }
+
+  .O_Games > .W_CatalogContent {
+    gap: 40px;
+  }
+
+  .C_CatalogPromo {
+    gap: var(--space-12);
+    height: clamp(240px, 45vw, 460px);
+  }
+
+  .A_PromoTitle {
+    font-size: var(--font-size-h4);
+    line-height: var(--line-height-h4);
+  }
+
+  .W_CatalogActions {
+    margin-top: 40px;
+  }
+
+  /* game */
+
+  .C_GameInfo {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  .M_GameMedia {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .C_GameScreens {
+    position: static;
+    flex-direction: row;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+  }
+
+  .C_GameScreens .A_GameScreen {
+    flex: 0 0 88px;
+    width: 88px;
+  }
+
+  .W_GameInfoPart {
+    gap: 24px;
+  }
+
+  .A_GameTitle {
+    font-size: var(--font-size-h4);
+    line-height: var(--line-height-h4);
+  }
+
+  .A_GameDescription,
+  .M_GameTaxonomy {
+    font-size: var(--font-size-text);
+    line-height: 22px;
+  }
+
+  .W_GameActions {
+    gap: var(--space-12);
+  }
+
+  .O_GameContent {
+    gap: var(--space-120);
+    padding-bottom: var(--space-120);
+  }
+
+  /* collections */
+
+  .W_CollectionsHeader {
+    margin-bottom: 32px;
+  }
+
+  .C_Profile {
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .W_ProfileInfo {
+    gap: 32px;
+  }
+
+  /* media */
+
+  .O_Media {
+    padding-bottom: var(--space-120);
+  }
+
+  /* admin */
+
+  .W_AdminPanelContent {
+    padding-bottom: var(--space-120);
+  }
+
+  .W_AdminWorkspace {
+    grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .W_AdminContent {
+    min-width: 0;
+  }
+
+  .W_AdminFilters {
+    gap: var(--space-12);
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --font-size-h1: clamp(36px, 6.4vw, 48px);
+    --line-height-h1: 1.125;
+
+    --font-size-h2: clamp(32px, 5.8vw, 44px);
+    --line-height-h2: 1.125;
+
+    --font-size-h3: clamp(28px, 5.3vw, 40px);
+    --line-height-h3: 1.15;
+
+    --font-size-h4: 28px;
+    --line-height-h4: 32px;
+
+    --font-size-text: 16px;
+    --line-height-text: 20px;
+
+    --font-size-adds: 14px;
+    --line-height-adds: 18px;
+
+    --page-padding-x: var(--space-20);
+  }
+
+  .A_FlashMessage,
+  .A_MediaToast {
+    max-width: calc(100% - 2 * var(--page-padding-x));
+    overflow-wrap: anywhere;
+  }
+
+  .M_FormField,
+  .W_FormFields,
+  .W_PostContent,
+  .W_CommentContent,
+  .W_ComposerFields {
+    min-width: 0;
+  }
+
+  .A_Input,
+  .A_EmailInput,
+  .A_CatalogSearchInput,
+  .A_CommentInput,
+  .A_PostComposerInput,
+  .A_AdminFilterSearch,
+  .A_AdminReasonComment {
+    font-size: 16px;
+  }
+
+  /* header */
+
+  .W_CatalogHeader,
+  .W_ProfileHeader {
+    padding: var(--space-20) var(--page-padding-x) 0;
+  }
+
+  .C_Header {
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+  }
+
+  .C_Header .A_Logo {
+    width: 112px;
+    height: auto;
+  }
+
+  .A_BackLink {
+    width: 44px;
+    height: 44px;
+  }
+
+  .W_Navbar--desktop {
+    display: none;
+  }
+
+  .M_HeaderMenu {
+    display: block;
+  }
+
+  .O_HeaderMenuDialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: var(--space-20) var(--page-padding-x);
+    border: 0;
+    border-radius: 0;
+    background: var(--color-background-primary);
+    color: var(--color-text-primary);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    pointer-events: auto;
+  }
+
+  .O_HeaderMenuDialog:not([open]) {
+    display: none;
+  }
+
+  .O_HeaderMenuDialog[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 32px;
+  }
+
+  body:has(.O_HeaderMenuDialog[open]) {
+    overflow: hidden;
+  }
+
+  .W_HeaderMenuTop {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .M_HeaderMenu .O_HeaderMenuDialog[open] .W_Navbar--mobile {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: flex-end;
+    flex-shrink: 0;
+    gap: var(--space-12);
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .W_Navbar--mobile .A_NavLink,
+  .W_Navbar--mobile .A_ProfileLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: var(--space-12) var(--space-20);
+    border-radius: 999px;
+    background: var(--color-background-card-default);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-text);
+    line-height: var(--line-height-text);
+  }
+
+  .W_Navbar--mobile .A_NavProfileLabel {
+    display: inline;
+  }
+
+  .W_Navbar--mobile .A_NavLink:hover,
+  .W_Navbar--mobile .A_ProfileLink:hover {
+    background: var(--color-background-card-active);
+  }
+
+  .W_Navbar--mobile [aria-current="page"] {
+    background: var(--color-button-active);
+  }
+
+  .W_Navbar--mobile [aria-current="page"] .Q_ProfileIcon {
+    background-color: var(--color-text-primary);
+  }
+
+  /* main */
+
+  .C_MainScreenContent > .A_Heading {
+    width: calc(100% - 2 * var(--page-padding-x));
+  }
+
+  .C_MovingScreen {
+    gap: var(--space-60);
+    padding: 40px var(--page-padding-x) var(--space-20);
+  }
+
+  .M_MovingScreenHeader .A_Text--large {
+    font-size: var(--font-size-text);
+    line-height: var(--line-height-text);
+  }
+
+  .C_GameSelectionWithHeader {
+    gap: 32px;
+    padding-block: 80px;
+  }
+
+  .W_GamesSelection {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-20);
+  }
+
+  /* splash */
+
+  .S_Splash {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+    height: auto;
+    min-height: 100svh;
+    padding-block: var(--space-20) 32px;
+    overflow: visible;
+  }
+
+  .S_Splash .O_SplashContent,
+  .S_Splash .W_SplashActions {
+    display: contents;
+  }
+
+  .S_Splash .M_SplashHeader {
+    order: 0;
+    margin-inline: var(--page-padding-x);
+  }
+
+  .S_Splash .M_SplashHeader .A_Logo {
+    width: 112px;
+  }
+
+  .S_Splash .O_SplashCovers {
+    order: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .S_Splash .M_SplashReel {
+    height: auto;
+    overflow: hidden;
+  }
+
+  .S_Splash .M_SplashReel:nth-child(2) {
+    display: none;
+  }
+
+  .S_Splash .C_SplashReelTrack {
+    flex-direction: row;
+    width: max-content;
+    animation: splash-reel-left 30s linear infinite;
+  }
+
+  .S_Splash .C_SplashReelSet {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    gap: var(--space-12);
+    width: max-content;
+    padding: 0 var(--space-12) 0 0;
+  }
+
+  .S_Splash .Q_SplashCover {
+    width: clamp(180px, 74vw, 320px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .S_Splash .W_SplashIntro {
+    order: 2;
+    align-self: stretch;
+    gap: var(--space-12);
+    width: auto;
+    max-width: none;
+    margin-inline: var(--page-padding-x);
+  }
+
+  .S_Splash .W_SplashGo {
+    position: static;
+    order: 1;
+    justify-content: flex-start;
+    max-width: none;
+    min-height: 0;
+  }
+
+  .S_Splash .W_SplashGo:empty {
+    display: none;
+  }
+
+  .S_Splash .A_Heading--h2 {
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.125;
+  }
+
+  .S_Splash .W_SubscriptionArea,
+  .S_Splash .M_SubscriptionSuccess {
+    order: 3;
+    width: auto;
+    margin-inline: var(--page-padding-x);
+  }
+
+  .S_Splash .W_MediaPlace {
+    order: 4;
+    width: auto;
+    margin-inline: var(--page-padding-x);
+  }
+
+  /* about */
+
+  .S_About .O_AboutHero {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .S_About .W_AboutHeroContent {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: inherit;
+    padding: 32px var(--page-padding-x);
+  }
+
+  .S_About .M_HeroDescription {
+    gap: 24px;
+    width: 100%;
+    max-width: none;
+  }
+
+  .S_About .M_HeroDescription .A_Heading--banner {
+    width: 100%;
+    font-size: clamp(36px, 7vw, 48px);
+    line-height: 1.1;
+  }
+
+  .S_About .M_HeroDescription .A_Text--large {
+    font-size: var(--font-size-text);
+    line-height: var(--line-height-text);
   }
 
   .S_About .M_ScrollButton {
     display: none;
   }
 
-  /* about: text */
-
-  .S_About .O_InfoAboutService {
+  .S_About .O_InfoAboutService,
+  .S_About .O_Recomended {
     display: flex;
     flex-direction: column;
-    gap: 48px;
     width: 100%;
     margin: 0;
-    padding: 152px 24px 40px;
+    padding: 80px var(--page-padding-x);
   }
 
   .S_About .C_AboutStatement {
-    gap: 48px;
-    min-width: 0;
+    gap: 32px;
   }
 
   .S_About .C_AboutStatement .A_Heading--h1 {
-    font-size: 16px;
-    line-height: 1.3;
+    font-size: var(--font-size-h4);
+    line-height: var(--line-height-h4);
   }
 
   .S_About .C_AboutStatement br,
   .S_About .M_AboutDetails br,
-  .S_About .M_SpecialChapterInfo .A_Text br {
+  .S_About .M_SpecialChapterInfo br {
     display: none;
   }
 
-  .S_About .M_AboutDetails {
-    gap: 18px;
-    min-width: 0;
-    padding-top: 20px;
-  }
-
-  .S_About .M_AboutDetails .A_Text {
-    font-size: 15px;
-    line-height: 18px;
-  }
-
-  /* about: recommendations */
-
-  .S_About .O_Recomended {
-    display: block;
+  .S_About .M_AboutDetails,
+  .S_About .M_PlayRecomendedSection,
+  .S_About .M_SpecialChapterInfo {
+    gap: var(--space-20);
     width: 100%;
-    margin: 0;
-    padding: 128px 24px 88px;
-  }
-
-  .S_About .M_PlayRecomendedSection {
-    gap: 24px;
+    max-width: none;
     min-width: 0;
   }
 
   .S_About .C_PreviewRecommended {
     width: 100%;
-    height: 224px;
-    aspect-ratio: auto;
+    height: auto;
+    aspect-ratio: 342 / 224;
     overflow: hidden;
   }
 
   .S_About .Q_PreviewRecommended {
-    width: min(75%, 256px);
-    border-radius: 20px;
+    width: min(75%, 320px);
   }
 
-  .S_About .M_SpecialChapterInfo {
-    gap: 24px;
-    max-width: 342px;
-  }
-
-  .S_About .M_SpecialChapterInfo .A_Heading--special {
-    width: 100%;
-    font-size: 31px;
-    line-height: 1.1;
-  }
-
-  .S_About .M_SpecialChapterInfo .A_Text--large {
-    width: 100%;
-    font-size: 15px;
-    line-height: 18px;
-  }
-
-  .S_About .M_PlayRecomendedSection > .A_Button {
-    width: fit-content;
-    height: 44px;
-    font-size: 16px;
-    line-height: 24px;
-  }
-
-  /* feedback */
-
-  .S_About .W_FeedbackPlace {
-    gap: 8px;
+  .S_About .W_FeedbackPlace,
+  .S_About .M_FeedbackForm {
     width: 100%;
     height: auto;
     min-width: 0;
   }
 
-  .S_About .M_FeedbackForm {
+  .S_About .M_Input--feedback {
+    height: 48px;
+  }
+
+  /* catalog */
+
+  .O_Games {
+    padding: 40px var(--page-padding-x) 80px;
+  }
+
+  .O_Games > .W_CatalogContent {
+    gap: 40px;
+  }
+
+  .O_Games > h1.Q_VisuallyHidden {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-bottom: var(--space-12);
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    font: 400 var(--font-size-h3) / var(--line-height-h3) var(--font-ui);
+  }
+
+  .C_CatalogSearch {
+    align-items: stretch;
+  }
+
+  .W_CatalogFilters {
+    position: relative;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .W_CatalogFilters .M_CatalogFilter {
+    position: static;
+    max-width: 100%;
+  }
+
+  .W_CatalogFilters .M_CatalogFilter .C_CatalogFilterMenu {
+    top: calc(100% + var(--space-2));
+    right: auto;
+    left: 0;
+    width: min(320px, 100%);
+    max-width: 100%;
+    max-height: 65dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .W_CatalogFilters .A_CatalogFilterButton {
+    max-width: 100%;
+    min-height: 40px;
+    height: auto;
+    padding-block: var(--space-2);
+  }
+
+  .W_CatalogFilterOptions {
+    max-height: min(240px, 36dvh);
+  }
+
+  .A_CatalogFilterOption {
+    min-height: 44px;
+  }
+
+  .A_CatalogFilterApply {
+    min-height: 40px;
+  }
+
+  .C_CatalogPromo {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .C_CatalogPromo .M_CatalogPromoCard:not(.is-active) {
+    display: none;
+  }
+
+  .C_CatalogPromo .M_CatalogPromoCard.is-active {
+    flex: 1 1 100%;
+  }
+
+  .A_PromoTitle {
+    font-size: var(--font-size-h4);
+    line-height: var(--line-height-h4);
+  }
+
+  /* game */
+
+  .O_GameContent {
+    gap: 80px;
+    padding: 40px var(--page-padding-x) 80px;
+  }
+
+  .C_GameInfo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+    max-width: 720px;
+  }
+
+  .W_GameInfoPart,
+  .M_GameTexts {
+    display: contents;
+  }
+
+  .C_GameInfo .A_GameTitle {
+    order: 0;
+  }
+
+  .C_GameInfo .M_GameMedia {
+    order: 1;
+    width: 100%;
+  }
+
+  .C_GameInfo .M_GameDescription {
+    order: 2;
+  }
+
+  .C_GameInfo .M_GameTaxonomy {
+    order: 3;
+  }
+
+  .C_GameInfo .W_GameActions {
+    order: 4;
+    margin: 0;
+  }
+
+  .C_GameScreens {
+    gap: var(--space-2);
+  }
+
+  .C_GameScreens .A_GameScreen {
+    flex-basis: 100px;
+    width: 100px;
+  }
+
+  .A_GameTitle {
+    font-size: var(--font-size-h3);
+    line-height: var(--line-height-h3);
+  }
+
+  .O_GameRecommendations {
+    align-items: stretch;
+    gap: var(--space-20);
+  }
+
+  .W_GameRecommendationsHeader {
+    gap: var(--space-12);
+  }
+
+  .C_GameRecommendations {
+    gap: var(--space-12);
+  }
+
+  .C_GameRecommendations > .M_Post {
+    flex-basis: calc((100% - 2 * var(--space-12)) / 3);
+  }
+
+  .C_CollectionMenu {
+    max-width: calc(100vw - 2 * var(--page-padding-x));
+    max-height: min(320px, 45dvh);
+  }
+
+  /* collections */
+
+  .W_CollectionsHeader {
+    gap: var(--space-12);
+    margin-bottom: 24px;
+  }
+
+  .C_Profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-20);
+    max-width: 560px;
+  }
+
+  .Q_ProfileAvatar {
+    max-width: 240px;
+  }
+
+  /* media */
+
+  .O_Media {
+    padding: 40px var(--page-padding-x) 80px;
+  }
+
+  .O_Media > h1.Q_VisuallyHidden {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-bottom: var(--space-12);
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    font: 400 var(--font-size-h3) / var(--line-height-h3) var(--font-ui);
+  }
+
+  .C_SearchPosts {
+    margin-bottom: 40px;
+  }
+
+  .C_MediaPosts {
+    gap: 40px;
+  }
+
+  .C_Post {
+    scroll-margin-top: 100px;
+  }
+
+  .W_PostContent {
+    gap: var(--space-12);
+  }
+
+  .C_MediaMenu {
+    width: min(240px, calc(100vw - 40px));
+  }
+
+  .A_PostMedia {
+    gap: var(--space-12);
+  }
+
+  .A_PostMedia--single {
+    max-width: 100%;
+  }
+
+  .C_Comments,
+  .C_CommentsThread {
+    gap: 32px;
+  }
+
+  .O_PostComposer {
+    width: calc(100% - 2 * var(--page-padding-x));
+    max-height: calc(100dvh - 2 * var(--page-padding-x));
+    overscroll-behavior: contain;
+  }
+
+  .C_PostComposer {
+    gap: 24px;
+  }
+
+  /* login */
+
+  .W_LoginContent {
+    padding: 40px var(--page-padding-x) 80px;
+  }
+
+  .M_LoginNavigation {
+    padding: var(--page-padding-x);
+  }
+
+  .O_LoginForm {
+    width: min(100%, 478px);
     min-width: 0;
   }
 
-  .S_About .M_Input--feedback {
-    height: 48px;
-    min-height: 48px;
-    padding: 5px 5px 5px 8px;
-  }
-
-  .S_About .A_FeedbackInput {
-    padding: 0 44px 0 0;
-    font-size: 15px;
-    line-height: 18px;
-  }
-
-  .S_About .M_Input--feedback .A_ButtonInField--feedback {
-    right: 5px;
-    width: 34px;
-    min-width: 34px;
-    height: 34px;
-    min-height: 34px;
-    flex: 0 0 34px;
-    border-radius: 10px;
-  }
-
-  .S_About .M_Input--feedback .A_ButtonInField--feedback img {
-    width: 6px;
-    height: 12px;
-    transform: none;
+  .W_LoginHeader br {
+    display: none;
   }
 
   /* admin */
 
+  .W_AdminPanelContent {
+    width: calc(100% - 2 * var(--page-padding-x));
+    gap: 24px;
+    padding-block: 40px 80px;
+  }
+
+  .C_AdminTabs {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .A_AdminTab {
+    min-height: 40px;
+  }
+
+  .O_AdminPanelPage {
+    gap: 24px;
+  }
+
+  .O_AdminPanelPage > h1.Q_VisuallyHidden {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    font: 400 var(--font-size-h3) / var(--line-height-h3) var(--font-ui);
+  }
+
+  .C_AdminSearch {
+    width: 100%;
+    max-width: none;
+  }
+
+  .C_AdminSearch .W_CatalogFilters {
+    position: relative;
+    width: 100%;
+  }
+
+  .C_AdminSearch .M_CatalogFilter .C_AdminFilterMenu {
+    right: auto;
+    left: 50%;
+    width: min(320px, 100%);
+    max-width: 100%;
+    transform: translateX(-50%);
+  }
+
+  .C_AdminPanelTable,
+  .C_AdminPanelTable tbody {
+    display: block;
+    width: 100%;
+    border-spacing: 0;
+  }
+
+  .C_AdminPanelTable colgroup,
+  .C_AdminPanelTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .C_AdminPanelTable tbody > tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: center;
+    gap: var(--space-12);
+    width: 100%;
+    padding-block: var(--space-20);
+    border-top: 1px solid var(--color-background-card-active);
+  }
+
+  .C_AdminPanelTable td,
+  .C_AdminPanelTable td:not(:last-child) {
+    display: block;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .C_AdminPanelTable td[data-label]::before {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-adds);
+    line-height: var(--line-height-adds);
+    content: attr(data-label);
+  }
+
+  .C_AdminPanelTable--posts .W_AdminPostCell {
+    grid-column: 1 / -1;
+  }
+
+  .C_AdminPanelTable--posts .W_AdminActionCell {
+    grid-column: 1 / -1;
+  }
+
+  .C_AdminPanelTable--posts .M_AdminActions {
+    justify-content: flex-end;
+  }
+
+  .C_AdminPanelTable--users tbody > tr {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .C_AdminPanelTable--users .M_AdminActions {
+    justify-content: flex-end;
+  }
+
+  .C_AdminPanelTable--invites .A_AdminEmail {
+    grid-column: 1 / -1;
+  }
+
+  .C_AdminPanelTable--invites .A_AdminPill {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .C_AdminPanelTable .A_AdminDate {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .A_AdminPostExcerpt {
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+
+  .C_AdminReportedPosts {
+    gap: 40px;
+  }
+
+  .C_AdminRemovePanel {
+    max-width: calc(100vw - 2 * var(--page-padding-x));
+    max-height: calc(100dvh - 40px);
+    padding: var(--space-20);
+  }
+
+  .W_AdminRemoveActions {
+    flex-wrap: wrap;
+  }
+
+  .M_AdminUndo,
+  .M_AdminNotice {
+    inset: auto var(--page-padding-x)
+      max(var(--page-padding-x), env(safe-area-inset-bottom));
+    gap: var(--space-12);
+    padding: var(--space-12);
+  }
+
+  .W_AdminUndoText,
+  .W_AdminUndoActions {
+    width: 100%;
+  }
+
+  .W_AdminUndoText {
+    flex-wrap: nowrap;
+    gap: var(--space-12);
+    overflow-wrap: anywhere;
+  }
+
+  .W_AdminUndoActions {
+    justify-content: flex-end;
+  }
+
   .W_AdminWorkspace {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    gap: 24px;
+    padding: 24px var(--page-padding-x) 40px;
   }
 
   .O_AdminSidebar {
     position: static;
     width: 100%;
-    gap: 16px;
+    gap: var(--space-20);
   }
 
   .C_MenuProfile,
@@ -298,518 +1140,28 @@
     width: auto;
   }
 
-  /* catalog and collections */
-
-  .C_GamesPreview {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .O_Games,
-  .O_GameContent,
-  .O_Profile {
-    padding-block: 40px 80px;
-  }
-
-  .W_CollectionsHeader {
-    gap: 12px;
-    margin-bottom: 32px;
-  }
-
-  .W_CatalogActions {
-    margin-top: 40px;
-  }
-
-  /* game and account */
-
-  .C_GameInfo,
-  .C_Profile {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-
-  .C_GameInfo {
-    max-width: 720px;
-  }
-
-  .C_Profile {
-    max-width: 560px;
-  }
-
-  .Q_ProfileAvatar {
-    max-width: 240px;
-  }
-
-  .W_GameInfoPart,
-  .W_ProfileInfo {
-    gap: 24px;
-  }
-
-  .C_CollectionMenu {
-    position: static;
-    width: 100%;
-    max-width: none;
-    max-height: min(320px, 45svh);
-    margin-top: 8px;
-  }
-
-  .M_CollectionDropdown {
-    width: min(100%, 320px);
-  }
-
-  .M_CollectionDropdown > .A_SecondaryButton {
-    width: 100%;
-  }
-
-  .A_CollectionOption {
-    min-height: 44px;
-  }
-
-  /* sign in and notices */
-
-  .A_FlashMessage {
-    width: max-content;
-    max-width: calc(100% - 32px);
-    overflow-wrap: anywhere;
-  }
-
-  .W_LoginHeader .A_Heading--h1,
-  .W_AdminContent .A_Heading--h1 {
-    font-size: clamp(32px, 8vw, 48px);
-    line-height: 1.125;
-    overflow-wrap: anywhere;
-  }
-}
-
-@media (max-width: 600px) {
-  /* header and footer */
-
-  .W_CatalogHeader,
-  .W_ProfileHeader {
-    padding: 16px 16px 0;
-  }
-
-  .C_Header,
-  .W_Navbar {
-    gap: 8px;
-  }
-
-  .C_Header .A_Logo,
-  .S_About .M_Header .A_Logo {
-    width: 88px;
-    height: auto;
-  }
-
-  .W_Navbar {
-    padding: 0 12px;
-  }
-
-  .W_Navbar .A_NavLink,
-  .W_Navbar .A_ProfileLink {
-    min-height: 44px;
-  }
-
-  .W_Navbar .A_ProfileLink {
-    min-width: 32px;
-  }
-
-  .C_Footer {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 20px 16px;
-  }
-
-  .C_FooterSocials {
-    width: 100%;
-    max-width: 350px;
-    gap: 8px;
-  }
-
-  /* public pages */
-
-  .O_Games,
-  .O_GameContent,
-  .O_Profile {
-    padding: 32px 16px 64px;
-  }
-
-  .C_GamesPreview {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 12px;
-  }
-
-  .SO_Games .W_PostData {
-    gap: 4px 8px;
-  }
-
-  .SO_Games .M_likeButton {
-    min-height: 36px;
-  }
-
-  .W_CollectionsHeader {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    margin-bottom: 24px;
-  }
-
-  .W_ProfileActions {
-    width: 100%;
-    gap: 8px;
-  }
-
-  .W_ProfileActions > form,
-  .W_ProfileActions .A_Button--profile {
-    width: 100%;
-  }
-
-  /* sign in and admin */
-
-  .S_Login {
-    padding: 88px 16px 32px;
-  }
-
-  .M_LoginNavigation,
-  .M_AdminHeader {
-    padding: 16px;
-  }
-
-  .O_LoginForm {
-    min-width: 0;
-    padding: 20px;
-  }
-
-  .O_LoginForm,
-  .W_FormFields {
-    gap: 20px;
-  }
-
-  .W_AdminWorkspace {
-    gap: 24px;
-    padding: 16px 16px 40px;
-  }
-
-  .W_AdminFilters {
-    gap: 12px;
-  }
-
-  .W_AdminFilters .M_Input--search {
-    min-width: 0;
-    max-width: 100%;
-    flex-basis: 100%;
-  }
-
   .O_AdminTable {
-    padding: 12px;
-  }
-
-  .S_Admin .M_FormErrors .A_Heading--h2 {
-    font-size: var(--font-size-h4);
-    line-height: var(--line-height-h4);
-    overflow-wrap: anywhere;
-  }
-}
-
-/* media responsive layout */
-
-@media (max-width: 900px) {
-  .O_Media {
-    padding-bottom: var(--space-120);
-  }
-}
-
-@media (max-width: 600px) {
-  .O_Media {
-    padding: 40px 16px 80px;
-  }
-
-  .C_SearchPosts {
-    margin-bottom: 40px;
-  }
-
-  .C_MediaPosts {
-    gap: 40px;
-  }
-
-  .W_PostMainInfo {
-    gap: var(--space-2);
-  }
-
-  .A_PostMedia {
-    gap: var(--space-2);
-  }
-
-  .A_MediaCreateButton {
-    right: 16px;
-    bottom: 16px;
-  }
-
-  .C_Comments,
-  .C_CommentsThread {
-    gap: 32px;
-  }
-
-  .O_PostComposer {
-    width: calc(100% - 32px);
-    max-height: calc(100dvh - 32px);
-    padding: 16px;
-  }
-
-  .W_ComposerHeader {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1fr);
-  }
-
-  .W_ComposerHeader > .A_Heading,
-  .A_ComposerCancel {
-    font: 400 var(--font-size-text)/var(--line-height-text) var(--font-ui);
-  }
-
-  .C_PostComposer {
-    gap: 32px;
-  }
-
-  .C_PostUploadPreviews {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* main */
-
-@media (max-width: 1100px) {
-  .C_MainScreenContent > .A_Heading {
-    font-size: clamp(32px, 6.55vw, var(--font-size-h1));
-    line-height: 1.14;
-  }
-
-  .M_MovingScreenHeader .A_Heading {
-    font-size: clamp(28px, 4.36vw, var(--font-size-h3));
-    line-height: 1.125;
-  }
-}
-
-@media (max-width: 600px) {
-  .C_MainScreenContent {
-    min-height: max(100svh, 480px);
-    padding: 132px var(--space-20);
-  }
-
-  .C_MainScreenContent > .C_Header {
-    top: 16px;
-    right: 16px;
-    left: 16px;
-  }
-
-  .C_MovingScreen {
-    min-height: 520px;
-    padding: 32px var(--space-20) var(--space-20);
-  }
-
-  .M_MovingScreenHeader .A_Text--large {
-    font-size: var(--font-size-text);
-    line-height: var(--line-height-text);
-  }
-
-  .M_ProjectInfo {
-    gap: var(--space-12);
-  }
-
-  .Q_GameCover--moving-screen {
-    flex-basis: 72px;
-    width: 72px;
-    height: 72px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .W_MainCoverTrail {
-    display: none;
-  }
-}
-
-/* Редакционные подборки */
-
-@media (max-width: 1100px) {
-  .M_GameSelectionHeader .A_Heading--h2 {
-    font-size: clamp(32px, 5vw, 64px);
-    line-height: 1.125;
-  }
-}
-
-@media (max-width: 760px) {
-  .C_GameSelectionWithHeader {
-    padding: var(--space-120) 0;
-  }
-
-  .W_GamesSelection {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-@media (max-width: 600px) {
-  .C_GameSelectionWithHeader {
-    padding: var(--space-60) 0;
-  }
-}
-
-@media (max-width: 600px) {
-  .M_GameOfTheWeek {
-    top: auto;
-    bottom: var(--space-20);
-    translate: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .M_GameOfTheWeek {
-    transition: none;
-  }
-}
-
-/* Tablets and phones */
-
-@media (max-width: 760px) {
-  .W_AdminPanelContent {
-    width: calc(100% - 32px);
-    padding-block: 40px 80px;
-    gap: 24px;
-  }
-
-  .O_AdminPanelPage {
-    gap: 24px;
-  }
-
-  /* Tables */
-
-  .C_AdminPanelTable,
-  .C_AdminPanelTable tbody {
-    display: block;
-    width: 100%;
-  }
-
-  .C_AdminPanelTable colgroup,
-  .C_AdminPanelTable thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .C_AdminPanelTable tr {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) max-content;
-    align-items: center;
-    gap: var(--space-12);
-    padding-block: var(--space-12);
-    border-top: 1px solid var(--color-background-card-active);
-  }
-
-  .C_AdminPanelTable td,
-  .C_AdminPanelTable td:not(:last-child) {
-    display: block;
-    min-width: 0;
-    padding: 0;
-  }
-
-  .C_AdminPanelTable td[data-label]::before {
-    content: attr(data-label) ": ";
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-adds);
-  }
-
-  .C_AdminPanelTable--posts .W_AdminPostCell,
-  .C_AdminPanelTable--posts .W_AdminActionCell,
-  .C_AdminPanelTable--users .W_AdminPostCell,
-  .C_AdminPanelTable--invites .A_AdminEmail,
-  .C_AdminPanelTable--invites .A_AdminDate,
-  .C_AdminPanelTable--invites .W_AdminActionCell {
-    grid-column: 1 / -1;
-  }
-
-  .C_AdminPanelTable--posts .M_AdminActions,
-  .C_AdminPanelTable--users .M_AdminActions {
-    justify-content: flex-end;
-  }
-
-  .C_AdminPanelTable--invites .A_AdminPill {
-    width: fit-content;
-  }
-
-  .C_AdminPanelTable .A_AdminDate {
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-
-  /* Filters */
-
-  .C_AdminSearch .W_CatalogFilters {
-    position: relative;
-    width: 100%;
-  }
-
-  .C_AdminSearch .M_CatalogFilter {
-    position: static;
-    max-width: 100%;
-  }
-
-  .C_AdminSearch .A_AdminTab--filter span {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-.C_AdminSearch .M_CatalogFilter .C_AdminFilterMenu {
-  width: min(240px, calc(100vw - 32px));
-  right: auto;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-  /* Notifications */
-
-  .M_AdminUndo,
-  .M_AdminNotice {
-    inset: auto 16px 16px;
     padding: var(--space-12);
   }
 
-  .W_AdminUndoText,
-  .W_AdminUndoActions {
-    width: 100%;
+  .W_AdminFilters .M_Input--search {
+    flex-basis: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
 
-  .W_AdminUndoActions {
-    justify-content: flex-end;
-  }
-}
+  /* profile */
 
-/* Small phones */
-
-@media (max-width: 359px) {
-  .C_AdminPanelTable tr {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .C_AdminPanelTable--users .M_AdminActions {
-    justify-content: flex-start;
-  }
-
-  .C_AdminTabs {
-    gap: 6px;
-  }
-}
-
-/* Profile */
-
-@media (max-width: 760px) {
   .S_Profile .O_Profile {
-    width: calc(100% - 32px);
-    gap: 24px;
-    padding-block: 40px 80px;
+    width: calc(100% - 2 * var(--page-padding-x));
+    gap: 32px;
+    padding: 40px 0 80px;
   }
 
   .S_Profile .C_Profile {
     grid-template-columns: 80px minmax(0, 1fr);
     gap: var(--space-20);
+    max-width: none;
   }
 
   .S_Profile .Q_ProfileAvatar {
@@ -822,58 +1174,1019 @@
 
   .S_Profile .C_ProfileTabs {
     grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .S_Profile .C_ProfileTabs .A_AdminTab {
+    min-height: 40px;
   }
 
   .S_Profile .C_ProfileFavoriteGames {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px var(--space-12);
-  }
-
-  .S_Profile .C_ProfileScheduledTable tr {
-    grid-template-columns: minmax(0, 1fr) max-content;
   }
 
   .S_Profile .C_ProfileScheduledTable .W_AdminActionCell {
     grid-column: 2;
   }
+
+  .S_Profile .M_ProfileIntro .C_ProfileRenameMenu {
+    width: min(320px, 100%);
+    max-width: calc(100vw - 40px);
+  }
+
+  /* footer */
+
+  .C_Footer {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "links"
+      "socials"
+      "legal"
+      "note";
+    gap: var(--space-20);
+    padding: 32px var(--page-padding-x);
+  }
+
+  .W_FooterNavigation {
+    display: contents;
+  }
+
+  .W_FooterNavigation > .C_FooterLinks:first-child {
+    grid-area: links;
+  }
+
+  .W_FooterNavigation > .C_FooterLinks:last-child {
+    grid-area: legal;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .C_FooterSocials {
+    grid-area: socials;
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .A_FooterNote {
+    grid-area: note;
+    max-width: 100%;
+  }
+
+  .A_FooterLink {
+    font-size: var(--font-size-text);
+    line-height: var(--line-height-text);
+  }
+
+  .A_FooterLink--secondary {
+    font-size: var(--font-size-adds);
+    line-height: var(--line-height-adds);
+  }
 }
 
 @media (max-width: 600px) {
+  :root {
+    --font-size-h1: clamp(30px, 8.2vw, 40px);
+    --line-height-h1: 1.125;
+
+    --font-size-h2: clamp(28px, 7.7vw, 36px);
+    --line-height-h2: 1.125;
+
+    --font-size-h3: 30px;
+    --line-height-h3: 34px;
+
+    --font-size-h4: 24px;
+    --line-height-h4: 28px;
+
+    --font-size-h5: 20px;
+    --line-height-h5: 24px;
+
+    --font-size-text: 16px;
+    --line-height-text: 20px;
+
+    --font-size-adds: 14px;
+    --line-height-adds: 18px;
+
+    --page-padding-x: 20px;
+  }
+
+  .A_Text--large {
+    font-size: var(--font-size-text);
+    line-height: var(--line-height-text);
+  }
+
+  .A_Button {
+    max-width: 100%;
+  }
+
+  .A_Button.A_Button--catalog,
+  .A_Button.A_Button--game,
+  .A_Button.A_Button--media,
+  .A_Button.A_Button--form,
+  .A_AdminPill {
+    min-height: 44px;
+  }
+
+  .A_FlashMessage {
+    top: 12px;
+    padding: var(--space-12);
+  }
+
+    /* header */
+
+  .W_CatalogHeader,
+  .W_ProfileHeader {
+    padding: var(--space-12) var(--page-padding-x) 0;
+  }
+
+  .O_HeaderMenuDialog {
+    padding-top: var(--space-12);
+  }
+
+  .C_Header .A_Logo {
+    width: 96px;
+    height: auto;
+  }
+
+  /* main */
+
+  .C_MainScreenContent {
+    min-height: max(100svh, 520px);
+    padding: 120px var(--page-padding-x);
+  }
+
+  .C_MainScreenContent > .C_Header {
+    top: var(--space-12);
+    right: var(--page-padding-x);
+    left: var(--page-padding-x);
+  }
+
+  .C_MainScreenContent > .A_Heading {
+    width: calc(100% - 2 * var(--page-padding-x));
+    font-family: var(--font-ui);
+    font-size: clamp(28px, 7.7vw, 36px);
+    line-height: 1.2;
+  }
+
+  .C_MainScreenContent > .A_Heading br {
+    display: none;
+  }
+
+  .C_MovingScreen {
+    min-height: 100svh;
+    justify-content: space-between;
+    gap: var(--space-60);
+    padding: 32px var(--page-padding-x);
+  }
+
+  .M_MovingScreenHeader {
+    gap: var(--space-12);
+  }
+
+  .M_MovingScreenHeader .A_Heading {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  .W_MovingScreenInfo {
+    gap: var(--space-12);
+  }
+
+  .M_ProjectInfo {
+    gap: var(--space-12);
+  }
+
+  .Q_GameCover--moving-screen {
+    flex-basis: 64px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .C_GameSelectionWithHeader {
+    gap: 24px;
+    padding-block: var(--space-60);
+  }
+
+  .M_GameSelectionHeader .A_Heading--h2 {
+    font-family: var(--font-ui);
+    font-size: var(--font-size-h3);
+    line-height: var(--line-height-h3);
+    overflow-wrap: anywhere;
+  }
+
+  .W_GamesSelection,
+  .C_GamePreview {
+    padding-inline: var(--page-padding-x);
+  }
+
+  .W_GameCovers {
+    gap: var(--space-12);
+    scroll-snap-type: x proximity;
+    overscroll-behavior-inline: contain;
+  }
+
+  .C_GameSelectionWithHeader .M_GamePreview {
+    flex: 0 0 clamp(146px, 42vw, 185px);
+    width: clamp(146px, 42vw, 185px);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .Q_GameCover--selection {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 185 / 104;
+  }
+
+  .M_GameOfTheWeek {
+    top: auto;
+    right: 50%;
+    bottom: 40px;
+    translate: none;
+    transform: translateX(50%);
+    gap: var(--space-2);
+    max-width: calc(100% - 40px);
+    padding: 4px var(--space-12);
+    border-radius: 999px;
+  }
+
+  .M_GameOfTheWeek.is-open {
+    transform: translateX(50%);
+  }
+
+  .A_GameOfTheWeekDragger {
+    flex: 0 1 auto;
+    width: auto;
+    min-height: 44px;
+    height: auto;
+    padding: 0;
+  }
+
+  .A_GameOfTheWeekDragger span {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .M_GameOfTheWeek:not(.is-open) .A_GameOfTheWeekLink {
+    display: none;
+  }
+
+  .Q_GameCover--game-of-the-week {
+    width: 48px;
+    height: 48px;
+  }
+
+  /* splash */
+
+  .S_Splash {
+    gap: 40px;
+    padding-bottom: 32px;
+  }
+
+  .S_Splash .A_Heading--h2 {
+    font-size: clamp(30px, 8.5vw, 36px);
+    line-height: 1.1;
+  }
+
+  .S_Splash .M_Input--splash {
+    min-height: 56px;
+    height: auto;
+    padding: var(--space-12);
+  }
+
+  .S_Splash .A_ButtonInField--splash {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .S_Splash .W_SubscriptionArea {
+    gap: var(--space-12);
+  }
+
+  .S_Splash .M_ConsentCheckbox {
+    gap: var(--space-2);
+  }
+
+  .S_Splash .W_MediaPlace {
+    gap: var(--space-12);
+  }
+
+  .S_Splash .A_Text--legal {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  /* about */
+
+  .S_About .O_InfoAboutService,
+  .S_About .O_Recomended {
+    gap: 40px;
+    padding-block: var(--space-60);
+  }
+
+  .S_About .C_AboutStatement .A_Heading--h1 {
+    font-size: var(--font-size-h5);
+    line-height: var(--line-height-h5);
+  }
+
+  .S_About .M_SpecialChapterInfo .A_Heading--special {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  .S_About .M_PlayRecomendedSection > .A_Button {
+    width: fit-content;
+    min-height: 44px;
+  }
+
+  .S_About .A_FeedbackInput {
+    padding-right: 44px;
+    font-size: 16px;
+  }
+
+  /* catalog */
+
+  .O_Games {
+    padding: 40px var(--page-padding-x) 64px;
+  }
+
+  .O_Games > .W_CatalogContent {
+    gap: 40px;
+  }
+
+  .C_GamesPreview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px var(--space-12);
+  }
+
+  .C_GamesPreview .A_GameCoverLink {
+    aspect-ratio: 212 / 250;
+    border-radius: var(--radius-20);
+  }
+
+  .C_GamesPreview .A_GameName {
+    font-size: var(--font-size-text);
+    line-height: var(--line-height-text);
+  }
+
+  .C_GamesPreview .A_GameYear {
+    font-size: var(--font-size-adds);
+    line-height: var(--line-height-adds);
+  }
+
+  .C_GamesPreview .W_PostData {
+    gap: 4px var(--space-2);
+  }
+
+  .SO_Games .M_likeButton {
+    min-height: 32px;
+    gap: 6px;
+    font-size: var(--font-size-adds);
+    line-height: var(--line-height-adds);
+  }
+
+  .M_CatalogSearch {
+    min-height: 52px;
+    height: auto;
+    gap: var(--space-12);
+    padding: 0 var(--space-12);
+  }
+
+  .A_CatalogFilterButton {
+    min-height: 40px;
+    height: auto;
+    font-size: var(--font-size-adds);
+    line-height: var(--line-height-adds);
+  }
+
+  .C_CatalogPromo {
+    aspect-ratio: 16 / 9;
+    gap: 0;
+  }
+
+  .A_PromoTitle {
+    right: var(--space-12);
+    bottom: var(--space-12);
+    left: var(--space-12);
+    font-size: var(--font-size-h5);
+    line-height: var(--line-height-h5);
+  }
+
+  .W_CatalogPromo {
+    gap: 4px;
+  }
+
+  .A_PromoDot {
+    width: 24px;
+    height: 28px;
+  }
+
+  .W_CatalogActions {
+    margin-top: 40px;
+  }
+
+  .M_FoundNothing {
+    padding-block: 40px;
+  }
+
+  .M_FoundNothing .A_Heading {
+    font-size: var(--font-size-h4);
+    line-height: var(--line-height-h4);
+  }
+
+  /* game */
+
+  .O_GameContent {
+    gap: 80px;
+    padding: 40px var(--page-padding-x) 64px;
+  }
+
+  .C_GameInfo {
+    gap: var(--space-12);
+  }
+
+  .A_GameTitle {
+    font-size: var(--font-size-h3);
+    line-height: var(--line-height-h3);
+  }
+
+  .W_GameGalleryMain {
+    aspect-ratio: 16 / 9;
+  }
+
+  .M_GameMedia {
+    gap: var(--space-2);
+  }
+
+  .C_GameScreens {
+    gap: var(--space-2);
+    scroll-snap-type: x proximity;
+  }
+
+  .C_GameScreens .A_GameScreen {
+    flex-basis: calc((100% - 3 * var(--space-2)) / 4);
+    width: calc((100% - 3 * var(--space-2)) / 4);
+    min-width: 64px;
+    scroll-snap-align: start;
+  }
+
+  .A_GameDescription,
+  .M_GameTaxonomy {
+    font-size: var(--font-size-text);
+    line-height: var(--line-height-text);
+  }
+
+  .W_GameActions {
+    align-items: center;
+    gap: var(--space-12);
+    padding-top: var(--space-2);
+  }
+
+  .W_GameRecommendationsHeader {
+    gap: var(--space-2);
+  }
+
+  .C_GameRecommendations {
+    gap: var(--space-12);
+    scroll-snap-type: x proximity;
+    overscroll-behavior-inline: contain;
+  }
+
+  .C_GameRecommendations > .M_Post {
+    flex: 0 0 calc((100% - var(--space-12)) / 2);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .C_GameRecommendations .A_GameName {
+    font-size: var(--font-size-text);
+    line-height: var(--line-height-text);
+  }
+
+  .C_GameRecommendations .W_PostData,
+  .C_GameRecommendations .W_GameSave,
+  .C_GameRecommendations .M_likeButton {
+    justify-content: flex-start;
+  }
+
+  .M_CollectionDropdown {
+    width: min(100%, 280px);
+  }
+
+  .M_CollectionDropdown > .A_SecondaryButton {
+    width: 100%;
+  }
+
+  .C_CollectionMenu {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .A_CollectionOption {
+    min-height: 44px;
+  }
+
+  /* collections */
+
+  .W_CollectionsHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-12);
+  }
+
+  .A_CollectionsTitle {
+    font-size: var(--font-size-h3);
+    line-height: var(--line-height-h3);
+  }
+
+  /* media */
+
+  .O_Media {
+    padding: 40px var(--page-padding-x) 64px;
+  }
+
+  .C_SearchPosts {
+    margin-bottom: 40px;
+  }
+
+  .W_MediaFilters {
+    gap: var(--space-2);
+  }
+
+  .W_MediaFilters .A_CatalogFilterButton {
+    min-height: 40px;
+    height: auto;
+  }
+
+  .C_MediaPosts {
+    gap: 40px;
+  }
+
+  .C_Post {
+    gap: var(--space-12);
+    min-width: 0;
+  }
+
+  .W_PostMainInfo {
+    gap: 6px var(--space-12);
+  }
+
+  .M_UserInfo {
+    gap: 8px;
+  }
+
+  .A_UserName,
+  .A_PostDate {
+    font-size: var(--font-size-adds);
+    line-height: var(--line-height-adds);
+  }
+
+  .Q_PostText,
+  .Q_PostText p {
+    font-size: var(--font-size-text);
+    line-height: var(--line-height-text);
+    overflow-wrap: anywhere;
+  }
+
+  .W_PostContent {
+    gap: var(--space-12);
+  }
+
+  .A_PostMedia {
+    gap: var(--space-2);
+  }
+
+  .A_PostMedia--single {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  .A_PostMedia--double {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    aspect-ratio: auto;
+  }
+
+  .A_PostMedia--double > .Q_PostMediaItem {
+    aspect-ratio: 4 / 3;
+  }
+
+  .A_PostMedia--triple {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    aspect-ratio: auto;
+  }
+
+  .A_PostMedia--triple > :first-child {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .A_PostMedia--triple > :not(:first-child) {
+    grid-row: 2;
+    aspect-ratio: 4 / 3;
+  }
+
+  .A_PostMedia--multiple {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .A_PostMedia--multiple .Q_PostMediaItem {
+    aspect-ratio: 4 / 3;
+  }
+
+  .W_ReactionsToPost {
+    gap: var(--space-12);
+  }
+
+  .A_MediaReaction {
+    min-height: 32px;
+  }
+
+  .M_CommentInput {
+    gap: var(--space-2);
+    padding-right: var(--space-12);
+  }
+
+  .M_MediaComment {
+    gap: var(--space-2);
+  }
+
+  .C_Comments,
+  .C_CommentsThread {
+    gap: 24px;
+  }
+
+  .W_FeedPost {
+    gap: 24px;
+  }
+
+  .SO_Media .A_MediaCreateButton,
+  .S_Profile .A_MediaCreateButton {
+    position: sticky;
+    top: auto;
+    right: auto;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: auto;
+    flex-shrink: 0;
+    align-self: flex-end;
+    width: 44px;
+    height: 44px;
+    margin: 0 var(--page-padding-x) var(--space-20) 0;
+  }
+
+  /* post composer */
+
+  .O_PostComposer {
+    width: calc(100% - 24px);
+    min-height: 0;
+    max-height: calc(100dvh - 24px);
+    margin: auto;
+    padding: var(--space-20) var(--space-12);
+    border-radius: var(--radius-20);
+  }
+
+  .C_PostComposer {
+    gap: 32px;
+    min-height: 0;
+  }
+
+  .W_ComposerHeader {
+    grid-template-columns: minmax(0, 1fr)
+      minmax(0, 1.8fr)
+      minmax(0, 1fr);
+    align-items: center;
+    gap: 4px;
+  }
+
+  .W_ComposerHeader > .A_Heading {
+    font-size: var(--font-size-text);
+    line-height: var(--line-height-text);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .A_ComposerCancel {
+    font-size: var(--font-size-text);
+    line-height: var(--line-height-text);
+  }
+
+  .M_ComposerSettings {
+    justify-self: end;
+  }
+
+  .C_ComposerSchedule {
+    width: min(240px, calc(100vw - 60px));
+    max-width: 100%;
+  }
+
+  .W_ComposerContent {
+    gap: var(--space-2);
+  }
+
+  .W_ComposerUserAndTopic {
+    gap: var(--space-12);
+  }
+
+  .A_PostComposerInput {
+    width: 100%;
+    min-width: 0;
+    font-size: var(--font-size-text);
+    line-height: var(--line-height-text);
+  }
+
+  .C_PostUploadPreviews {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .W_ComposerActions .A_Button {
+    width: 100%;
+  }
+
+  /* login */
+
+  .M_LoginNavigation {
+    padding: var(--space-12) var(--page-padding-x);
+  }
+
+  .W_LoginContent {
+    padding: 40px var(--page-padding-x) 64px;
+  }
+
+  .O_LoginForm,
+  .W_FormFields,
+  .W_LoginHeader {
+    gap: var(--space-20);
+  }
+
+  .O_LoginForm .A_Heading {
+    font-size: var(--font-size-h3);
+    line-height: var(--line-height-h3);
+  }
+
+  .O_LoginForm .M_Input {
+    height: 52px;
+    padding-inline: var(--space-12);
+  }
+
+  .O_LoginForm .A_Input {
+    font-size: 16px;
+  }
+
+  .W_LoginCheckbox {
+    gap: var(--space-2);
+  }
+
+  /* admin */
+
+  .W_AdminPanelContent {
+    width: calc(100% - 2 * var(--page-padding-x));
+    gap: 24px;
+    padding-block: 40px 64px;
+  }
+
+  .O_AdminPanelPage {
+    gap: var(--space-20);
+  }
+
+  .C_AdminTabs {
+    justify-content: flex-start;
+    gap: var(--space-2);
+  }
+
+  .A_AdminTab {
+    min-height: 40px;
+    padding: var(--space-2) var(--space-12);
+    font-size: var(--font-size-adds);
+    line-height: var(--line-height-adds);
+  }
+
+  .M_AdminSearch {
+    min-height: 52px;
+    height: 52px;
+  }
+
+  .C_AdminPanelTable tbody > tr {
+    gap: var(--space-12);
+    padding-block: var(--space-20);
+  }
+
+  .M_AdminPostPreview,
+  .M_AdminUserPreview {
+    gap: var(--space-12);
+  }
+
+  .Q_AdminThumbnail {
+    flex-basis: 56px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .Q_AdminThumbnail--avatar {
+    border-radius: 50%;
+  }
+
+  .A_AdminPostExcerpt {
+    font-size: var(--font-size-adds);
+    line-height: var(--line-height-adds);
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+  }
+
+  .A_AdminIconButton {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .C_AdminPanelTable--users tbody > tr {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+
+  .C_AdminPanelTable--users .W_AdminPostCell {
+    grid-column: 1 / -1;
+  }
+
+  .C_AdminPanelTable--users .W_AdminActionCell {
+    grid-column: 2;
+  }
+
+  .C_AdminPanelTable--invites tbody > tr {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .C_AdminPanelTable--invites .A_AdminEmail,
+  .C_AdminPanelTable--invites .A_AdminDate,
+  .C_AdminPanelTable--invites .W_AdminActionCell {
+    grid-column: 1 / -1;
+  }
+
+  .C_AdminPanelTable--invites .A_AdminPill {
+    width: fit-content;
+  }
+
+  .C_AdminPanelTable--invites .A_AdminDate {
+    color: var(--color-text-secondary);
+  }
+
+  .W_AdminModerationActions {
+    flex-wrap: wrap;
+    gap: var(--space-12);
+  }
+
+  .W_AdminModerationActions .M_AdminReports {
+    flex-basis: 100%;
+  }
+
+  .W_AdminModerationActions > .M_AdminActions {
+    margin-left: auto;
+  }
+
+  .C_AdminRemovePanel {
+    width: calc(100vw - 2 * var(--page-padding-x));
+    padding: var(--space-12);
+  }
+
+  .A_AdminReasonComment {
+    min-height: 96px;
+  }
+
+  .W_AdminUndoActions {
+    gap: var(--space-2);
+  }
+
+  .M_AdminUndo,
+  .M_AdminNotice {
+    border-radius: var(--radius-20);
+  }
+
+  .W_AdminUndoActions .A_AdminPill {
+    min-height: 44px;
+    padding-inline: var(--space-12);
+  }
+
+  .W_AdminWorkspace {
+    gap: var(--space-20);
+    padding: var(--space-20) var(--page-padding-x) 40px;
+  }
+
+  .M_AdminHeader {
+    padding: var(--page-padding-x);
+  }
+
+  .O_PostEditor {
+    gap: var(--space-20);
+    padding: var(--space-12);
+  }
+
+  .W_PostSettings,
+  .W_PostEditorActions {
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  .W_PostSettings > .M_FormField,
+  .W_PostEditorActions > .A_Button {
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  .A_Input--title {
+    font-size: var(--font-size-h5);
+    line-height: var(--line-height-h5);
+  }
+
+  .A_Input--body {
+    min-height: 240px;
+  }
+
+  .M_CoverUpload {
+    min-height: 160px;
+  }
+
+  /* profile */
+
   .S_Profile .O_Profile {
-    padding-block: 32px 64px;
+    gap: 32px;
+    padding-block: 40px 64px;
   }
 
   .S_Profile .C_Profile {
-    grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: start;
     gap: var(--space-20) var(--space-12);
   }
 
   .S_Profile .Q_ProfileAvatar {
-    width: 72px;
+    width: 64px;
+    height: auto;
   }
 
-  .S_Profile .A_ProfileTitle {
-    font-size: 24px;
-    line-height: 28px;
+  .S_Profile .W_ProfileInfo {
+    gap: var(--space-12);
   }
 
   .S_Profile .M_ProfileIntro {
-    gap: var(--space-2);
+    gap: 4px;
+    min-height: 44px;
+    padding-right: 48px;
+    align-items: center;
+  }
+
+  .S_Profile .A_ProfileTitle {
+    font-size: var(--font-size-h4);
+    line-height: var(--line-height-h4);
+  }
+
+  .S_Profile .A_ProfileEditButton {
+    width: 32px;
+    height: 32px;
+  }
+
+  .S_Profile .Q_ProfileEditIcon {
+    flex-basis: 16px;
+    width: 16px;
+    height: 16px;
+  }
+
+  .S_Profile .M_ProfileAccountMenu {
+    top: 0;
+    right: 0;
+  }
+
+  .S_Profile .M_ProfileAccountMenu .A_RoundButton {
+    width: 44px;
+    height: 44px;
+  }
+
+  .S_Profile .M_ProfileAccountMenu .C_MediaMenu {
+    width: min(240px, calc(100vw - 40px));
+    right: 0;
+    left: auto;
   }
 
   .S_Profile .W_ProfileActions {
     gap: var(--space-2);
+    width: 100%;
   }
 
   .S_Profile .A_ProfileAvatarButton {
-    min-height: 40px;
+    min-height: 44px;
+    max-width: 100%;
     padding-inline: var(--space-12);
     font-size: var(--font-size-adds);
     line-height: var(--line-height-adds);
   }
 
-  .S_Profile .M_ProfileAccountMenu .A_RoundButton {
-    width: 40px;
-    height: 40px;
+  .S_Profile .C_ProfileTabs {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: var(--space-2);
   }
 
   .S_Profile .C_ProfileFavoriteGames {
@@ -881,27 +2194,324 @@
     gap: 24px var(--space-12);
   }
 
-  .S_Profile .C_ProfileTabs .A_AdminTab {
-    min-height: 32px;
+  .S_Profile .C_ProfileFavoriteGames .A_GameCoverLink {
+    aspect-ratio: 230 / 280;
   }
 
-  .S_Profile .W_AdminUndoActions {
-    justify-content: flex-end;
+  .S_Profile .C_ProfileFavoriteGames .A_GameName {
+    font-size: var(--font-size-text);
+    line-height: var(--line-height-text);
+  }
+
+  .S_Profile .C_ProfileScheduledTable tbody > tr {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+
+  .S_Profile .C_ProfileScheduledTable .W_AdminPostCell {
+    grid-column: 1 / -1;
+  }
+
+  .S_Profile .C_ProfileScheduledTable .W_AdminActionCell {
+    grid-column: 2;
+  }
+
+  /* avatar builder */
+
+  .O_AvatarComposer {
+    max-height: calc(100dvh - 24px);
+    padding: var(--space-20);
+  }
+
+  .C_AvatarComposer {
+    gap: var(--space-20);
+  }
+
+  .C_AvatarBuilder {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+    padding-block: var(--space-12);
+  }
+
+  .Q_AvatarBuilderPreview {
+    width: min(100%, 200px);
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-20);
+  }
+
+  .C_AvatarBuilderOptions {
+    align-items: center;
+    width: 100%;
+    max-width: 328px;
+    gap: 24px;
+  }
+
+  .M_AvatarBuilderGroup {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .M_AvatarBuilderGroup > legend {
+    width: 100%;
+    text-align: center;
+    margin-bottom: var(--space-12);
+  }
+
+  .C_AvatarBuilderChoices {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-12);
+  }
+
+  .A_Button.A_AvatarBuilderSave {
+    width: 100%;
+    max-width: 328px;
+    min-height: 44px;
+  }
+
+  /* footer */
+
+  .C_Footer {
+    gap: var(--space-20);
+    padding: 32px var(--page-padding-x);
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+  }
+
+  .C_FooterLinks {
+    gap: var(--space-2) var(--space-12);
+  }
+
+  .A_FooterLink {
+    font-size: var(--font-size-text);
+    line-height: var(--line-height-text);
+    overflow-wrap: anywhere;
+  }
+
+  .A_FooterLink--secondary {
+    font-size: var(--font-size-adds);
+    line-height: var(--line-height-adds);
+  }
+
+  .C_FooterSocials {
+    max-width: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(8px, 4vw, 20px);
+  }
+
+  .W_LinkToSocialNetworks {
+    width: 100%;
+    height: auto;
+    min-height: 88px;
+    aspect-ratio: 1 / 1;
+    padding: 8px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .A_SocialNetworkHandle {
+    overflow-wrap: anywhere;
+  }
+
+  .A_FooterNote {
+    font-size: 12px;
+    line-height: 16px;
   }
 }
 
 @media (max-width: 359px) {
+  :root {
+    --page-padding-x: 12px;
+
+    --font-size-h1: 28px;
+    --line-height-h1: 32px;
+
+    --font-size-h2: 28px;
+    --line-height-h2: 32px;
+
+    --font-size-h3: 26px;
+    --line-height-h3: 30px;
+
+    --font-size-h4: 22px;
+    --line-height-h4: 26px;
+  }
+
+  /* header */
+
+  .C_Header {
+    gap: 6px;
+  }
+
+  .C_Header .A_Logo {
+    width: 64px;
+  }
+
+  .W_Navbar {
+    gap: 6px;
+    padding-inline: 8px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .W_Navbar .A_ProfileLink {
+    min-width: 24px;
+  }
+
+  /* main */
+
+  .C_MainScreenContent > .A_Heading {
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  .M_MovingScreenHeader .A_Heading {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .M_ProjectInfo {
+    gap: var(--space-2);
+  }
+
+  .M_GameOfTheWeek {
+    bottom: var(--space-20);
+  }
+
+  /* catalog */
+
+  .C_GamesPreview {
+    gap: var(--space-20) var(--space-2);
+  }
+
+  .C_GamesPreview .A_GameName {
+    font-size: var(--font-size-adds);
+    line-height: var(--line-height-adds);
+  }
+
+  .C_GamesPreview .W_PostData {
+    gap: 4px;
+  }
+
+  .W_CatalogFilters,
+  .W_MediaFilters {
+    gap: 6px;
+  }
+
+  .A_CatalogFilterButton {
+    padding-inline: var(--space-2);
+  }
+
+  /* game */
+
+  .C_GameRecommendations {
+    gap: var(--space-2);
+  }
+
+  .C_GameRecommendations > .M_Post {
+    flex-basis: calc((100% - var(--space-2)) / 2);
+  }
+
+  .W_GameActions {
+    gap: var(--space-2);
+  }
+
+  /* media */
+
+  .W_PostMainInfo {
+    gap: 4px var(--space-2);
+  }
+
+  .W_PostMainInfo .M_UserInfo {
+    gap: 6px;
+  }
+
+  .M_CommentInput {
+    gap: 6px;
+    padding-right: var(--space-2);
+  }
+
+  .W_ReactionsToPost {
+    gap: var(--space-2);
+  }
+
+  /* post composer */
+
+  .W_ComposerHeader {
+    grid-template-columns: minmax(0, 1fr)
+      minmax(0, 1.6fr)
+      minmax(0, 1fr);
+  }
+
+  .W_ComposerHeader > .A_Heading,
+  .A_ComposerCancel {
+    font-size: var(--font-size-adds);
+    line-height: var(--line-height-adds);
+  }
+
+  .C_PostComposer {
+    gap: var(--space-20);
+  }
+
+  .O_PostComposer {
+    padding: var(--space-12);
+  }
+
+  /* admin */
+
+  .C_AdminTabs {
+    gap: 6px;
+  }
+
+  .A_AdminTab {
+    padding-inline: var(--space-2);
+  }
+
+  .C_AdminPanelTable tbody > tr {
+    gap: var(--space-2);
+  }
+
+  .M_AdminPostPreview,
+  .M_AdminUserPreview {
+    gap: var(--space-2);
+  }
+
+  .Q_AdminThumbnail {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .A_AdminStatus {
+    white-space: normal;
+  }
+
+  .W_AdminUndoActions .A_AdminPill {
+    padding-inline: var(--space-2);
+  }
+
+  /* profile */
+
   .S_Profile .C_Profile {
-    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: var(--space-20) var(--space-2);
   }
 
   .S_Profile .Q_ProfileAvatar {
-    width: 56px;
+    width: 52px;
   }
 
   .S_Profile .A_ProfileTitle {
-    font-size: var(--font-size-h5);
-    line-height: var(--line-height-h5);
+    font-size: var(--font-size-h4);
+    line-height: var(--line-height-h4);
+  }
+
+  .S_Profile .M_ProfileIntro {
+    gap: 2px;
+    padding-right: 44px;
+  }
+
+  .S_Profile .A_ProfileEditButton {
+    width: 24px;
   }
 
   .S_Profile .A_ProfileAvatarButton {
@@ -912,63 +2522,54 @@
     gap: var(--space-20) var(--space-2);
   }
 
-  .S_Profile .C_ProfileScheduledTable tr {
-    grid-template-columns: minmax(0, 1fr);
+  .S_Profile .C_ProfileFavoriteGames .A_GameName {
+    font-size: var(--font-size-adds);
+    line-height: var(--line-height-adds);
   }
 
-  .S_Profile .C_ProfileScheduledTable .W_AdminActionCell {
-    grid-column: 1 / -1;
-  }
-}
+  /* avatar builder */
 
-/* Floating create button — mobile */
-
-@media (max-width: 600px) {
-  .SO_Media .A_MediaCreateButton,
-  .S_Profile .A_MediaCreateButton {
-    right: auto;
-    bottom: 16px;
-    margin-right: 16px;
-    margin-bottom: 16px;
-  }
-}
-
-/* Avatar builder */
-
-@media (max-width: 600px) {
-  .C_AvatarComposer {
-    gap: var(--space-20);
+  .Q_AvatarBuilderPreview {
+    width: min(100%, 160px);
   }
 
   .C_AvatarBuilder {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-32, 32px);
-    padding-block: var(--space-12);
-  }
-
-  .Q_AvatarBuilderPreview {
-    width: min(100%, 200px);
-  }
-
-  .C_AvatarBuilderOptions {
     gap: var(--space-20);
   }
 
-  .C_AvatarBuilderChoices {
-    gap: var(--space-12);
-  }
-
-  .A_Button.A_AvatarBuilderSave {
-    width: 100%;
-  }
-}
-
-@media (max-width: 359px) {
   .C_AvatarBuilderChoices {
     gap: var(--space-2);
   }
 
-  .Q_AvatarBuilderPreview {
-    width: min(100%, 160px);
+  /* footer */
+
+  .C_FooterSocials {
+    gap: var(--space-2);
+  }
+
+  .W_LinkToSocialNetworks {
+    min-height: 80px;
+    padding: 6px;
+  }
+
+  .A_FooterLink,
+  .A_FooterLink--secondary {
+    font-size: var(--font-size-adds);
+    line-height: var(--line-height-adds);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .W_MainCoverTrail {
+    display: none;
+  }
+
+  .M_GameOfTheWeek,
+  .M_CatalogPromoCard {
+    transition: none;
+  }
+
+  .S_Splash .C_SplashReelTrack {
+    animation: none;
   }
 }

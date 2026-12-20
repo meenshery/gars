@@ -833,3 +833,18 @@
   padding: 0;
   color: var(--color-text-primary);
 }
+
+.M_HeaderMenu {
+  position: relative;
+  display: none;
+  flex-shrink: 0;
+  margin-left: auto;
+  pointer-events: auto;
+}
+
+.M_HeaderMenu {
+  display: none;
+  flex-shrink: 0;
+  margin-left: auto;
+  pointer-events: auto;
+}

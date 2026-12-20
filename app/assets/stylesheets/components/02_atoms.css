@@ -2041,3 +2041,63 @@
   min-height: 44px;
   padding-inline: var(--space-20);
 }
+
+.A_NavProfileLabel {
+  display: none;
+}
+
+.A_NavBurger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--color-background-card-default);
+  color: var(--color-icons-primary, var(--color-text-primary));
+  list-style: none;
+  cursor: pointer;
+}
+
+.A_NavBurger::-webkit-details-marker {
+  display: none;
+}
+
+.A_NavBurger:hover {
+  background: var(--color-background-card-active);
+}
+
+.A_NavBurger:active {
+  background: var(--color-button-active);
+}
+
+.A_NavBurger:focus-visible {
+  outline: 2px solid var(--color-text-accent-active);
+  outline-offset: 3px;
+}
+
+.A_HeaderMenuClose {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--color-background-card-default);
+  color: var(--color-icons-primary, var(--color-text-primary));
+  cursor: pointer;
+}
+
+.A_HeaderMenuClose:hover {
+  background: var(--color-background-card-active);
+}
+
+.A_HeaderMenuClose:active {
+  background: var(--color-button-active);
+}
+
+.A_HeaderMenuClose:focus-visible {
+  outline: 2px solid var(--color-text-accent-active);
+  outline-offset: 3px;
+}
