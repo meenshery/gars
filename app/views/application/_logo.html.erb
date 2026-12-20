@@ -1,0 +1,20 @@
+<span
+  class="A_Logo Q_AnimatedLogo"
+  style="--logo-mask: url('<%= image_path("branding/logo.svg") %>');"
+  data-controller="logo-animation"
+  data-logo-animation-covers-value="<%= logo_cover_urls.to_json %>">
+
+  <span class="Q_LogoWordmark" aria-hidden="true"></span>
+
+  <span class="Q_LogoFrame Q_LogoFrame--symbol" aria-hidden="true"></span>
+
+  <%= image_tag "games/games_covers/cult_of_the_lamb.webp",
+    class: "Q_LogoFrame Q_LogoFrame--first",
+    alt: "" %>
+
+  <span class="Q_LogoFrame Q_LogoFrame--flipped" aria-hidden="true"></span>
+
+  <%= image_tag "games/games_covers/hollow_knight.webp",
+    class: "Q_LogoFrame Q_LogoFrame--second",
+    alt: "" %>
+</span>

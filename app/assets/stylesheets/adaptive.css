@@ -113,7 +113,7 @@
 
   .S_About .M_Header .A_Logo {
     width: 115px;
-    height: 30px;
+    height: auto;
     object-fit: contain;
   }
 

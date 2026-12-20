@@ -615,7 +615,7 @@
   min-height: 44px;
   height: auto;
   padding: var(--space-12) var(--space-20);
-  border-radius: var(--radius-8);
+  border-radius: var(--radius-20);
 }
 
 .A_Button.A_Button--catalog,

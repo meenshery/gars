@@ -481,3 +481,87 @@
   object-fit: cover;
   object-position: center;
 }
+
+/* Animated logo */
+
+.Q_AnimatedLogo {
+  --logo-frame-duration: 850ms;
+  --logo-color: var(--color-icons-primary, #f3f2fb);
+
+  position: relative;
+  display: block;
+  aspect-ratio: 100 / 34;
+}
+
+.Q_LogoWordmark {
+  position: absolute;
+  inset: 0;
+  background-color: var(--logo-color);
+  mask: var(--logo-mask) center / 100% 100% no-repeat;
+  clip-path: inset(0 0 0 34%);
+}
+
+.Q_LogoFrame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 34%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.Q_LogoFrame--symbol,
+.Q_LogoFrame--flipped {
+  background-color: var(--logo-color);
+  mask: var(--logo-mask) left top / 294.117647% 100% no-repeat;
+}
+
+.Q_LogoFrame--symbol {
+  opacity: 1;
+}
+
+.Q_LogoFrame--first {
+  object-fit: cover;
+  --logo-delay: var(--logo-frame-duration);
+}
+
+.Q_LogoFrame--flipped {
+  transform: rotate(180deg);
+  --logo-delay: calc(var(--logo-frame-duration) * 2);
+}
+
+.Q_LogoFrame--second {
+  object-fit: cover;
+  --logo-delay: calc(var(--logo-frame-duration) * 3);
+}
+
+@media (hover: hover) {
+  .Q_AnimatedLogo:hover,
+  :focus-visible > .Q_AnimatedLogo {
+    --logo-color: var(--color-icons-secondary, #848089);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .Q_AnimatedLogo:hover .Q_LogoFrame,
+  :focus-visible > .Q_AnimatedLogo .Q_LogoFrame {
+    animation: gars-logo-frame
+      calc(var(--logo-frame-duration) * 4)
+      steps(1, end)
+      var(--logo-delay, 0s)
+      infinite;
+  }
+}
+
+@keyframes gars-logo-frame {
+  0% {
+    opacity: 1;
+  }
+
+  25%, 100% {
+    opacity: 0;
+  }
+}

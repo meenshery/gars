@@ -7,7 +7,7 @@
     <% end %>
   <% else %>
     <%= link_to about_path, class: "A_LogoLink", aria: { label: "На главную" } do %>
-      <%= image_tag "branding/logo.svg", class: "A_Logo", alt: "GARS" %>
+      <%= render "application/logo" %>
     <% end %>
   <% end %>
 

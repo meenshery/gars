@@ -1,11 +1,9 @@
-/* logo and social links */
+/* Social links */
 
-.A_Logo,
 .A_SocialLink {
   transition: opacity var(--duration-base) ease;
 }
 
-.A_LogoLink:hover .A_Logo,
 .A_SocialLink:hover {
   opacity: 0.65;
 }
