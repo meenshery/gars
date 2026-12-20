@@ -144,7 +144,7 @@ export default class extends Controller {
   }
 
   isSafe(start, end, bounds) {
-    const radius = 46
+    const radius = 57
     const safeGap = 12
 
     const area = {

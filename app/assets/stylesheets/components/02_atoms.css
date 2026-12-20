@@ -1486,7 +1486,7 @@
   color: var(--color-text-primary);
   color-scheme: dark;
   font: 400 var(--font-size-adds)/var(--line-height-adds) var(--font-ui);
-  background: var(--color-button-loading);
+  background: var(--color-background-card-default);
 }
 
 .A_ComposerScheduleInput:disabled {

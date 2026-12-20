@@ -278,9 +278,7 @@
 
 .C_CollectionMenu,
 .C_CatalogFilterMenu,
-.C_MediaMenu,
-.C_ComposerSchedule,
-.C_ComposerTopicList {
+.C_MediaMenu {
   border: 0;
   outline: 0;
   background: var(--color-background-card-default);
@@ -545,11 +543,6 @@
   box-shadow: none;
 }
 
-.C_ComposerSchedule,
-.C_ComposerTopicList {
-  box-shadow: 0 8px 24px var(--color-shadow);
-}
-
 .C_ComposerSchedule {
   position: absolute;
   right: 0;
@@ -561,9 +554,13 @@
   width: 200px;
   max-width: calc(100vw - 64px);
   padding: var(--space-12);
+  border: 0;
+  outline: 0;
   border-radius: var(--radius-8);
   color: var(--color-text-primary);
   font: 400 var(--font-size-adds)/var(--line-height-adds) var(--font-ui);
+  background: var(--color-background-card-active);
+  box-shadow: none;
 }
 
 .M_ComposerSettings:not([open]) .C_ComposerSchedule,
@@ -581,7 +578,11 @@
   gap: 0;
   width: min(132px, calc(100vw - 120px));
   padding: 4px;
+  border: 0;
+  outline: 0;
   border-radius: var(--radius-8);
+  background: var(--color-background-card-default);
+  box-shadow: none;
 }
 
 .C_ComposerTopicList[hidden],
